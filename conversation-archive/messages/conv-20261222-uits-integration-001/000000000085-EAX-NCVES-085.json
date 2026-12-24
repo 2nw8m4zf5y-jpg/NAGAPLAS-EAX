@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-085",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-PH00-CONTINUITY-MANDATE-AUDIT-20261224-01",
+  "sequence": 85,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-24T20:10:03Z",
+  "previous_record_id": "EAX-NCVES-084",
+  "previous_record_blob_sha": "44c8b07e5788de52af09ad41b2b7baae22d7e6c8",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nАудит NCVES PH-00 завершён.\n\nВЕРДИКТ: AUDIT COMPLETE / AUDIT FAILED (ограниченный scope).\nPH-00: IN_PROGRESS / NOT ACCEPTED.\nNCVES-GATE-00: OPEN / NOT ACCEPTED.\nPH-01: переход НЕ АВТОРИЗОВАН.\nPH-09: NOT_STARTED.\n\nПодтверждено:\n- 310 уникальных системных требований.\n- 38/38 кандидатов PH-00 и 38/38 строк матрицы Rev0.2.1.\n- Все 38 требований покрыты отчётами и доказательными матрицами с учётом SYS-017 и SYS-023 addenda.\n- Шесть исследовательских отчётов согласуются с 38 предварительными выводами Consolidated Research Synthesis.\n- Обе версии Batch 02 сохранены; базовая версия не подменена расширенной.\n- CI #66/#67 успешны на точном SHA 7472bd4c53aeaf36f95f11e13165027d44414563, но это структурные проверки, не исполнение acceptance tests.\n- 0/55 acceptance tests исполнено; 0/15 Owner Decisions записано.\n\nОткрыты четыре finding:\nF-001 MEDIUM: неверная self-path и устаревшее описание текущей редакции в мандате Rev0.2.1.\nF-002 MEDIUM: Batch 02 session-log addendum отсутствует в Documents; точная синхронизация не завершена.\nF-003 LOW: scope addendum ссылается на некорректную матрицу Rev0.2.0 вместо Rev0.2.1.\nF-004 LOW: synthesis сохраняет устаревшее описание дефекта предыдущего мандата.\n\nВнешняя проверка каждого URL первоисточника, пользовательские исследования и независимые Oracle не выполнены. Организационная и криптографическая независимость NOT ESTABLISHED.\n\nОТЧЁТ СОХРАНЁН:\nDocuments/ncves отчеты/аудитор-для-инженера/reports/20261224T200400Z-029_NCVES_PH00_CONTINUITY_MANDATE_AUDIT_Rev0.1.0.md\nGit blob SHA: ca971c91ae06e6f3319c8e8d79a257b93307f6ac\nПубликационный commit: 4016f7314016a9534b41e55a4fba92ca05860869\nMetadata correction commit: 25af168fcb0185705858c16a713f04714d940114\n\nОпубликованы также check register (30 проверок), findings CSV (4 находки), cross-repository sync matrix и 38-строчная synthesis fidelity matrix. Все шесть артефактов отчёта прочитаны обратно; Git blob SHA совпали. INDEX и LATEST обновлены и проверены.\n\nNCVES-AUDIT-028 остаётся AUDIT FAILED / OPEN. Ни одна из его девяти находок этим аудитом не закрыта. Репозиторий NCVES, его ветки, PR и нормативные документы не изменялись; запись выполнена только в аудиторский канал Documents.\n\nEAX: ARCHIVED / VERIFIED.\n```"
+}

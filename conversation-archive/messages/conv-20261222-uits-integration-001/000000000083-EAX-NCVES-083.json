@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-083",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-PH00-CONTINUITY-MANDATE-AUDIT-20261224-01",
+  "sequence": 83,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-24T20:10:01Z",
+  "previous_record_id": "EAX-NCVES-082",
+  "previous_record_blob_sha": "77d72f167a01a32a82778d35a56c4429eb82d70a",
+  "content_format": "text/markdown",
+  "content": "Продолжение восстановлено по EAX.\n\nRECOVERED / VERIFIED\n\nПодтверждена последовательность архива до EAX-NCVES-081, включая историю исследований PH-00 и отдельное сохранение двух версий Batch 02.\n\nВажное ограничение: файл NCVES_PH00_CONTINUITY_AND_MANDATE_AUDIT_HANDOFF_001.md на первом проходе не был обнаружен в Documents/main. После проверки веток он был найден в Documents, ветка research/ncves-ph00-continuity-reconciliation-20261224, и прочитан оттуда."
+}

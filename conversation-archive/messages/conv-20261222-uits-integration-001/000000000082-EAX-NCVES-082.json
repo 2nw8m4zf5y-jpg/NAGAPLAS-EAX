@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-082",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-PH00-CONTINUITY-MANDATE-AUDIT-20261224-01",
+  "sequence": 82,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-24T20:10:00Z",
+  "previous_record_id": "EAX-NCVES-081",
+  "previous_record_blob_sha": "55ee7044f58d94b47ef2364e8aac5624278058fb",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nПродолжи NCVES с последней подтверждённой точки.\n\nПрочитай файл:\nNCVES_PH00_CONTINUITY_AND_MANDATE_AUDIT_HANDOFF_001.md\n\nВыполни полный независимый READ-ONLY аудит в пределах указанного handoff:\n- мандат Rev0.2.1;\n- Roadmap Rev1.2.0;\n- System Contract Rev0.3.0;\n- PH-00 coverage matrix;\n- 38 исследовательских материалов;\n- Consolidated Research Synthesis;\n- точную синхронизацию NCVES и Documents;\n- корректность истории Batch 02 и сохранение обеих версий.\n\nСамостоятельно получи исходники и проверь SHA. Не принимай отчёты инженера за доказательство. Создай собственные конечные проверки, findings и вердикт. Не изменяй инженерные файлы и ветки. Сохрани аудиторский отчёт в назначенный каталог и выполни read-back.\n\nНе закрывай NCVES-AUDIT-028 автоматически. Не принимай PH-00 и не разрешай переход к PH-01 без выполнения критериев и решения владельца.\n```"
+}

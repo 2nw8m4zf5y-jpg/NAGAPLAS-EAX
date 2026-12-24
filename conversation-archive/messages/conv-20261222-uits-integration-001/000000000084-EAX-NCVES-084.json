@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-084",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-PH00-CONTINUITY-MANDATE-AUDIT-20261224-01",
+  "sequence": 84,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-24T20:10:02Z",
+  "previous_record_id": "EAX-NCVES-083",
+  "previous_record_blob_sha": "8c86753aef8cfc3d0c74112139e8b890aa8a5ffc",
+  "content_format": "text/markdown",
+  "content": "Проверка основных исходных данных дала следующие результаты.\n\n- **310/310** уникальных требований в реестре.\n- **38/38** требований действительно относятся к PH-00.\n- **38/38** присутствуют в исправленной матрице Rev0.2.1.\n- Все 38 требований имеют соответствующие исследовательские материалы и доказательные записи, включая дополнения SYS-017 и SYS-023.\n- Обе версии Batch 02 сохранены отдельно. Их различие документировано, подмены базовой версии не обнаружено.\n\nОбнаружены четыре документальных замечания, два из которых непосредственно затрагивают актуальность базовых ссылок и синхронизацию репозиториев."
+}
