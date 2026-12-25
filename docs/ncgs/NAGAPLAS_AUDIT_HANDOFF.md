@@ -609,3 +609,14 @@ Next bounded action: continue F-014 by binding the existing owner-decision candi
 
 
 HRA-039 final synchronization: implementation/test HEAD `64d404eeef82126b29be162483257a4cca79585f` (15 tests; push 49803268110 / 884 SUCCESS; NCGS PR 49803282300 / 912 SUCCESS; GigaChat 49803281814 / 912 SUCCESS, analyze SKIPPED). Final register/report sync commit `2eb2a56ec912b8d799936e89f08e3dc980e053bb`: push 49803715092 / 884 SUCCESS; NCGS PR 49803727540 / 912 SUCCESS; GigaChat 49803727699 / 912 SUCCESS, analyze SKIPPED. All final run heads and PR head were checked against the exact commit.
+
+
+## HRA-040 handoff — protected governance actor-role enforcement (2026-12-25)
+
+Research handoff to the NAGAPLAS Independent Auditor; READ-ONLY verification requested, not performed by this research report.
+
+- Source: Documents commit ecbdbd8784aa63882b3ae900c39596fce8a330b3, canonical NCGS blob 2eab2b84e087d60aba96e736aa000d7ae119d95d, §24.8 lines 768–778.
+- EAX inspected baseline: c7626503cd19a839e7358fdc0564c2e6530a44c1; oracle blob 1702e1bdd5cffe337e8e3c293d3a7683e40343b3; tests blob 1bbe9c01953efb62769264ff0bf436e1ba041f7e.
+- Research result: OBSERVED candidate gap. AUTOMATION author path can be permitted by optional policy; event_creator and cryptographic_signer lack explicit AI/AUTOMATION restrictions for protected artifact kinds. Exact details and proposed negative matrix are in docs/ncgs/reports/NCGS_HRA_040_PROTECTED_GOVERNANCE_ACTOR_ROLE_ENFORCEMENT.md.
+- Requested auditor checks: independently reproduce the policy-present AUTOMATION author counterexample; challenge event_creator and signer AI/AUTOMATION paths; verify that tests fail for the intended reason; assess whether persistence_writer automation is correctly separated from authorship/signature; inspect common-mode fixture assumptions.
+- Status: no implementation correction, no test execution, no independent verdict. NCGS-F-034 OPEN / UNDERSPECIFIED; T-325 PARTIAL; T-330 NOT EXECUTED. No Owner decision or AC closure requested.

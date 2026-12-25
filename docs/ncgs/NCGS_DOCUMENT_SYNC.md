@@ -443,3 +443,11 @@ This verifies the synchronized register/report snapshot, not normative NCGS acce
 
 
 HRA-039 final synchronization: implementation/test HEAD `64d404eeef82126b29be162483257a4cca79585f` (15 tests; push 49803268110 / 884 SUCCESS; NCGS PR 49803282300 / 912 SUCCESS; GigaChat 49803281814 / 912 SUCCESS, analyze SKIPPED). Final register/report sync commit `2eb2a56ec912b8d799936e89f08e3dc980e053bb`: push 49803715092 / 884 SUCCESS; NCGS PR 49803727540 / 912 SUCCESS; GigaChat 49803727699 / 912 SUCCESS, analyze SKIPPED. All final run heads and PR head were checked against the exact commit.
+
+
+## 2026-12-25 — HRA-040 EAX-only static research synchronization
+
+- Canonical Documents main commit: ecbdbd8784aa63882b3ae900c39596fce8a330b3; NCGS Rev0.3.2 source blob remains 2eab2b84e087d60aba96e736aa000d7ae119d95d.
+- EAX research branch inspected baseline: research/ncgs-governance-audit-20261213, HEAD c7626503cd19a839e7358fdc0564c2e6530a44c1.
+- HRA-040 records a static candidate-coverage gap under existing F-034. New report and register updates are EAX-only and non-normative.
+- No Documents source/schema/metadata/event/approval record changed. No code or test changed. T-330 NOT EXECUTED. F-034 remains OPEN / UNDERSPECIFIED; no AC closure.

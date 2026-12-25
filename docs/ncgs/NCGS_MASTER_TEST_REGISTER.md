@@ -650,3 +650,10 @@ Fifteen owner-approval signature tests pass on latest implementation/test HEAD `
 
 
 HRA-039 final synchronization: implementation/test HEAD `64d404eeef82126b29be162483257a4cca79585f` (15 tests; push 49803268110 / 884 SUCCESS; NCGS PR 49803282300 / 912 SUCCESS; GigaChat 49803281814 / 912 SUCCESS, analyze SKIPPED). Final register/report sync commit `2eb2a56ec912b8d799936e89f08e3dc980e053bb`: push 49803715092 / 884 SUCCESS; NCGS PR 49803727540 / 912 SUCCESS; GigaChat 49803727699 / 912 SUCCESS, analyze SKIPPED. All final run heads and PR head were checked against the exact commit.
+
+
+| NCGS-T-330 | MANDATORY | F-034 / HRA-040 | Protected governance artifact × role × actor-type negative matrix: record_author, event_creator and cryptographic_signer for AI/AUTOMATION across OWNER_DECISION, HUMAN_ATTESTATION, DELEGATION and TRANSITION_EVENT; include human positive controls and automation persistence-writer boundary control | AI/AUTOMATION author/create/sign paths rejected for protected records; valid human controls pass; persistence-only automation not conflated with record authorship | Independent role-policy oracle plus exact resolver/signature fixtures | NOT EXECUTED — static gap identified; no runtime test or CI execution in HRA-040 |
+
+## NCGS-T-330 planning record — HRA-040 / E-134
+
+T-330 is a proposed discriminating test matrix only. It has not been implemented or executed. Existing T-325 CI results do not cover the missing actor-role counterexamples. MTR remains DRAFT / NOT FROZEN; NCGS-F-034 remains OPEN; no AC-021/AC-016 status changes.

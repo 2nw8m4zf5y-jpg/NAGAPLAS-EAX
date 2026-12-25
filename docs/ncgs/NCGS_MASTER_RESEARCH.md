@@ -913,3 +913,10 @@ The verifier now returns decision/registry schema errors before owner/key semant
 
 
 HRA-039 final synchronization: implementation/test HEAD `64d404eeef82126b29be162483257a4cca79585f` (15 tests; push 49803268110 / 884 SUCCESS; NCGS PR 49803282300 / 912 SUCCESS; GigaChat 49803281814 / 912 SUCCESS, analyze SKIPPED). Final register/report sync commit `2eb2a56ec912b8d799936e89f08e3dc980e053bb`: push 49803715092 / 884 SUCCESS; NCGS PR 49803727540 / 912 SUCCESS; GigaChat 49803727699 / 912 SUCCESS, analyze SKIPPED. All final run heads and PR head were checked against the exact commit.
+
+
+## HRA-040 — Protected governance actor-role enforcement gap (2026-12-25)
+
+A bounded static review compared canonical NCGS §24.8 with the EAX actor-separation candidate and tests. The canonical source at Documents commit ecbdbd8784aa63882b3ae900c39596fce8a330b3, blob 2eab2b84e087d60aba96e736aa000d7ae119d95d, prohibits AI/automation from creating, modifying or signing human approval, attestation, delegation and transition records (lines 768–778). EAX oracle blob 1702e1bdd5cffe337e8e3c293d3a7683e40343b3 blocks AI/MIXED authoring for protected kinds, but its AUTOMATION author branch permits the operation when an optional policy object exists (lines 121–122). Its event_creator and cryptographic_signer branches bind identity/digest but do not restrict AI/AUTOMATION actor types (lines 123–147). Tests blob 1bbe9c01953efb62769264ff0bf436e1ba041f7e checks AI author rejection but tests AUTOMATION only on a PATCH and omits protected event_creator/signer negative cases (lines 164–182).
+
+Disposition: OBSERVED EAX CANDIDATE COVERAGE GAP; runtime counterexample NOT EXECUTED; no canonical NCGS defect established. NCGS-F-034 remains OPEN / UNDERSPECIFIED; T-325 remains PARTIAL. See docs/ncgs/reports/NCGS_HRA_040_PROTECTED_GOVERNANCE_ACTOR_ROLE_ENFORCEMENT.md. Proposed T-330 is NOT EXECUTED; no NCGS acceptance criterion closed.
