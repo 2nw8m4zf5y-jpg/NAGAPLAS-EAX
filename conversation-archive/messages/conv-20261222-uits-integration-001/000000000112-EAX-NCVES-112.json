@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-112",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-MANDATE-AUDIT-READONLY-20261225-01",
+  "sequence": 112,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-25T12:28:40.954Z",
+  "previous_record_id": "EAX-NCVES-111",
+  "previous_record_blob_sha": "a316a507784e6fc81ccfc56f64cfaa610fbc193f",
+  "content_format": "text/markdown",
+  "content": "Проверь мандат ncves в режиме&#x20;\n```plaintext\nREAD-ONLY\n```"
+}
