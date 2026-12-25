@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-125",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-ID-UNIVERSE-20261225-04",
+  "sequence": 125,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-25T17:26:06Z",
+  "previous_record_id": "EAX-NCVES-124",
+  "previous_record_blob_sha": "9cb86846e13d6687415f27b422f602154356af03",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nПродолжил NCVES по мандату. Выполнил реальную проверку источников и сохранил результаты в обеих ветках разработки.\n\n1. ЗАКРЕПЛЁННЫЙ КОРПУС\n- NCVES: 204 файла, 222 tree entries.\n- Documents: 272 файла, 287 tree entries.\n- NAGAPLAS-EAX: 1 011 файлов, 1 031 tree entries.\n- Всего: 1 487 файлов. Все три Git tree ответа: truncated=false.\n- Source tree manifest содержит все 1 487 путей, blob SHA, размеры и точные source commit/ref.\n\n2. ПЕРВАЯ ЧАСТИЧНАЯ ВЫГРУЗКА ID\n- Просканированы 8 основных файлов NCVES: 4 296 regex-вхождений и 508 уникальных кандидатов.\n- Это лексические кандидаты, не 508 подтверждённых объектов: ссылки, повторы, примеры и определения ещё требуют классификации.\n- В реестре acceptance tests ровно 55 строк, но не 55 FND-ID. Найдены 9 префиксов:\n  FND=21, SRC=6, DM=5, ID=4, WP=4, ST=3, EVD=4, EXT=2, ORC=6.\n- Исправлена классификация. Общий предварительный subtotal 512 записей не изменился: 55 тестов считаются одной популяцией, независимо от девяти префиксов.\n- Зарегистрировано IDU-011 / HIGH / OPEN: ошибочная классификация всех 55 тестов как FND.\n\n3. СОХРАНЁННЫЕ АРТЕФАКТЫ\n- Source tree manifest Rev0.1.0; blob f9cd55f5a0ed0656fb035ad6511462d1bdfbcfc6.\n- Stage 0 Addendum 004; blob 0d593ae7631589415aca3b077f1060697c9c0c41.\n- Stage 0 Addendum 005; blob 28ff7732cddbca801fe733aecd0b0f520a66d895.\n- Stage 0 Addendum 006 с исправлением метаданных; blob c8cad1703bf0a2935719ec1080df9e450bd03e0a.\n- Corrected family catalogue Rev0.1.2; blob 86028836fb1c06bc93f7f707bcb07de83ee2f198.\n- Corrected baseline inventory Rev0.1.2; blob e79fbfcf423c7a4c14d6c4aaf2af7f92d241a759.\n- Exact 55-ID test catalogue; blob 085ca4ef30459bf8c25774f9f5817d014d073639.\n- Nine-prefix reconciliation; blob ca04c36fe95af1839790ad191f48861b4f6c35c5.\n- Все перечисленные файлы прочитаны обратно; blob SHA совпадают в NCVES и Documents.\n\n4. GITHUB HEAD\n- NCVES engineering/ncves-id-universe-layered-20261225: 05af301aa61202915ee3df26a0bb1aafe6989bfb.\n- Documents engineering/ncves-id-universe-layered-20261225: 7fdaa1658b021b3252e3bad80ffea92cd2dbf29d.\n- Main не изменялась. Merge и PR не выполнялись.\n\n5. СТАТУС\nStage 0: IN PROGRESS.\nLayer 1: IN PROGRESS.\nL1-B001: SOURCE OCCURRENCES OBSERVED; NOT CLOSED.\nПолный content scan 1 487 файлов: NOT EXECUTED.\nAuditor: NOT STARTED.\nProduction ID allocation: DISABLED.\nOwner baseline decision: PENDING.\n\nСледующий шаг: продолжить occurrence extraction по оставшимся файлам NCVES и Documents, затем отдельно обработать архивные и внешние ID. Layer 1 не передаётся аудитору, пока все группы по 25 не будут обработаны. Layer 2 не начинается до полного аудита и исправлений Layer 1.\n```"
+}
