@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-121",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-ID-UNIVERSE-20261225-02",
+  "sequence": 121,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-25T15:39:01.166Z",
+  "previous_record_id": "EAX-NCVES-120",
+  "previous_record_blob_sha": "65c09427824d576604af756d24faf3a623321ad8",
+  "content_format": "text/markdown",
+  "content": "EAX ARCHIVED / VERIFIED: пользовательская запись EAX-NCVES-119 и ответ EAX-NCVES-120 прочитаны обратно; содержимое совпадает точно. Branch conversation-archive/bootstrap; commit a0a57139dda0a53260f5291402509a928d71a7fc."
+}
