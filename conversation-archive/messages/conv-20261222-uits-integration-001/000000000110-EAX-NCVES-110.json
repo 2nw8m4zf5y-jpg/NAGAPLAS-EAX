@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-110",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-MANDATE-REV030-20261225-01",
+  "sequence": 110,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-25T11:00:00.000Z",
+  "previous_record_id": "EAX-NCVES-109",
+  "previous_record_blob_sha": "6305a9086bff009ccb339cec5597b61c776575da",
+  "content_format": "text/markdown",
+  "content": "Отлично! Обнови мандат с этими улучшениями, но примени эти улучшения как улучшили бы мировые исследовательские компании по нашему топ 100 компании!"
+}

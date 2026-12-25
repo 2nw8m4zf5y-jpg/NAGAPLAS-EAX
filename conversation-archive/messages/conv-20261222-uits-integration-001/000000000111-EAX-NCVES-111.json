@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-111",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-MANDATE-REV030-20261225-01",
+  "sequence": 111,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-25T11:00:01.000Z",
+  "previous_record_id": "EAX-NCVES-110",
+  "previous_record_blob_sha": "40f52b8e957b452620de445161487770d1a5aff1",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nNCVES — МАНДАТ ОБНОВЛЁН ДО REV0.3.0\n\nСтатус: DRAFT / OWNER APPROVAL REQUIRED.\nНормативное действие: отсутствует до явного утверждения владельцем.\n\nСОХРАНЕНИЕ И СИНХРОНИЗАЦИЯ\n- Исходная Rev0.2.0 сохранена без изменений.\n- Новая Rev0.3.0 создана в отдельной ветке:\n  mandate/ncves-rev0.3.0-continuous-research\n- Documents:\n  мандаты/NCVES_ENGINEERING_MANDATE_Rev0.3.0.md\n  Commit: cfe43752ff70ccc15b741bc2b04dd3004b421e26\n  Blob: 0a6750401dc8b79ddfdf2733c72aaed2fc400088\n- NCVES:\n  specifications/NCVES_ENGINEERING_MANDATE_Rev0.3.0.md\n  Commit: af0fabd440652f89883958bea7d9ff295ead6410\n  Blob: 0a6750401dc8b79ddfdf2733c72aaed2fc400088\n- Полный read-back обеих копий выполнен: 56 976 символов, содержимое и Git blob SHA совпадают.\n- main не изменялся. Merge и PR не выполнялись.\n\nЧТО ДОБАВЛЕНО\n1. NGRE-100: доказательная методика исследования 100 организаций, паспорта, источники, контрдоказательства, оценка покрытия и ограничения IP. Выборка не объявляется рейтингом лучших.\n2. Continuity Engine: восстановление точного состояния по EAX и реальным репозиториям.\n3. Autonomous Work Queue: стабильные Task ID, приоритеты, зависимости и критерии завершения.\n4. Bounded execution loop: переход к следующей разрешённой задаче без искусственного ожидания нового указания.\n5. Защита от бесконечных повторов, ложной активности и выдуманного фонового выполнения.\n6. Dependency Graph Engine: сквозная трассировка от источника и требования до теста, Oracle, дефекта и решения.\n7. Independent Oracle Engine: независимые expected results, контроль общих зависимостей и запрет semantic PASS без Oracle.\n8. Defect Lifecycle Engine: стабильные ID, первопричина, исправление, регрессия и независимый ретест.\n9. Evidence Control и Repository Sync: точные SHA, read-back, custody-ограничения и синхронизация зеркал.\n10. Blocker Resolution Engine: изоляция блокеров и продолжение независимых безопасных задач.\n11. Evolution Engine: улучшения только через гипотезу, пилот, измерение и разрешение владельца.\n12. 15 conformance tests самого мандата.\n\nВАЖНЫЕ ОГРАНИЧЕНИЯ\n- Это обновление документа, а не реализация перечисленных подсистем.\n- NGRE-100 использует публично документированные практики, не закрытые корпоративные процессы.\n- Непрерывность означает сохранение состояния и возобновление при следующем запуске, а не обещание работы 24/7.\n- NCGS, системный контракт, frozen registers, Owner Decisions и фазовые ворота не менялись.\n- PH-01 не открывался. Независимая приёмка не заявляется.\n\nСледующий корректный шаг: независимое рассмотрение Rev0.3.0 аудитором в READ-ONLY режиме. После замечаний — исправления отдельной ревизией и явное решение владельца об утверждении.\n```"
+}
