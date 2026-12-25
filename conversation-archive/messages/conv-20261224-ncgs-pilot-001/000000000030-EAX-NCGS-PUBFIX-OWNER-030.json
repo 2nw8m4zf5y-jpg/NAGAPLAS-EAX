@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-PUBFIX-OWNER-030",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "NCGS-CORR001-PUB-FIX-20261225",
+  "sequence": 30,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-25T09:02:01.213Z",
+  "previous_record_id": "EAX-NCGS-PACKAGE-CHECK-AUDITOR-029",
+  "previous_record_blob_sha": "048b6157f1e132ff44e914e77b910a7ea76d4d63",
+  "content_format": "text/markdown",
+  "content": "Исправляй то что нужно исправить! Строго по мандату ncgs!"
+}
