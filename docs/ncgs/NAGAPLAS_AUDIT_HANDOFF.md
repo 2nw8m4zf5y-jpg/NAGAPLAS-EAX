@@ -620,3 +620,8 @@ Research handoff to the NAGAPLAS Independent Auditor; READ-ONLY verification req
 - Research result: OBSERVED candidate gap. AUTOMATION author path can be permitted by optional policy; event_creator and cryptographic_signer lack explicit AI/AUTOMATION restrictions for protected artifact kinds. Exact details and proposed negative matrix are in docs/ncgs/reports/NCGS_HRA_040_PROTECTED_GOVERNANCE_ACTOR_ROLE_ENFORCEMENT.md.
 - Requested auditor checks: independently reproduce the policy-present AUTOMATION author counterexample; challenge event_creator and signer AI/AUTOMATION paths; verify that tests fail for the intended reason; assess whether persistence_writer automation is correctly separated from authorship/signature; inspect common-mode fixture assumptions.
 - Status: no implementation correction, no test execution, no independent verdict. NCGS-F-034 OPEN / UNDERSPECIFIED; T-325 PARTIAL; T-330 NOT EXECUTED. No Owner decision or AC closure requested.
+
+
+## HRA-040-CORR-001 — corrected auditor handoff scope (2026-12-25)
+
+Correction to the preceding HRA-040 handoff: NCGS §24.8 line 770 explicitly prohibits AI, not AI/automation as a combined class, from creating/modifying/signing protected records. Line 778 separately limits delegation of specified Owner actions to AI/automation. Auditor should independently test AI event_creator and AI cryptographic_signer paths, while treating automation record-author/event-creator/signer authority as an Owner-policy question unless another exact clause resolves it. Preserve persistence_writer as distinct from authorship/signature. T-330 broad matrix superseded; T-331 narrowed AI-only test NOT EXECUTED. No independent verdict or Owner decision is recorded.

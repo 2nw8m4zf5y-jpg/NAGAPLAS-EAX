@@ -451,3 +451,8 @@ HRA-039 final synchronization: implementation/test HEAD `64d404eeef82126b29be162
 - EAX research branch inspected baseline: research/ncgs-governance-audit-20261213, HEAD c7626503cd19a839e7358fdc0564c2e6530a44c1.
 - HRA-040 records a static candidate-coverage gap under existing F-034. New report and register updates are EAX-only and non-normative.
 - No Documents source/schema/metadata/event/approval record changed. No code or test changed. T-330 NOT EXECUTED. F-034 remains OPEN / UNDERSPECIFIED; no AC closure.
+
+
+## 2026-12-25 — HRA-040-CORR-001 source-interpretation correction
+
+The first HRA-040 report/register synchronization overstated the scope of NCGS §24.8 line 770. Correction: line 770 expressly prohibits AI; line 778 separately refers to AI/automation for specified Owner actions. The correction record is EAX-only and append-only. Documents canonical source remains unchanged at commit ecbdbd8784aa63882b3ae900c39596fce8a330b3, blob 2eab2b84e087d60aba96e736aa000d7ae119d95d. AI event_creator/signer gaps remain candidate observations; automation semantics remain UNKNOWN / UNDERSPECIFIED. T-331 NOT EXECUTED.

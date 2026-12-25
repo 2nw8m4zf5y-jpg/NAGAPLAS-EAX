@@ -657,3 +657,10 @@ HRA-039 final synchronization: implementation/test HEAD `64d404eeef82126b29be162
 ## NCGS-T-330 planning record — HRA-040 / E-134
 
 T-330 is a proposed discriminating test matrix only. It has not been implemented or executed. Existing T-325 CI results do not cover the missing actor-role counterexamples. MTR remains DRAFT / NOT FROZEN; NCGS-F-034 remains OPEN; no AC-021/AC-016 status changes.
+
+
+| NCGS-T-331 | MANDATORY | F-034 / HRA-040-CORR-001 | Protected governance artifact × AI role matrix: AI event_creator and AI cryptographic_signer rejection; retain AI record_author rejection; include valid HUMAN positive controls | AI cannot create or sign protected governance records; valid human controls pass | Actor-role oracle with exact identity and signature fixtures | NOT EXECUTED — narrowed candidate test proposal only |
+
+## NCGS-T-330 scope correction — HRA-040-CORR-001
+
+T-330's original broad AI/AUTOMATION matrix is superseded. Do not treat AUTOMATION as prohibited by §24.8 line 770 without an Owner-controlled interpretation. Automation authority and persistence-writer semantics remain UNKNOWN / UNDERSPECIFIED. T-331 narrows the mandatory negative checks to AI; it is NOT EXECUTED. MTR remains DRAFT / NOT FROZEN.

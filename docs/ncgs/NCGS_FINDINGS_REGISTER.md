@@ -659,3 +659,8 @@ HRA-039 final synchronization: implementation/test HEAD `64d404eeef82126b29be162
 HRA-040 observed a candidate-level enforcement gap in the EAX actor-separation oracle: AUTOMATION record authorship can pass for protected governance artifact kinds when an optional policy object is present; event_creator and cryptographic_signer actor types are not independently restricted for those kinds. This is relevant to the existing NCGS-F-034 scope. It does not establish a defect in canonical NCGS Rev0.3.2 and does not create a new Finding ID.
 
 Disposition unchanged: NCGS-F-034 OPEN / UNDERSPECIFIED; engineering acknowledgement is not correction or acceptance; independent verification and Owner authority remain outstanding. Evidence/report: HRA-040, E-134. Proposed test: T-330 NOT EXECUTED.
+
+
+## HRA-040-CORR-001 — interpretation correction under NCGS-F-034 (2026-12-25)
+
+The initial HRA-040 summary overstated §24.8 by applying the AI-only prohibition in line 770 to AUTOMATION. Corrected reading: AI is expressly prohibited from creating/modifying/signing the protected records; the inspected clauses do not establish the same categorical ban for AUTOMATION. Automation authority remains UNKNOWN / UNDERSPECIFIED; do not infer permission from the candidate's optional policy object. The AI event_creator and AI cryptographic_signer candidate coverage gaps remain. NCGS-F-034 remains OPEN / UNDERSPECIFIED. See docs/ncgs/reports/NCGS_HRA_040_CORRECTION_001.md.
