@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-120",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-ID-UNIVERSE-20261225-02",
+  "sequence": 120,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-25T15:38:37.491Z",
+  "previous_record_id": "EAX-NCVES-119",
+  "previous_record_blob_sha": "fc11eccf900b8933eb62302e0ef7a24db3421b1b",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nПродолжил Stage 0 по мандату. Аудит не запускал, production ID не выдавал.\n\n1. ВОССТАНОВЛЕНИЕ И ИСТОЧНИКИ\n- EAX: записи 116–118 и их цепочка прочитаны; RECOVERED / VERIFIED.\n- NCVES source branch: engineering/ncves-audit031-remediation-20261225-v2, commit 85883a9d79e9cb0f62354aae2eba9a64f1d6ddcb, 204 файла.\n- Documents working branch: 151 файл.\n- EAX archive tree: 1 006 путей.\n- Текущая ID-universe ветка NCVES содержит только 9 путей, поэтому сама по себе не является полным корпусом источников.\n\n2. ИСПРАВЛЕНИЕ ROADMAP\nРанее было ошибочно сказано, что blob Rev1.2.0 не найден. Он найден и прочитан:\n- Rev1.0.0: 88 Work Item ID.\n- Rev1.2.0: 94 Work Item ID.\n- Разница: 6 ID, перечисленных в Addendum 002.\n- Rev1.2.0 совпадает с её каталогом; контракт Rev0.3.0 прямо ссылается на Rev1.2.0.\nОбе версии остаются DRAFT. Владелец ещё не утвердил единый baseline.\n\n3. НОВЫЙ РИСК\nОбнаружена коллизия FND: стандарт использует FND для Finding, а действующий native register уже использует FND-001…055 для Foundation Acceptance Tests. Автоматически переименовывать или переинтерпретировать эти ID нельзя.\n\n4. ПОДТВЕРЖДЁННЫЙ ПРЕДВАРИТЕЛЬНЫЙ ОБЪЁМ\n512 записей — только provisional Rev1.2-aligned subtotal, не полный ID universe. При выборе Rev1.0 арифметический subtotal был бы 506. 31 proposed prefix и 13 UITS namespace entries пока не имеют утверждённого crosswalk.\n\n5. СОХРАНЕНИЕ\nСоздан и повторно прочитан в обоих репозиториях:\nresearch/id-universe/NCVES_ID_UNIVERSE_STAGE0_DISCOVERY_ADDENDUM_002.md\n\nОдинаковый Git blob SHA в NCVES и Documents:\ncb1310cf0d32718b8825deb1a0b7306dd295a4d7\n\nNCVES commit:\n7d21d6b253bdef9bf6250195ca8a82249b08af7d\n\nDocuments commit:\n5f58e6a80f601ae27dfbf953f7608ffa2b5bc52f\n\n6. СТАТУС\nStage 0: IN PROGRESS.\nLayer 1: IN PROGRESS.\nL1-B001: SOURCE OCCURRENCES OBSERVED; не закрыт.\nAuditor: NOT STARTED.\nProduction UITS allocation: DISABLED.\nСледующая работа: полный occurrence ledger по NCVES, Documents и EAX, классификация OBJECT / DOCUMENT_ID / REFERENCE / ALIAS / EXAMPLE / TEMPLATE / EXTERNAL_ID / GIT_OBJECT / ARCHIVE_RECORD / UNKNOWN. После фиксации полного baseline продолжу пакеты Layer 1 по 25.\n```"
+}
