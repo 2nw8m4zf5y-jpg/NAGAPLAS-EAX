@@ -40,3 +40,8 @@ The Level-4 candidate generator verifies the exact frozen Master Test Register v
 - `VERIFIED_MATCH` requires matching native/UITS qualified-key digests, an active candidate, structured versioned review provenance pinned to source snapshots, and an injected review verifier. No trusted review verifier is configured by this module, so verified mapping promotion fails closed by default. Event `actor` and `actor_role` fields are recorded as claims only; they do not authenticate a person, grant authority, or satisfy an independent review gate.
 - Git/SQLite append-only controls do not establish WORM custody, cryptographic authorship, external trust-root independence or resistance to an administrator replacing the database file.
 - No source repository writes, migration, runtime activation, Level 4 register mutation, or owner/auditor acceptance are implied.
+
+
+## Contract structural element candidates
+
+The NCVES Universal System Contract Rev0.1.0 structural decomposition is maintained as a version-pinned, non-production candidate bundle in `candidates/contract-elements/`. It contains native `NCVES-CEL-######` IDs and `UITS-CONTRACT-########` TEST-mode candidates. All mappings remain `NOT_REVIEWED`; production allocation, source write-back and runtime consumption remain disabled. The candidate bundle is validated by `validate_bundle` and exercised through SQLite TEST-namespace round-trip tests. The canonical source catalogue and mirrored registry export remain in the NCVES repository's `research/id-universe/` directory.
