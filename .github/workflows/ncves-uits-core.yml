@@ -1,0 +1,75 @@
+name: NCVES UITS Core Verification
+
+on:
+  push:
+    branches:
+      - engineering/ncves-uits-core-registry-20261222
+    paths:
+      - "ncves/uits/**"
+      - "docs/engineering/assistant-completion-status.md"
+      - ".github/workflows/ncves-uits-core.yml"
+  pull_request:
+    branches:
+      - main
+      - engineering/ncves-audit020-adv01-owner-binding-20261222
+    paths:
+      - "ncves/uits/**"
+      - "docs/engineering/assistant-completion-status.md"
+      - ".github/workflows/ncves-uits-core.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ncves-uits-core-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: UITS schema, semantic, persistence and Level-4 identity tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout exact commit and pinned source history
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up Python 3.14
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14"
+      - name: Install pinned NCVES validation dependencies
+        run: python -m pip install -r ncves/requirements-dev.txt
+      - name: Validate Draft 2020-12 schema meta-schema
+        run: PYTHONPATH=. python -m ncves.uits.cli check-schemas
+      - name: Compile UITS implementation
+        run: python -m compileall -q ncves/uits
+      - name: Execute UITS adversarial and persistence tests
+        run: PYTHONPATH=. python -m unittest discover -s ncves/uits/tests -p "test_*.py" -v
+      - name: Execute read-only pilot on exact pinned Documents registry snapshot
+        run: >-
+          PYTHONPATH=. python -m ncves.uits.cli pilot
+          ncves/uits/tests/fixtures/documents-registry-snapshot-20261222/registry
+          --output "$RUNNER_TEMP/ncves-uits-readonly-pilot.json"
+      - name: Build 250-case Level-4 UITS TEST identity candidate
+        run: >-
+          PYTHONPATH=. python -m ncves.uits.build_l4_test_identity_candidate
+          --output "$RUNNER_TEMP/ncves-uits-l4-250-identity-candidate.json"
+      - name: Record pilot and identity-candidate digests
+        run: |
+          sha256sum "$RUNNER_TEMP/ncves-uits-readonly-pilot.json" > "$RUNNER_TEMP/ncves-uits-readonly-pilot.sha256"
+          sha256sum "$RUNNER_TEMP/ncves-uits-l4-250-identity-candidate.json" > "$RUNNER_TEMP/ncves-uits-l4-250-identity-candidate.sha256"
+      - name: Upload UITS and Level-4 identity evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ncves-uits-l4-identity-candidate-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/ncves-uits-readonly-pilot.json
+            ${{ runner.temp }}/ncves-uits-readonly-pilot.sha256
+            ${{ runner.temp }}/ncves-uits-l4-250-identity-candidate.json
+            ${{ runner.temp }}/ncves-uits-l4-250-identity-candidate.sha256
+          if-no-files-found: error
+          retention-days: 30

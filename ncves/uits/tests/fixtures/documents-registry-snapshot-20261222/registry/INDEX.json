@@ -1,0 +1,63 @@
+{
+  "schema_version": "0.1.0",
+  "artifact_id": "NAGAPLAS-NCVES-CORE-REGISTRY-INDEX-001",
+  "status": "PROPOSED_NOT_APPROVED",
+  "files": [
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/event_log.jsonl",
+      "role": "EVENT_STREAM"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/GIT_BLOB_SHA_INDEX.json",
+      "role": "INTEGRITY_INDEX"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/identity_mapping_registry.json",
+      "role": "REGISTRY_DATA_OR_SCHEMA"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/namespace_catalogue.json",
+      "role": "REGISTRY_DATA_OR_SCHEMA"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/native_identity_registry.json",
+      "role": "REGISTRY_DATA_OR_SCHEMA"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/README.md",
+      "role": "CONTROL_DOCUMENT"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/registry_manifest.json",
+      "role": "REGISTRY_DATA_OR_SCHEMA"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/registry_schemas.json",
+      "role": "REGISTRY_DATA_OR_SCHEMA"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/relationship_registry.json",
+      "role": "REGISTRY_DATA_OR_SCHEMA"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/revision_binding_registry.json",
+      "role": "REGISTRY_DATA_OR_SCHEMA"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/source_authority_registry.json",
+      "role": "REGISTRY_DATA_OR_SCHEMA"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/source_snapshot_registry.json",
+      "role": "REGISTRY_DATA_OR_SCHEMA"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/uits_identity_registry.json",
+      "role": "REGISTRY_DATA_OR_SCHEMA"
+    },
+    {
+      "path": "дорожные карты контрактов/UITS-NCVES-Integration-Rev0.3/NCVES-Core-Registry-Rev0.1/VALIDATION_AND_SYNC.md",
+      "role": "CONTROL_DOCUMENT"
+    }
+  ]
+}

@@ -1,0 +1,682 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:nagaplas:ncves:uits:core-registry:0.1.0",
+  "title": "NCVES UITS Core Registry bundle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "revision",
+    "status",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "registry_id": {
+      "const": "NAGAPLAS-NCVES-CORE-REGISTRY-001"
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "minLength": 1
+    },
+    "records": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authorities",
+        "namespaces",
+        "snapshots",
+        "native_identities",
+        "uits_identities",
+        "mappings",
+        "relationships",
+        "revision_bindings",
+        "events"
+      ],
+      "properties": {
+        "authorities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authority"
+          }
+        },
+        "namespaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/namespace"
+          }
+        },
+        "snapshots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/snapshot"
+          }
+        },
+        "native_identities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/native_identity"
+          }
+        },
+        "uits_identities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/uits_identity"
+          }
+        },
+        "mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mapping"
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relationship"
+          }
+        },
+        "revision_bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/revision_binding"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "ref",
+        "commit_sha",
+        "path",
+        "blob_sha"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blob_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority_id",
+        "repository",
+        "role",
+        "write_policy"
+      ],
+      "properties": {
+        "authority_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "write_policy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "namespace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "namespace_id",
+        "object_type",
+        "native_id_pattern",
+        "authority",
+        "authority_class"
+      ],
+      "properties": {
+        "namespace_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_id_pattern": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_class": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_key",
+        "repository",
+        "ref",
+        "commit_sha",
+        "objects"
+      ],
+      "properties": {
+        "snapshot_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "blob_sha"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "blob_sha": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "native_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "native_identity_ref",
+        "source_authority_id",
+        "repository",
+        "namespace_id",
+        "object_type",
+        "scope",
+        "native_id",
+        "source_binding"
+      ],
+      "properties": {
+        "native_identity_ref": {
+          "type": "string",
+          "pattern": "^native:sha256:[0-9a-f]{64}$"
+        },
+        "source_authority_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_binding": {
+          "$ref": "#/$defs/source_binding"
+        }
+      }
+    },
+    "uits_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "uits_id",
+        "namespace",
+        "identity_key_sha256",
+        "created_at",
+        "status",
+        "allocation_mode"
+      ],
+      "properties": {
+        "uits_id": {
+          "type": "string",
+          "pattern": "^UITS-[A-Z][A-Z0-9-]{0,15}-[0-9]{8}$"
+        },
+        "namespace": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]{0,15}$"
+        },
+        "identity_key_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": [
+            "ACTIVE",
+            "SUPERSEDED",
+            "RETIRED"
+          ]
+        },
+        "allocation_mode": {
+          "enum": [
+            "TEST",
+            "PRODUCTION"
+          ]
+        }
+      }
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mapping_id",
+        "native_identity_ref",
+        "mapping_status",
+        "candidate_uits_identity",
+        "source_bindings",
+        "evidence_refs",
+        "common_mode_dependencies",
+        "review"
+      ],
+      "properties": {
+        "mapping_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "native_identity_ref": {
+          "type": "string",
+          "pattern": "^native:sha256:[0-9a-f]{64}$"
+        },
+        "mapping_status": {
+          "enum": [
+            "VERIFIED_MATCH",
+            "PROBABLE_MATCH",
+            "AMBIGUOUS",
+            "CONFLICT",
+            "UNMAPPED",
+            "NOT_REVIEWED"
+          ]
+        },
+        "candidate_uits_identity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_bindings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source_binding"
+          }
+        },
+        "evidence_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "common_mode_dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version",
+            "status",
+            "review_id",
+            "reviewer_identity",
+            "verdict",
+            "target_native_identity_ref",
+            "target_identity_key_sha256",
+            "target_source_binding",
+            "review_source_binding",
+            "evidence_sha256",
+            "report_blob_sha",
+            "decision_scope",
+            "trust_binding_ref",
+            "auto_promoted"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "0.1.0"
+            },
+            "status": {
+              "enum": [
+                "PENDING_INDEPENDENT_REVIEW",
+                "VERIFIED",
+                "REJECTED"
+              ]
+            },
+            "review_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reviewer_identity": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verdict": {
+              "enum": [
+                null,
+                "VERIFIED_MATCH",
+                "REJECTED",
+                "REVIEW_REQUIRED"
+              ]
+            },
+            "target_native_identity_ref": {
+              "type": "string",
+              "pattern": "^native:sha256:[0-9a-f]{64}$"
+            },
+            "target_identity_key_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "target_source_binding": {
+              "$ref": "#/$defs/source_binding"
+            },
+            "review_source_binding": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/source_binding"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "evidence_sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "report_blob_sha": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "decision_scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "trust_binding_ref": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "auto_promoted": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relationship_id",
+        "type",
+        "source_ref",
+        "target_ref",
+        "authority_class",
+        "source_binding",
+        "review_status"
+      ],
+      "properties": {
+        "relationship_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "CONTAINS",
+            "PART_OF",
+            "SPECIFIES",
+            "DERIVED_FROM",
+            "IMPLEMENTS",
+            "DEPENDS_ON",
+            "VERIFIED_BY",
+            "EXECUTED_BY",
+            "ORACLED_BY",
+            "EVIDENCED_BY",
+            "REVIEWED_BY",
+            "ACCEPTED_BY",
+            "AFFECTED_BY",
+            "SUPERSEDES",
+            "SPLIT_FROM",
+            "MERGED_INTO",
+            "ALIASES_CANDIDATE"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_class": {
+          "enum": [
+            "SOURCE_OWNED_READ_ONLY",
+            "UITS_MAPPING_OWNED",
+            "OWNER_DECISION_BOUND",
+            "AUDITOR_VERDICT_BOUND"
+          ]
+        },
+        "source_binding": {
+          "$ref": "#/$defs/source_binding"
+        },
+        "review_status": {
+          "enum": [
+            "NOT_REVIEWED",
+            "PENDING",
+            "REVIEWED",
+            "DISPUTED",
+            "REJECTED"
+          ]
+        }
+      }
+    },
+    "revision_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "binding_id",
+        "identity_ref",
+        "source_binding",
+        "valid_from",
+        "supersedes_binding_id",
+        "status"
+      ],
+      "properties": {
+        "binding_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_binding": {
+          "$ref": "#/$defs/source_binding"
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "supersedes_binding_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "CURRENT",
+            "SUPERSEDED",
+            "INVALIDATED",
+            "UNKNOWN"
+          ]
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "sequence",
+        "event_type",
+        "target_ref",
+        "actor",
+        "actor_role",
+        "timestamp",
+        "previous_event_hash",
+        "after_state",
+        "reason",
+        "event_hash"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor_role": {
+          "enum": [
+            "SYSTEM",
+            "ENGINEERING",
+            "OWNER",
+            "AUDITOR",
+            "SOURCE_AUTHORITY"
+          ]
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "previous_event_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "after_state": {
+          "type": "object"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

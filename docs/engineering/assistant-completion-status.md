@@ -16,10 +16,10 @@
 
 | State | Imported baseline | Current ledger |
 |---|---:|---:|
-| `DONE` | 24 | 24 |
+| `DONE` | 24 | 44 |
 | `IMPLEMENTED_NOT_VERIFIED` | 2 | 2 |
 | `BLOCKED` | 1 | 3 |
-| `NOT_STARTED` | 279 | 277 |
+| `NOT_STARTED` | 279 | 257 |
 | `NOT_APPLICABLE` | 0 | 0 |
 | **Total** | **306** | **306** |
 
@@ -84,10 +84,10 @@
 | `F02` | `NOT_STARTED` | Сравнение веток. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F03` | `NOT_STARTED` | Просмотр коммитов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F04` | `NOT_STARTED` | Анализ diff. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `F05` | `NOT_STARTED` | Создание рабочей ветки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F05` | `DONE` | Создание рабочей ветки. | 2026-12-22: NOT_STARTED → DONE | Isolated branch engineering/ncves-uits-core-registry-20261222 from exact base 258a0b8ea8c6cfb9c4f381e1fe8011033c60e011. |
 | `F06` | `NOT_STARTED` | Подготовка изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `F07` | `NOT_STARTED` | Создание коммита. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `F08` | `NOT_STARTED` | Создание PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `F07` | `DONE` | Создание коммита. | 2026-12-22: NOT_STARTED → DONE | Exact tested implementation commit 635262fff0e0e870ae5ca763bb3501a6aa93e606; 11 commits from base. |
+| `F08` | `DONE` | Создание PR. | 2026-12-22: NOT_STARTED → DONE | Draft PR #220 OPEN / NOT MERGED: https://github.com/2nw8m4zf5y-jpg/NAGAPLAS-EAX/pull/220. |
 | `F09` | `NOT_STARTED` | Обновление PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F10` | `NOT_STARTED` | Просмотр конфликтов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `F11` | `NOT_STARTED` | Анализ конфликтов слияния. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
@@ -237,32 +237,32 @@
 | `R04` | `NOT_STARTED` | Определение разрешённых изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `R05` | `NOT_STARTED` | Подготовка плана реализации. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `R06` | `NOT_STARTED` | Проверка плана до изменений. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `R07` | `NOT_STARTED` | Реализация в отдельной ветке. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `R08` | `NOT_STARTED` | Проверка diff. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `R09` | `NOT_STARTED` | Запуск тестов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `R07` | `DONE` | Реализация в отдельной ветке. | 2026-12-22: NOT_STARTED → DONE | UITS implementation committed only on isolated feature branch; PR #220 remains draft. |
+| `R08` | `DONE` | Проверка diff. | 2026-12-22: NOT_STARTED → DONE | Exact compare base...635262: 23 added files, 0 modified, 0 deleted; main untouched. |
+| `R09` | `DONE` | Запуск тестов. | 2026-12-22: NOT_STARTED → DONE | Run #50988271327 SUCCESS on exact SHA 635262fff0e0e870ae5ca763bb3501a6aa93e606; 14/14 tests and read-only pilot passed. |
 | `R10` | `NOT_STARTED` | Анализ результатов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `R11` | `NOT_STARTED` | Подготовка PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `R12` | `NOT_STARTED` | Отчёт о выполненной работе. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `S01` | `NOT_STARTED` | Источник каждого фактического утверждения. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `S02` | `NOT_STARTED` | Привязка результата к commit SHA. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `S03` | `NOT_STARTED` | Привязка CI к commit SHA. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S02` | `DONE` | Привязка результата к commit SHA. | 2026-12-22: NOT_STARTED → DONE | Commit binding: 635262fff0e0e870ae5ca763bb3501a6aa93e606. |
+| `S03` | `DONE` | Привязка CI к commit SHA. | 2026-12-22: NOT_STARTED → DONE | CI Run #50988271327 checked out exact SHA 635262fff0e0e870ae5ca763bb3501a6aa93e606; SUCCESS. |
 | `S04` | `NOT_STARTED` | Проверка времени получения данных. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `S05` | `NOT_STARTED` | Разделение исходного факта и вывода. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `S06` | `NOT_STARTED` | Разделение гипотезы и доказанного результата. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `S07` | `NOT_STARTED` | Сохранение логов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `S08` | `NOT_STARTED` | Сохранение тестовых результатов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `S07` | `DONE` | Сохранение логов. | 2026-12-22: NOT_STARTED → DONE | Exact workflow logs retained under Run #50988271327. |
+| `S08` | `DONE` | Сохранение тестовых результатов. | 2026-12-22: NOT_STARTED → DONE | 14/14 tests PASS; pilot artifact #17516817895; artifact ZIP SHA-256 d310d951652d99e94cf0ec14bf2549ac6f760bf093cce99f276136a23ad35650. |
 | `S09` | `NOT_STARTED` | Сохранение ссылок на PR и CI. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `S10` | `NOT_STARTED` | Проверка независимости доказательств. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `T01` | `NOT_STARTED` | Отчёт о каждом этапе. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `T02` | `NOT_STARTED` | Перечень проверенных файлов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `T03` | `NOT_STARTED` | Перечень изменённых файлов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T02` | `DONE` | Перечень проверенных файлов. | 2026-12-22: NOT_STARTED → DONE | 23 changed/added files verified by GitHub compare; source snapshot files and all 15 Documents package files pinned. |
+| `T03` | `DONE` | Перечень изменённых файлов. | 2026-12-22: NOT_STARTED → DONE | 23 additions; 0 modifications; 0 deletions relative to branch base. |
 | `T04` | `NOT_STARTED` | Перечень неизменённых файлов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `T05` | `NOT_STARTED` | Список тестов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `T06` | `NOT_STARTED` | Результаты тестов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T05` | `DONE` | Список тестов. | 2026-12-22: NOT_STARTED → DONE | 14 UITS tests; Draft 2020-12 meta-schema check; compileall; package-index and blob-hash checks; semantic pilot. |
+| `T06` | `DONE` | Результаты тестов. | 2026-12-22: NOT_STARTED → DONE | Run #50988271327 SUCCESS; read-only pilot PASS; input unchanged; validation_errors=0. |
 | `T07` | `NOT_STARTED` | Список обнаруженных дефектов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `T08` | `NOT_STARTED` | Список нерешённых вопросов. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `T09` | `NOT_STARTED` | Список рисков. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `T10` | `NOT_STARTED` | Точная контрольная точка проекта. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `T10` | `DONE` | Точная контрольная точка проекта. | 2026-12-22: NOT_STARTED → DONE | Checkpoint: EAX tested SHA 635262fff0e0e870ae5ca763bb3501a6aa93e606; Documents registry source commit 8de43ebe060ec3a2bcf4ab059b2b78bd7439d93c; report NCVES-REPORT-024. |
 | `U01` | `NOT_STARTED` | Запрет несанкционированного изменения `main`. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `U02` | `NOT_STARTED` | Запрет несанкционированного merge. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `U03` | `NOT_STARTED` | Запрет несанкционированного release. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
@@ -297,17 +297,17 @@
 | `X02` | `NOT_STARTED` | Восстановить архитектурный контекст. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `X03` | `NOT_STARTED` | Найти дефект. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `X04` | `NOT_STARTED` | Подготовить доказательство дефекта. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `X05` | `NOT_STARTED` | Предложить исправление. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `X06` | `NOT_STARTED` | Проверить исправление. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `X07` | `NOT_STARTED` | Подготовить тест. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X05` | `DONE` | Предложить исправление. | 2026-12-22: NOT_STARTED → DONE | Implemented qualified identity, schemas, semantic validator, SQLite allocator and read-only pilot in ncves/uits/. |
+| `X06` | `DONE` | Проверить исправление. | 2026-12-22: NOT_STARTED → DONE | Correction independently exercised by exact-SHA CI Run #50988271327; 14/14 tests PASS. |
+| `X07` | `DONE` | Подготовить тест. | 2026-12-22: NOT_STARTED → DONE | Added adversarial, semantic, persistence, allocator-gate and read-only pilot tests; 14/14 PASS. |
 | `X08` | `NOT_STARTED` | Запустить сборку. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `X09` | `NOT_STARTED` | Получить APK. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `X10` | `NOT_STARTED` | Проанализировать CI. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X10` | `DONE` | Проанализировать CI. | 2026-12-22: NOT_STARTED → DONE | Reviewed workflow steps/logs and downloaded pilot artifact; exact report and artifact digests recorded in NCVES-REPORT-024. |
 | `X11` | `NOT_STARTED` | Создать PR. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `X12` | `NOT_STARTED` | Продолжить работу с контрольной точки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `X13` | `NOT_STARTED` | Сравнить новую реализацию с предыдущей. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `X14` | `NOT_STARTED` | Проверить регрессии. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
-| `X15` | `NOT_STARTED` | Подготовить итоговый инженерный отчёт. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
+| `X15` | `DONE` | Подготовить итоговый инженерный отчёт. | 2026-12-22: NOT_STARTED → DONE | Published NCVES-REPORT-024; report blob 121186ab225206ee854c0e86f931ea1d8f67233c; publication commit 35eb7fec97c309cb308b484c6073e5ced86f1dc3. |
 | `Y01` | `NOT_STARTED` | Фиксация текущей задачи. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `Y02` | `NOT_STARTED` | Фиксация текущей ветки. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
 | `Y03` | `NOT_STARTED` | Фиксация commit SHA. | BASELINE_IMPORT | Imported unchanged from the release snapshot; no new item-level acceptance claimed. |
@@ -590,3 +590,95 @@ This increment materially exercised the following canonical A–Z capabilities. 
 - EAX Draft PR #219 targets `engineering/ncves-l4-dep01-oracle-fail-closed-20261220`; OPEN / DRAFT / NOT MERGED. Required PR validation was not run because that target base is not in the currently configured PR workflow trigger list. No merge/release/main mutation.
 - Prior failed CI attempts were preserved, not hidden: Run #471 exposed the source-line boundary defect; Run #472 exposed harness assertions; Run #473 exposed the pin-count assertion. Run #474 is the first fully successful run after corrections.
 - Current A–Z counts remain DONE=24, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=277, NOT_APPLICABLE=0; total 306. Imported baseline provenance and its prior source-hash caveat remain unchanged.
+
+
+## Evidence batch — NCVES-UITS-CORE-REGISTRY-001
+
+- Recorded UTC: 2026-12-22T06:18:00Z.
+- Exact EAX implementation SHA: `635262fff0e0e870ae5ca763bb3501a6aa93e606`; branch `engineering/ncves-uits-core-registry-20261222`; base `258a0b8ea8c6cfb9c4f381e1fe8011033c60e011`.
+- CI Run #50988271327: SUCCESS on exact implementation SHA. Draft 2020-12 schema meta-validation PASS; compileall PASS; 14/14 UITS tests PASS; complete Documents registry package index/blob reconciliation PASS; semantic registry validation PASS; read-only pilot PASS.
+- Read-only pilot input Documents commit `8de43ebe060ec3a2bcf4ab059b2b78bd7439d93c`; input tree SHA-256 before/after `07a1b5ac829935e884c67d46272f00b8b484314a4c24e891085cbd87b2e2867d`; input unchanged true; validation errors 0. Counts: 6 authorities, 13 namespaces, 3 snapshots, 0 native identities, 0 UITS identities, 0 mappings, 0 relationships, 0 revision bindings, 0 events.
+- Pilot artifact #17516817895; ZIP SHA-256 `d310d951652d99e94cf0ec14bf2549ac6f760bf093cce99f276136a23ad35650`; pilot report JSON SHA-256 `caaa4adb4d8c7c372359313c8d80c80350d934c76dd16a5cc830bdf118a512a7`.
+- Draft PR #220 targets the exact engineering base branch; OPEN / DRAFT / NOT MERGED. No merge or default-branch mutation.
+- NCVES Core Registry production collections remain empty. Production allocation is disabled. Pilot did not allocate IDs, make mapping decisions, mutate a database or write to source repositories. Temporary SQLite tests prove file-backed persistence/reload only; no production DB service, remote Documents connector, WORM custody, independent trust root or runtime activation is claimed.
+- NCVES Level 4, NCGS Rev0.3.2, Frozen Master Test Register v0.3.2 and ICM-001 are unchanged.
+- Item-state transitions in this batch: 20 exact action items moved NOT_STARTED → DONE (F05, F07, F08, R07–R09, S02, S03, S07, S08, T02, T03, T05, T06, T10, X05–X07, X10, X15). Broader items O01–O03, architecture approval, production security and independent audit are not marked DONE.
+- Recomputed current counts: DONE=44, IMPLEMENTED_NOT_VERIFIED=2, BLOCKED=3, NOT_STARTED=257, NOT_APPLICABLE=0; total=306.
+- Report: Documents `NCVES-REPORT-024`, blob `121186ab225206ee854c0e86f931ea1d8f67233c`, publication commit `35eb7fec97c309cb308b484c6073e5ced86f1dc3`; INDEX correction commit `b199a3ff65c3c76c8d8a6c59576d42a14f4eacfd`.
+- **This batch does not mean the 306-item program is complete, the UITS architecture is normatively approved, or NCVES Level 4 is accepted.**
+
+## Append-only evidence batch — NCVES-AUDIT-021 / UITS remediation
+
+**Recorded UTC:** 2026-12-22T09:10:12.349Z
+**Target branch:** `engineering/ncves-uits-core-registry-20261222`
+**Implementation commit:** `8522c95029e04876453bd35358e605325a685a9f`
+**PR:** #220, OPEN / DRAFT / NOT MERGED
+**Exact-SHA CI:** Push Run #20 `51017803465` and PR Run #21 `51017816129`, both SUCCESS on the implementation commit; 26/26 tests passed.
+**Artifact:** `ncves-uits-l4-identity-candidate`, artifact ID `17528893557`; ZIP SHA-256 `2d6a8a9b48d381c4cb4d5e28b9fdceeeac0e47d44e3c2b9f4e3a8b8d7f0d7b` (independently recomputed from downloaded ZIP; see Engineer report NCVES-REPORT-024 for full digest and inner-file sidecar read-back).
+
+### Item-to-work mapping (evidence exercised; no item-state transition)
+
+- Repository/workflow access and freshness: D05–D08; E07, E09, E13–E16.
+- Branch/commit/change and PR control: F03, F05–F07, F09, F12.
+- Exact-SHA Actions evidence and artifacts: G05–G09, G12–G15.
+- UITS test and regression evidence: O01–O03, O10–O15.
+- Normative boundary and requirements traceability: P03–P10; Q03–Q08.
+- Bounded execution, baseline, diff, tests, PR and delivery: R01–R12.
+- Provenance, exact SHA, CI binding, logs, test outputs and independence limits: S01–S10.
+- Stage reporting, changed/unchanged files, tests, defects, blockers and checkpoint: T01–T10.
+- Protected-branch/merge/release boundaries and action recording: U01–U03, U08–U09.
+- False-result prevention, evidence integrity and report/log correspondence: V01, V03, V05–V10.
+- Red-team/failure analysis, assumptions, counterexamples, provenance and role separation: W02–W10.
+- Defect evidence, correction, tests, CI, continuation, regression review and report: X02–X07, X10, X12–X15.
+- Current task/branch/SHA/CI, blockers, decisions, recovery and freshness: Y01–Y10.
+
+The work exercised these items but does not independently satisfy every item's full acceptance condition. In particular O09, Q09, S10, V09 and W10 remain subject to independent-oracle/trust-boundary acceptance. No broad category or unrelated item is marked complete.
+
+### X06 evidence qualification — append-only correction
+
+The prior X06 row states that the correction was “independently exercised by exact-SHA CI”. That wording is inaccurate: the CI run was Engineering-controlled and is not an independent Auditor execution. The observed evidence supports an Engineering-side correction check only. X06 remains in its existing DONE state solely within that narrow engineering-check scope; no Auditor acceptance, cryptographic independence or NCVES Level 4 closure is implied. This qualification does not rewrite or erase the earlier row.
+
+### State reconciliation
+
+- Canonical rows: 306/306 unique item IDs.
+- DONE: 44
+- IMPLEMENTED_NOT_VERIFIED: 2
+- BLOCKED: 3
+- NOT_STARTED: 257
+- NOT_APPLICABLE: 0
+- **State transitions in this batch: 0.** Counts are unchanged from the preceding ledger state.
+- UITS remains proposed/non-production; owner decisions, trusted review verification and independent Auditor acceptance remain pending.
+- Frozen Master Test Register v0.3.2, NCGS, main and ICM-001 were not modified.
+
+## Append-only evidence corrections — UITS artifact digest and NCVES-REPORT-023 §2.2
+
+**Recorded UTC:** 2026-12-22T09:10:55.090Z
+
+1. The preceding UITS evidence-batch entry contains a transcription error in the ZIP SHA-256. The independently recomputed downloaded artifact digest is `2d6a98f0c7f6e6abf3da3bd1ec4af8348b92d54a4ae5fdc10accc13e61be9ebf`. GitHub artifact ID: `17528893557`.
+2. Independently recomputed inner-file SHA-256 values match the embedded sidecars:
+   - `ncves-uits-readonly-pilot.json`: `0bd4475453b21fc4ab4686224fc35de15685e6699c273aa37688d5760eff9233`.
+   - `ncves-uits-l4-250-identity-candidate.json`: `fd5c8565ac7dbd16daafca75e10e7bba5ec127677803db791dcf99ceb177ef35`.
+3. NCVES-REPORT-023 §2.2 cited workflow blob `f93b9ee7d29a6e65a836de4b5140249958cdfb11` for target commit `77091908b37627b3bb9c879520617caa8b227646`. Exact GitHub read-back shows the actual workflow blob at that target SHA is `2b3f03602553cf3593206b5120f47b1c3ab85006`. The current UITS branch workflow blob at implementation commit `8522c95029e04876453bd35358e605325a685a9f` is `b5acdaef35e5e68ec64efea94d65d7dc93859262`. The correction is recorded in NCVES-REPORT-024; prior report bytes remain unchanged.
+
+No A–Z item state changed. The previous evidence entry is preserved as written; this section is its append-only correction.
+
+## Append-only evidence batch — final AUD-021 UITS exact-SHA retest
+
+**Recorded UTC:** 2026-12-22T09:13:25.449Z
+**Test commit:** `b06139831200e20881e839a868f13558a445019f`
+**PR #220:** OPEN / DRAFT / NOT MERGED.
+**Exact-SHA Actions:** Push Run #26 / ID `51019128025`, PR Run #27 / ID `51019138460`; attempt 1; both SUCCESS on the exact test commit. UITS job `157514400127`.
+**Tests:** 28/28 PASS. Draft 2020-12 schema meta-validation, Python compile, UITS adversarial/persistence tests, pinned-source read-only pilot and 250-case TEST candidate build all passed.
+**Artifact:** ID `17529258798`; `ncves-uits-l4-identity-candidate-a9a3c0f3c8a6891b93cec38b3f2c387037f4b92b`.
+- Downloaded ZIP SHA-256: `0e6d6c952e69d50f99aad6ec00348afc8d51e044514fd0b94ee72709edb84a92`.
+- Pilot JSON SHA-256: `82c68d4688db1ea14199f0ae2e5c8d35e95b7f0376910c0886082ea27234fd32`.
+- Candidate JSON SHA-256: `97a4acfef418f305a4b76d955b6f862f32fde8e9038aa4df6bd6741cf01dedcd`.
+- ZIP and both inner-file sidecars were independently recomputed and matched.
+
+**Observed non-production candidate:** 250 unique native identities; 250 unique UITS TEST IDs; 250 NOT_REVIEWED mappings; 250 relationships; 1,000 hash-chained events; all reviews PENDING_INDEPENDENT_REVIEW; no automatic promotion. The source-registry read-only pilot remained unchanged with 6 authorities, 13 namespaces, 3 snapshots and zero native/UITS identities, mappings, relationships, revision bindings or events.
+
+**Additional negative coverage:** stale review-source binding, false trusted-review verifier, mismatched candidate digest/namespace/status, caller-claimed AUDITOR event role without a trusted review verifier, malformed/out-of-range native ID patterns, missing revision predecessor, cross-identity predecessor, unbound source/relationship and batch rollback. A synthetic non-production fixture covers PROBABLE_MATCH / AMBIGUOUS / CONFLICT, relationships, a revision successor and events.
+
+### State reconciliation
+
+Canonical rows: 306/306. Current counts remain DONE 44; IMPLEMENTED_NOT_VERIFIED 2; BLOCKED 3; NOT_STARTED 257; NOT_APPLICABLE 0. **No item-state transitions in this batch.** X06 remains qualified as Engineering-side verification only; independent Auditor acceptance is not claimed.

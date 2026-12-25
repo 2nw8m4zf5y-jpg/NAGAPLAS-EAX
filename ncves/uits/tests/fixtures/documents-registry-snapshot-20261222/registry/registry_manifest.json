@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "artifact_id": "NAGAPLAS-NCVES-CORE-REGISTRY-001",
+  "revision": "0.1.0",
+  "status": "BOOTSTRAP_EMPTY_IMPLEMENTATION_AVAILABLE_PROPOSED_NOT_APPROVED_NOT_ACTIVE",
+  "parent_architecture": "NAGAPLAS-UITS-NCVES-ARCH-003@0.3.0",
+  "target_module": "NAGAPLAS-EAX/ncves/uits/",
+  "target_storage": "Private Documents repository via future approved adapter",
+  "production_allocation_enabled": false,
+  "source_writeback_enabled": false,
+  "runtime_consumption_enabled": false,
+  "source_baselines": [
+    {
+      "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+      "ref": "engineering/ncves-audit020-adv01-owner-binding-20261222",
+      "commit_sha": "258a0b8ea8c6cfb9c4f381e1fe8011033c60e011"
+    },
+    {
+      "repository": "2nw8m4zf5y-jpg/Documents",
+      "ref": "roadmaps/uits-identity-traceability-20261222",
+      "commit_sha": "148d8baeb43230efc7d256e5404e1be8a0800d3d"
+    },
+    {
+      "repository": "2nw8m4zf5y-jpg/Bimob",
+      "ref": "d7bc5752015162b7674d4a92c52bb139fd0d5a7c",
+      "commit_sha": "d7bc5752015162b7674d4a92c52bb139fd0d5a7c"
+    }
+  ],
+  "protected_baselines": [
+    "NCGS Rev0.3.2",
+    "Frozen Master Test Register v0.3.2",
+    "ICM-001",
+    "NCVES Level 4 registers"
+  ],
+  "exclusions": [
+    "production ID allocation",
+    "source write-back",
+    "runtime integration",
+    "independent audit acceptance",
+    "owner approval"
+  ],
+  "read_only_pilot_enabled": true,
+  "implementation": {
+    "repository": "2nw8m4zf5y-jpg/NAGAPLAS-EAX",
+    "branch": "engineering/ncves-uits-core-registry-20261222",
+    "module": "ncves/uits/",
+    "status": "IMPLEMENTED_IN_FEATURE_BRANCH_AUDIT_PENDING"
+  }
+}

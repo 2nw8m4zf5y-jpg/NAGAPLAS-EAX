@@ -1,0 +1,114 @@
+{
+  "schema_version": "0.1.0",
+  "artifact_id": "NAGAPLAS-NCVES-NSCAT-001",
+  "status": "PROPOSED_NOT_APPROVED",
+  "identity_key": [
+    "source_authority_id",
+    "repository",
+    "namespace_id",
+    "object_type",
+    "scope",
+    "native_id"
+  ],
+  "revision_is_separate_binding": true,
+  "namespaces": [
+    {
+      "namespace_id": "product-function",
+      "object_type": "PRODUCT_FUNCTION",
+      "native_id_pattern": "F001-F120",
+      "authority": "Bimob CSV / product contract",
+      "authority_class": "EXTERNAL_NATIVE"
+    },
+    {
+      "namespace_id": "ncves-component-mandate-v1",
+      "object_type": "NCVES_COMPONENT",
+      "native_id_pattern": "NCVES-###@mandate-v1.0",
+      "authority": "Mandate v1.0",
+      "authority_class": "EXTERNAL_NATIVE"
+    },
+    {
+      "namespace_id": "ncves-component-mandate-v2",
+      "object_type": "NCVES_COMPONENT",
+      "native_id_pattern": "NCVES-###@mandate-v2.2",
+      "authority": "Mandate v2.2 / ODR-NCVES-001",
+      "authority_class": "EXTERNAL_NATIVE"
+    },
+    {
+      "namespace_id": "ncves-rm-test",
+      "object_type": "TEST_CASE",
+      "native_id_pattern": "NCVES-RM-*",
+      "authority": "Frozen Master Test Register v0.3.2",
+      "authority_class": "NORMATIVE_READ_ONLY"
+    },
+    {
+      "namespace_id": "ncgs-acceptance-criterion",
+      "object_type": "NORMATIVE_ACCEPTANCE_CRITERION",
+      "native_id_pattern": "NCGS-AC-001..022",
+      "authority": "NCGS Rev0.3.2",
+      "authority_class": "NORMATIVE_READ_ONLY"
+    },
+    {
+      "namespace_id": "ncves-obligation-candidate",
+      "object_type": "OBLIGATION_CANDIDATE",
+      "native_id_pattern": "NCGS-OBL-0001..0138",
+      "authority": "NCVES atomization v0.4",
+      "authority_class": "ENGINEERING_CANDIDATE"
+    },
+    {
+      "namespace_id": "owner-decision",
+      "object_type": "OWNER_DECISION",
+      "native_id_pattern": "ODR-NCVES-*",
+      "authority": "Owner decision register",
+      "authority_class": "OWNER_CONTROLLED"
+    },
+    {
+      "namespace_id": "auditor-record",
+      "object_type": "AUDIT_RECORD",
+      "native_id_pattern": "AUD-*",
+      "authority": "Independent Auditor records",
+      "authority_class": "AUDITOR_CONTROLLED"
+    },
+    {
+      "namespace_id": "uits-roadmap-local",
+      "object_type": "UITS_ROADMAP_RECORD",
+      "native_id_pattern": "UITS-SEC/CL/SUB/...",
+      "authority": "UITS Roadmap Rev0.2",
+      "authority_class": "DOCUMENT_LOCAL"
+    },
+    {
+      "namespace_id": "git-object",
+      "object_type": "GIT_OBJECT",
+      "native_id_pattern": "40-hex Git SHA-1",
+      "authority": "GitHub object database",
+      "authority_class": "GIT_AUTHORITY"
+    },
+    {
+      "namespace_id": "ci-execution",
+      "object_type": "CI_EXECUTION",
+      "native_id_pattern": "workflow/run/attempt IDs",
+      "authority": "GitHub Actions",
+      "authority_class": "CI_AUTHORITY"
+    },
+    {
+      "namespace_id": "ci-artifact",
+      "object_type": "CI_ARTIFACT",
+      "native_id_pattern": "artifact ID + SHA-256",
+      "authority": "CI artifact bytes",
+      "authority_class": "ARTIFACT_AUTHORITY"
+    },
+    {
+      "namespace_id": "eax-archive",
+      "object_type": "EAX_ARCHIVE_RECORD",
+      "native_id_pattern": "stream + sequence + record ID",
+      "authority": "EAX archive",
+      "authority_class": "ARCHIVE_AUTHORITY"
+    }
+  ],
+  "rules": [
+    "Cross-namespace text equality is not a collision.",
+    "Same namespace and scope duplicate is a conflict candidate.",
+    "Semantic conflict requires source-bound review.",
+    "No automatic cross-version equivalence.",
+    "Synthetic fixture IDs never enter production."
+  ]
+}

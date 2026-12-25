@@ -1,0 +1,301 @@
+{
+  "artifact_id": "NCVES-SYS-310-SOURCE-INVENTORY-001",
+  "revision": "0.1.0",
+  "status": "ENGINEERING INVENTORY / DRAFT / NOT AUDITED",
+  "generated_from": {
+    "repository": "2nw8m4zf5y-jpg/NCVES",
+    "branch": "engineering/ncves-audit031-remediation-20261225-v2",
+    "commit": "85883a9d79e9cb0f62354aae2eba9a64f1d6ddcb",
+    "tree_sha": "396cfc088859237fce4ed61ff383e4887a492206"
+  },
+  "source_artifacts": {
+    "register": {
+      "path": "specifications/requirements/NCVES_SYSTEM_REQUIREMENTS_REGISTER_Rev0.1.0_DRAFT.csv",
+      "git_blob_sha": "48ba9c818ce27ba001fef303e790782f726b39fe",
+      "characters": 249383
+    },
+    "trace": {
+      "path": "specifications/traceability/NCVES_UNIVERSAL_SYSTEM_CONTRACT_TRACEABILITY_Rev0.3.0.csv",
+      "git_blob_sha": "05ba18d3297d5ca7704c451868cb8a361de22b81",
+      "characters": 175862
+    },
+    "worksheet": {
+      "path": "specifications/requirements/NCVES_REQUIREMENT_ORIGIN_AND_SYS288_COMPLETION_WORKSHEET_Rev0.1.0_DRAFT.csv",
+      "git_blob_sha": "f65bf6a862276eeeee594095f145db82c3320009",
+      "characters": 179650
+    },
+    "c01": {
+      "path": "specifications/NCVES_UNIVERSAL_SYSTEM_CONTRACT_Rev0.1.0.md",
+      "git_blob_sha": "120407d9cd749348f0de242bd045beba831f4d7b",
+      "characters": 72351
+    },
+    "c02": {
+      "path": "specifications/NCVES_UNIVERSAL_SYSTEM_CONTRACT_Rev0.2.0.md",
+      "git_blob_sha": "8ad3d83dea15ead366177ce516c861ca3ce90764",
+      "characters": 105415
+    },
+    "c03": {
+      "path": "specifications/NCVES_UNIVERSAL_SYSTEM_CONTRACT_Rev0.3.0.md",
+      "git_blob_sha": "e6a0bf2f11ac32467db93595202566b9e96cc575",
+      "characters": 127298
+    }
+  },
+  "counts": {
+    "requirements": 310,
+    "unique_ids": 310,
+    "first_id": "NCVES-SYS-001",
+    "last_id": "NCVES-SYS-310",
+    "contract_rev0_1_0": 245,
+    "contract_rev0_2_0": 286,
+    "contract_rev0_3_0": 310,
+    "added_rev0_2_0": 41,
+    "added_rev0_3_0": 24,
+    "traceability_rows": 310,
+    "traceability_unique_ids": 310,
+    "origin_worksheet_rows": 310,
+    "origin_worksheet_unique_ids": 310,
+    "existing_uits_candidate_mappings": 245,
+    "unmapped_requirements": 65
+  },
+  "verification": {
+    "duplicate_ids": 0,
+    "missing_ids": [],
+    "exact_declaration_matches": {
+      "rev0_1_0": 245,
+      "rev0_2_0": 286,
+      "rev0_3_0": 310
+    },
+    "source_register_revision_field": "0.3.0 for all 310 rows",
+    "source_register_filename_revision": "Rev0.1.0_DRAFT",
+    "requirements_status": "PROPOSED for all 310",
+    "authority_status": "DRAFT_INPUT_ONLY for all 310",
+    "owner_approval": "NOT_RECORDED for all 310",
+    "origin_class_disposition": "UNASSESSED for all 310",
+    "origin_source_reference": "NOT_RECORDED for all 310",
+    "origin_evidence_status": "NOT_ESTABLISHED for all 310",
+    "stakeholder_link_status": "CANDIDATE_ONLY_NOT_ACCEPTED for all 310",
+    "accountable_owner_role": "PENDING_OWNER_ASSIGNMENT for all 310",
+    "atomicity_status": "PENDING_DECOMPOSITION for all 310",
+    "overall_assessment_status": "INCOMPLETE_DRAFT for all 310"
+  },
+  "section_distribution": {
+    "2. System principles and design constraints": {
+      "count": 18,
+      "first": "NCVES-SYS-001",
+      "last": "NCVES-SYS-018"
+    },
+    "3.1 Roles": {
+      "count": 7,
+      "first": "NCVES-SYS-019",
+      "last": "NCVES-SYS-025"
+    },
+    "4. Research subject and session model": {
+      "count": 9,
+      "first": "NCVES-SYS-026",
+      "last": "NCVES-SYS-034"
+    },
+    "5. Source management, acquisition, and fidelity": {
+      "count": 14,
+      "first": "NCVES-SYS-035",
+      "last": "NCVES-SYS-048"
+    },
+    "6.1 Required conceptual entities": {
+      "count": 8,
+      "first": "NCVES-SYS-049",
+      "last": "NCVES-SYS-056"
+    },
+    "6.2 Itemization completeness": {
+      "count": 6,
+      "first": "NCVES-SYS-057",
+      "last": "NCVES-SYS-062"
+    },
+    "7.1 ID principles": {
+      "count": 9,
+      "first": "NCVES-SYS-063",
+      "last": "NCVES-SYS-071"
+    },
+    "8. Research lifecycle and work planning": {
+      "count": 10,
+      "first": "NCVES-SYS-072",
+      "last": "NCVES-SYS-081"
+    },
+    "9.1 Required statuses": {
+      "count": 9,
+      "first": "NCVES-SYS-082",
+      "last": "NCVES-SYS-090"
+    },
+    "9.2 Progress and dashboard": {
+      "count": 7,
+      "first": "NCVES-SYS-091",
+      "last": "NCVES-SYS-097"
+    },
+    "10.1 Method selection": {
+      "count": 5,
+      "first": "NCVES-SYS-098",
+      "last": "NCVES-SYS-102"
+    },
+    "10.2 AI-generated analysis": {
+      "count": 11,
+      "first": "NCVES-SYS-103",
+      "last": "NCVES-SYS-113"
+    },
+    "10.3 Adversarial reasoning": {
+      "count": 6,
+      "first": "NCVES-SYS-114",
+      "last": "NCVES-SYS-119"
+    },
+    "11.1 Evaluation model": {
+      "count": 13,
+      "first": "NCVES-SYS-120",
+      "last": "NCVES-SYS-132"
+    },
+    "11.2 Verification versus validation": {
+      "count": 4,
+      "first": "NCVES-SYS-133",
+      "last": "NCVES-SYS-136"
+    },
+    "12.1 Evidence record": {
+      "count": 11,
+      "first": "NCVES-SYS-137",
+      "last": "NCVES-SYS-147"
+    },
+    "13.1 Risk management": {
+      "count": 5,
+      "first": "NCVES-SYS-148",
+      "last": "NCVES-SYS-152"
+    },
+    "13.2 Security": {
+      "count": 10,
+      "first": "NCVES-SYS-153",
+      "last": "NCVES-SYS-162"
+    },
+    "13.3 Privacy, confidentiality, and intellectual property": {
+      "count": 9,
+      "first": "NCVES-SYS-163",
+      "last": "NCVES-SYS-171"
+    },
+    "14.1 Logical architecture": {
+      "count": 9,
+      "first": "NCVES-SYS-172",
+      "last": "NCVES-SYS-180"
+    },
+    "14.2 Extension system": {
+      "count": 7,
+      "first": "NCVES-SYS-181",
+      "last": "NCVES-SYS-187"
+    },
+    "15. Reliability, performance, accessibility, and operations": {
+      "count": 12,
+      "first": "NCVES-SYS-188",
+      "last": "NCVES-SYS-199"
+    },
+    "16.1 Verification strategy": {
+      "count": 11,
+      "first": "NCVES-SYS-200",
+      "last": "NCVES-SYS-210"
+    },
+    "17. Change, configuration, and release governance": {
+      "count": 10,
+      "first": "NCVES-SYS-211",
+      "last": "NCVES-SYS-220"
+    },
+    "18. Reporting and deliverables": {
+      "count": 6,
+      "first": "NCVES-SYS-221",
+      "last": "NCVES-SYS-226"
+    },
+    "21. Defect, incident, and corrective-action lifecycle": {
+      "count": 7,
+      "first": "NCVES-SYS-227",
+      "last": "NCVES-SYS-233"
+    },
+    "22. Legacy migration and historical preservation": {
+      "count": 6,
+      "first": "NCVES-SYS-234",
+      "last": "NCVES-SYS-239"
+    },
+    "23. Technology selection and implementation policy": {
+      "count": 6,
+      "first": "NCVES-SYS-240",
+      "last": "NCVES-SYS-245"
+    },
+    "27.3 Capability decomposition and requirement disposition": {
+      "count": 5,
+      "first": "NCVES-SYS-246",
+      "last": "NCVES-SYS-250"
+    },
+    "28. Function contract and registry lifecycle": {
+      "count": 6,
+      "first": "NCVES-SYS-251",
+      "last": "NCVES-SYS-256"
+    },
+    "29. Runtime dispatch and invocation control": {
+      "count": 9,
+      "first": "NCVES-SYS-257",
+      "last": "NCVES-SYS-265"
+    },
+    "30. Function verification, Oracle coverage and acceptance": {
+      "count": 5,
+      "first": "NCVES-SYS-266",
+      "last": "NCVES-SYS-270"
+    },
+    "31. Work-package activation and scheduling": {
+      "count": 5,
+      "first": "NCVES-SYS-271",
+      "last": "NCVES-SYS-275"
+    },
+    "32. Persistence, recovery and change impact": {
+      "count": 4,
+      "first": "NCVES-SYS-276",
+      "last": "NCVES-SYS-279"
+    },
+    "33. Continuous operations and service reliability": {
+      "count": 6,
+      "first": "NCVES-SYS-280",
+      "last": "NCVES-SYS-285"
+    },
+    "34. Protected workstream non-interference": {
+      "count": 1,
+      "first": "NCVES-SYS-286",
+      "last": "NCVES-SYS-286"
+    },
+    "35. Requirements engineering, stakeholder validation, and architecture control": {
+      "count": 4,
+      "first": "NCVES-SYS-287",
+      "last": "NCVES-SYS-290"
+    },
+    "36. Interface, supply-chain, and build assurance": {
+      "count": 5,
+      "first": "NCVES-SYS-291",
+      "last": "NCVES-SYS-295"
+    },
+    "37. Data governance and connector containment": {
+      "count": 3,
+      "first": "NCVES-SYS-296",
+      "last": "NCVES-SYS-298"
+    },
+    "38. AI and research-evaluation integrity": {
+      "count": 5,
+      "first": "NCVES-SYS-299",
+      "last": "NCVES-SYS-303"
+    },
+    "39. Safety, risk, and operational resilience": {
+      "count": 5,
+      "first": "NCVES-SYS-304",
+      "last": "NCVES-SYS-308"
+    },
+    "40. Human factors and legal applicability": {
+      "count": 2,
+      "first": "NCVES-SYS-309",
+      "last": "NCVES-SYS-310"
+    }
+  },
+  "existing_uits_catalogue": {
+    "path": "research/id-universe/NCVES_CONTRACT_ELEMENT_CATALOGUE_Rev0.1.2_CANDIDATE.json",
+    "blob_sha": "5bca4de0ea3a7427edf13636f37b3d1fa114a3d8",
+    "total_elements": 656,
+    "requirement_mappings": 245,
+    "scope": "Rev0.1.0 candidate only"
+  },
+  "allocation_policy": "NO_NEW_UITS_IDS_ALLOCATED_FOR_SYS-246..SYS-310; Rev0.3.0 is draft and not approved. Existing 245 mappings remain candidates and NOT_REVIEWED."
+}
