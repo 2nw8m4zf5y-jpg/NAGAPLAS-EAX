@@ -1,0 +1,120 @@
+{
+  "candidate_version": "0.1.0",
+  "status": "PROPOSED_CANDIDATE_NOT_NORMATIVE",
+  "basis": "NCGS Rev0.3.2 §§12.3, 14.3, 24.3, 24.5, 24.6 and 24.8",
+  "required_kinds_by_event": {
+    "INITIALIZE": {
+      "INITIALIZATION_AUTHORITY": 1
+    },
+    "submit_for_review": {
+      "SUBMISSION_CHECKLIST": 1,
+      "UNRESOLVED_FIELDS_REGISTER": 1,
+      "SPEC_HASH_RECORD": 1
+    },
+    "start_review": {
+      "REVIEW_ASSIGNMENT": 1,
+      "REVIEW_SCOPE": 1,
+      "REVIEW_SLA": 1
+    },
+    "approve": {
+      "OWNER_DECISION": 1,
+      "REVIEW_COMPLETION": 1,
+      "CONFLICT_SNAPSHOT": 1
+    },
+    "reject": {
+      "OWNER_DECISION": 1
+    },
+    "return_for_revision": {
+      "REVIEW_FINDING": 1,
+      "REVIEW_RECORD": 1
+    },
+    "escalate_timeout": {
+      "REVIEW_SLA": 1
+    },
+    "reopen_for_revision": {
+      "OWNER_DECISION": 1,
+      "REJECTION_HISTORY": 1,
+      "NEW_REVISION_RECORD": 1
+    },
+    "activate": {
+      "BASELINE_MANIFEST": 1,
+      "CONFLICT_SNAPSHOT": 1,
+      "HARD_PREREQUISITE_GRAPH": 1
+    },
+    "withdraw": {
+      "OWNER_DECISION": 1
+    },
+    "deprecate": {
+      "DEPRECATION_NOTICE": 1,
+      "SUCCESSOR_OR_MIGRATION_PATH": 1,
+      "SUNSET_SCHEDULE": 1
+    },
+    "supersede": {
+      "SUCCESSOR_ACTIVATION": 1,
+      "DEPENDENT_MIGRATION": 1
+    },
+    "reinstate": {
+      "OWNER_DECISION": 1,
+      "COMPATIBILITY_ASSESSMENT": 1,
+      "GRAPH_VALIDATION": 1,
+      "SUNSET_ELIGIBILITY": 1
+    },
+    "TRANSITION_REJECTED": {
+      "REJECTION_REASON_RECORD": 1
+    }
+  },
+  "event_reference_fields": {
+    "approve": {
+      "owner_decision_ref": "OWNER_DECISION"
+    },
+    "reject": {
+      "owner_decision_ref": "OWNER_DECISION"
+    },
+    "reopen_for_revision": {
+      "owner_decision_ref": "OWNER_DECISION"
+    },
+    "withdraw": {
+      "owner_decision_ref": "OWNER_DECISION"
+    },
+    "reinstate": {
+      "owner_decision_ref": "OWNER_DECISION"
+    },
+    "escalate_timeout": {
+      "sla_ref": "REVIEW_SLA"
+    }
+  },
+  "conditional_guards": {
+    "approve": [
+      {
+        "when": {
+          "author_type": [
+            "AI",
+            "MIXED"
+          ]
+        },
+        "require": [
+          "HUMAN_ATTESTATION"
+        ]
+      }
+    ],
+    "withdraw": [
+      {
+        "when": {
+          "from_state": [
+            "APPROVED",
+            "ACTIVE",
+            "DEPRECATED"
+          ]
+        },
+        "require": [
+          "WITHDRAWAL_IMPACT"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Evidence-kind names and this event-to-kind mapping are research candidates, not normative schema vocabulary.",
+    "The oracle proves reference resolution, exact-byte digest and contract identity binding only; it does not prove substantive evidence sufficiency, owner authority, reviewer authority or cryptographic signatures.",
+    "Conditional guards are evaluated by the EAX candidate resolver only when the caller supplies this conditional_guards mapping and guard_context; this oracle does not authenticate guard_context, author_type is not inferred from event actor_type, and missing or invalid context fails closed."
+  ]
+}

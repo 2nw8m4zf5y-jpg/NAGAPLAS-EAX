@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.example/ncgs/candidate/semantic-revision-diff-candidate.schema.json",
+  "title": "NCGS Semantic Revision Diff Candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "from_revision",
+    "to_revision",
+    "predecessor_revision",
+    "declared_change_classification",
+    "before_source_sha256",
+    "after_source_sha256",
+    "change_record_ref",
+    "approval_decision_ref",
+    "reviewer_refs",
+    "changed_sections",
+    "transitive_impact_status",
+    "transitive_impact_refs"
+  ],
+  "properties": {
+    "contract_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9-]{2,63}$"
+    },
+    "from_revision": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "to_revision": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "predecessor_revision": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "declared_change_classification": {
+      "enum": [
+        "MAJOR",
+        "MINOR",
+        "PATCH"
+      ]
+    },
+    "before_source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "after_source_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "change_record_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "approval_decision_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "changed_sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "section_id",
+          "before_section_sha256",
+          "after_section_sha256",
+          "semantic_impact",
+          "impact_rationale_ref",
+          "affected_requirement_ids"
+        ],
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "before_section_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "after_section_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "semantic_impact": {
+            "enum": [
+              "BREAKING",
+              "BACKWARD_COMPATIBLE",
+              "NON_NORMATIVE",
+              "UNKNOWN"
+            ]
+          },
+          "impact_rationale_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "affected_requirement_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "transitive_impact_status": {
+      "enum": [
+        "INSPECTED",
+        "AT_RISK",
+        "BLOCKED"
+      ]
+    },
+    "transitive_impact_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "migration_strategy_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "consumer_inventory_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "regression_test_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "compatibility_test_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "owner_approval_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compatibility_impact_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "editorial_no_semantic_change_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "declared_change_classification": {
+            "const": "MAJOR"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "migration_strategy_ref",
+          "consumer_inventory_ref",
+          "regression_test_refs",
+          "compatibility_test_refs",
+          "owner_approval_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "declared_change_classification": {
+            "const": "MINOR"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "compatibility_impact_ref",
+          "compatibility_test_refs"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "declared_change_classification": {
+            "const": "PATCH"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "editorial_no_semantic_change_ref"
+        ]
+      }
+    }
+  ]
+}

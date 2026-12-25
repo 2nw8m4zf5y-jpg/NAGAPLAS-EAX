@@ -1,0 +1,66 @@
+{
+  "mission_id": "NAGAPLAS-NCGS-AUDIT-001",
+  "source_repository": "2nw8m4zf5y-jpg/Documents",
+  "source_ref": "contracts/120-functions-and-ai-copilot-20261213",
+  "source_commit": "3250d017b83ae67d3f2e97bdfa0fb4641f070054",
+  "source_contract_path": "contracts/NCGS/NCGS_Contract_Governance_Standard_Rev0.3.md",
+  "source_contract_blob_sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d",
+  "revision": "0.3.2",
+  "snapshot_iteration": 2,
+  "previous_snapshot_manifest_blob_sha": "d09b80a90e0b773c8ecdb4cd4e7077593e723233",
+  "snapshot_kind": "IMMUTABLE_RESEARCH_SOURCE_SNAPSHOT_NOT_NORMATIVE",
+  "correction": "Corrected §27 heading to match its current revision table; added a CI assertion for the heading.",
+  "files": [
+    {
+      "path": "docs/ncgs/source/revisions/Rev0.3.2-candidate-02/NCGS_Contract_Governance_Standard_Rev0.3.2.md",
+      "sha": "2eab2b84e087d60aba96e736aa000d7ae119d95d"
+    },
+    {
+      "path": "docs/ncgs/source/revisions/Rev0.3.2-candidate-02/test_ncgs_schemas.py",
+      "sha": "3dd3941637a438c673be787050634e6823e8b638"
+    },
+    {
+      "path": "docs/ncgs/source/revisions/Rev0.3.2/README.md",
+      "sha": "988e8af6038c234d2596c8108b615d747b09d7d2"
+    },
+    {
+      "path": "docs/ncgs/source/revisions/Rev0.3.2/ncgs-contract-validation.yml",
+      "sha": "46bec25708807fe559987f53ec519b1860c615c4"
+    },
+    {
+      "path": "docs/ncgs/source/schemas/baseline-manifest.schema.json",
+      "sha": "f19c3ffe5fae4bd863fd6937404e2f10a9a5d675"
+    },
+    {
+      "path": "docs/ncgs/source/schemas/contract-record.schema.json",
+      "sha": "f8fdae16428374bb006444b9537bc4e94320e443"
+    },
+    {
+      "path": "docs/ncgs/candidate/contract-transition-event.schema.json",
+      "sha": "e512cb71acb13de45d93275512c12441358e8c4d"
+    },
+    {
+      "path": "docs/ncgs/source/schemas/delegation-record.schema.json",
+      "sha": "c7faa19c0cf25c47be5b292b599580c0519e8793"
+    },
+    {
+      "path": "docs/ncgs/source/schemas/evidence-bundle.schema.json",
+      "sha": "f80c16400481b1e2ce878da0a720cb0d506785e9"
+    },
+    {
+      "path": "docs/ncgs/source/schemas/human-review-attestation.schema.json",
+      "sha": "66db236bb9e7e3e6640ebb0813d4b20d58048bac"
+    },
+    {
+      "path": "docs/ncgs/source/schemas/revocation-record.schema.json",
+      "sha": "c84e14f12e9d9283a14d398918b5b585ab909fd5"
+    }
+  ],
+  "documents_pr": 4,
+  "documents_ci": {
+    "push_run": 49148371499,
+    "head_sha": "3250d017b83ae67d3f2e97bdfa0fb4641f070054",
+    "tests": 13,
+    "conclusion": "SUCCESS"
+  }
+}

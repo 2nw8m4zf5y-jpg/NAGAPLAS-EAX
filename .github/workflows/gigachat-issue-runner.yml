@@ -43,6 +43,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - name: Install pinned regression-suite dependencies
+        run: python3 -m pip install --disable-pip-version-check 'jsonschema[format]==4.23.0' 'rfc8785==0.1.4'
       - name: Validate Python syntax
         run: python3 -m py_compile .github/scripts/gigachat_issue_runner.py .github/scripts/gigachat_contract_synthesis.py
       - name: Run complete regression suite

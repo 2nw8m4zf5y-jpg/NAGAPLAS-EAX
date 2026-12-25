@@ -1,0 +1,2834 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nagaplas.example/ncgs/candidate/actor-separation-context-candidate.schema.json",
+  "title": "NCGS Actor Separation Context Candidate",
+  "description": "NON-NORMATIVE EAX research candidate. Explicitly separates actor roles and binds external identity, authentication, authority, decision, event, persistence and signature records. It does not choose owner-controlled role equivalence, authority capabilities or event actor semantics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "operation_id",
+    "action_id",
+    "artifact_kind",
+    "contract_identity",
+    "event_ref",
+    "artifact_sha256",
+    "roles"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "operation_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "action_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "artifact_kind": {
+      "enum": [
+        "CONTRACT",
+        "PATCH",
+        "EVIDENCE_BUNDLE",
+        "REVIEW_ARTIFACT",
+        "OWNER_DECISION",
+        "HUMAN_ATTESTATION",
+        "DELEGATION",
+        "TRANSITION_EVENT",
+        "OTHER"
+      ]
+    },
+    "contract_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_id",
+        "contract_revision",
+        "spec_hash"
+      ],
+      "properties": {
+        "contract_id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9-]{2,63}$"
+        },
+        "contract_revision": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "spec_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "event_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_initiator",
+        "action_performer",
+        "authenticated_identity",
+        "authorized_identity",
+        "responsible_authority",
+        "reviewer",
+        "approver",
+        "decision_maker",
+        "record_author",
+        "event_creator",
+        "persistence_writer",
+        "cryptographic_signer"
+      ],
+      "properties": {
+        "request_initiator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "actor_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION"
+              ]
+            },
+            "identity_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authentication_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authority_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reviewed_artifact_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "author_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION",
+                "MIXED"
+              ]
+            },
+            "authorship_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "human_attestation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "write_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "persisted_artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_scheme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signed_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "not_applicable_reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor_id",
+                  "actor_type",
+                  "identity_ref",
+                  "authentication_ref"
+                ],
+                "not": {
+                  "required": [
+                    "not_applicable_reason"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actor_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "actor_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "identity_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authentication_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authority_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "decision_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reviewed_artifact_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "author_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authorship_provenance_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "human_attestation_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "write_receipt_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "persisted_artifact_sha256"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "key_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_scheme"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signed_payload_sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "action_performer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "actor_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION"
+              ]
+            },
+            "identity_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authentication_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authority_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reviewed_artifact_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "author_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION",
+                "MIXED"
+              ]
+            },
+            "authorship_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "human_attestation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "write_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "persisted_artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_scheme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signed_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "not_applicable_reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor_id",
+                  "actor_type",
+                  "identity_ref",
+                  "authentication_ref"
+                ],
+                "not": {
+                  "required": [
+                    "not_applicable_reason"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actor_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "actor_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "identity_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authentication_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authority_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "decision_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reviewed_artifact_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "author_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authorship_provenance_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "human_attestation_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "write_receipt_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "persisted_artifact_sha256"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "key_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_scheme"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signed_payload_sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "authenticated_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "actor_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION"
+              ]
+            },
+            "identity_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authentication_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authority_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reviewed_artifact_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "author_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION",
+                "MIXED"
+              ]
+            },
+            "authorship_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "human_attestation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "write_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "persisted_artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_scheme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signed_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "not_applicable_reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor_id",
+                  "actor_type",
+                  "identity_ref",
+                  "authentication_ref"
+                ],
+                "not": {
+                  "required": [
+                    "not_applicable_reason"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actor_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "actor_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "identity_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authentication_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authority_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "decision_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reviewed_artifact_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "author_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authorship_provenance_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "human_attestation_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "write_receipt_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "persisted_artifact_sha256"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "key_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_scheme"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signed_payload_sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "authorized_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "actor_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION"
+              ]
+            },
+            "identity_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authentication_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authority_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reviewed_artifact_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "author_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION",
+                "MIXED"
+              ]
+            },
+            "authorship_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "human_attestation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "write_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "persisted_artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_scheme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signed_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "not_applicable_reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor_id",
+                  "actor_type",
+                  "identity_ref",
+                  "authentication_ref"
+                ],
+                "not": {
+                  "required": [
+                    "not_applicable_reason"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actor_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "actor_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "identity_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authentication_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authority_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "decision_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reviewed_artifact_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "author_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authorship_provenance_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "human_attestation_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "write_receipt_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "persisted_artifact_sha256"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "key_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_scheme"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signed_payload_sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "responsible_authority": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "actor_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION"
+              ]
+            },
+            "identity_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authentication_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authority_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reviewed_artifact_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "author_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION",
+                "MIXED"
+              ]
+            },
+            "authorship_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "human_attestation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "write_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "persisted_artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_scheme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signed_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "not_applicable_reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor_id",
+                  "actor_type",
+                  "identity_ref",
+                  "authentication_ref"
+                ],
+                "not": {
+                  "required": [
+                    "not_applicable_reason"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actor_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "actor_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "identity_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authentication_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authority_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "decision_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reviewed_artifact_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "author_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authorship_provenance_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "human_attestation_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "write_receipt_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "persisted_artifact_sha256"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "key_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_scheme"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signed_payload_sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "reviewer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "actor_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION"
+              ]
+            },
+            "identity_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authentication_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authority_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reviewed_artifact_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "author_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION",
+                "MIXED"
+              ]
+            },
+            "authorship_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "human_attestation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "write_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "persisted_artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_scheme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signed_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "not_applicable_reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor_id",
+                  "actor_type",
+                  "identity_ref",
+                  "authentication_ref"
+                ],
+                "not": {
+                  "required": [
+                    "not_applicable_reason"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actor_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "actor_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "identity_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authentication_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authority_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "decision_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reviewed_artifact_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "author_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authorship_provenance_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "human_attestation_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "write_receipt_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "persisted_artifact_sha256"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "key_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_scheme"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signed_payload_sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "approver": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "actor_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION"
+              ]
+            },
+            "identity_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authentication_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authority_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reviewed_artifact_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "author_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION",
+                "MIXED"
+              ]
+            },
+            "authorship_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "human_attestation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "write_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "persisted_artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_scheme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signed_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "not_applicable_reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor_id",
+                  "actor_type",
+                  "identity_ref",
+                  "authentication_ref"
+                ],
+                "not": {
+                  "required": [
+                    "not_applicable_reason"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actor_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "actor_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "identity_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authentication_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authority_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "decision_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reviewed_artifact_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "author_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authorship_provenance_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "human_attestation_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "write_receipt_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "persisted_artifact_sha256"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "key_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_scheme"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signed_payload_sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "decision_maker": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "actor_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION"
+              ]
+            },
+            "identity_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authentication_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authority_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reviewed_artifact_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "author_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION",
+                "MIXED"
+              ]
+            },
+            "authorship_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "human_attestation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "write_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "persisted_artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_scheme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signed_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "not_applicable_reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor_id",
+                  "actor_type",
+                  "identity_ref",
+                  "authentication_ref"
+                ],
+                "not": {
+                  "required": [
+                    "not_applicable_reason"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actor_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "actor_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "identity_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authentication_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authority_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "decision_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reviewed_artifact_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "author_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authorship_provenance_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "human_attestation_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "write_receipt_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "persisted_artifact_sha256"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "key_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_scheme"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signed_payload_sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "record_author": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "actor_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION"
+              ]
+            },
+            "identity_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authentication_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authority_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reviewed_artifact_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "author_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION",
+                "MIXED"
+              ]
+            },
+            "authorship_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "human_attestation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "write_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "persisted_artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_scheme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signed_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "not_applicable_reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor_id",
+                  "actor_type",
+                  "identity_ref",
+                  "authentication_ref"
+                ],
+                "not": {
+                  "required": [
+                    "not_applicable_reason"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actor_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "actor_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "identity_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authentication_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authority_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "decision_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reviewed_artifact_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "author_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authorship_provenance_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "human_attestation_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "write_receipt_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "persisted_artifact_sha256"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "key_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_scheme"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signed_payload_sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "event_creator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "actor_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION"
+              ]
+            },
+            "identity_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authentication_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authority_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reviewed_artifact_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "author_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION",
+                "MIXED"
+              ]
+            },
+            "authorship_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "human_attestation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "write_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "persisted_artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_scheme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signed_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "not_applicable_reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor_id",
+                  "actor_type",
+                  "identity_ref",
+                  "authentication_ref"
+                ],
+                "not": {
+                  "required": [
+                    "not_applicable_reason"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actor_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "actor_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "identity_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authentication_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authority_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "decision_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reviewed_artifact_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "author_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authorship_provenance_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "human_attestation_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "write_receipt_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "persisted_artifact_sha256"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "key_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_scheme"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signed_payload_sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "persistence_writer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "actor_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION"
+              ]
+            },
+            "identity_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authentication_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authority_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reviewed_artifact_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "author_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION",
+                "MIXED"
+              ]
+            },
+            "authorship_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "human_attestation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "write_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "persisted_artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_scheme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signed_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "not_applicable_reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor_id",
+                  "actor_type",
+                  "identity_ref",
+                  "authentication_ref"
+                ],
+                "not": {
+                  "required": [
+                    "not_applicable_reason"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actor_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "actor_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "identity_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authentication_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authority_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "decision_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reviewed_artifact_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "author_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authorship_provenance_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "human_attestation_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "write_receipt_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "persisted_artifact_sha256"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "key_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_scheme"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signed_payload_sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "cryptographic_signer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "applicable"
+          ],
+          "properties": {
+            "applicable": {
+              "type": "boolean"
+            },
+            "actor_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "actor_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION"
+              ]
+            },
+            "identity_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authentication_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "authority_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "decision_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "reviewed_artifact_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "author_type": {
+              "enum": [
+                "HUMAN",
+                "AI",
+                "AUTOMATION",
+                "MIXED"
+              ]
+            },
+            "authorship_provenance_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "human_attestation_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "write_receipt_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "persisted_artifact_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "key_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_ref": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signature_scheme": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "signed_payload_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "not_applicable_reason": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "actor_id",
+                  "actor_type",
+                  "identity_ref",
+                  "authentication_ref"
+                ],
+                "not": {
+                  "required": [
+                    "not_applicable_reason"
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "applicable": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "applicable"
+                ]
+              },
+              "then": {
+                "required": [
+                  "not_applicable_reason"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "actor_id"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "actor_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "identity_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authentication_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authority_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "decision_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "reviewed_artifact_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "author_type"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "authorship_provenance_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "human_attestation_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "write_receipt_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "persisted_artifact_sha256"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "key_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_ref"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signature_scheme"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "signed_payload_sha256"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

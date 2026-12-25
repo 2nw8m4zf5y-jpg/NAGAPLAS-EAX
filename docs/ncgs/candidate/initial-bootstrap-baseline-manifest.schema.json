@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NCGS Initial Bootstrap Baseline Manifest — approval binding candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_id",
+    "generated_at",
+    "generator_version",
+    "registry_snapshot_sha256",
+    "contracts",
+    "active_normative_set",
+    "graph_status",
+    "unresolved_conflicts",
+    "manifest_sha256",
+    "bootstrap_approval"
+  ],
+  "properties": {
+    "manifest_id": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generator_version": {
+      "type": "string"
+    },
+    "registry_snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "contract_id",
+          "revision",
+          "lifecycle_state",
+          "spec_hash",
+          "meta_hash",
+          "transition_head"
+        ],
+        "properties": {
+          "contract_id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "lifecycle_state": {
+            "enum": [
+              "DRAFT",
+              "PROPOSED",
+              "IN_REVIEW",
+              "APPROVED",
+              "ACTIVE",
+              "DEPRECATED",
+              "SUPERSEDED",
+              "WITHDRAWN",
+              "REJECTED"
+            ]
+          },
+          "spec_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "meta_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "transition_head": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "active_normative_set": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "graph_status": {
+      "enum": [
+        "VALID",
+        "BLOCKED",
+        "INCOMPLETE"
+      ]
+    },
+    "unresolved_conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "bootstrap_approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_id",
+        "contract_revision",
+        "spec_hash",
+        "approval_decision_ref",
+        "approval_decision_sha256",
+        "approved_event_ref",
+        "approved_event_sha256"
+      ],
+      "properties": {
+        "contract_id": {
+          "const": "NAGAPLAS-CGF-001"
+        },
+        "contract_revision": {
+          "const": "0.2.0"
+        },
+        "spec_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "approval_decision_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "approval_decision_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "approved_event_ref": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "approved_event_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}
