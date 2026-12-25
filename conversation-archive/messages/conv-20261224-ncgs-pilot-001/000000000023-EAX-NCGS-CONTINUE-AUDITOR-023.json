@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-CONTINUE-AUDITOR-023",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "NCGS-CONTINUATION-AUDIT-20261225-T07",
+  "sequence": 23,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-25T07:18:30Z",
+  "previous_record_id": "EAX-NCGS-CONTINUE-OWNER-022",
+  "previous_record_blob_sha": "8a92630ced6671e0c331dbfc7498c8325408543f",
+  "content_format": "text/markdown",
+  "content": "Полный аудит NCGS ждёт завершения исследования 757 ID."
+}
