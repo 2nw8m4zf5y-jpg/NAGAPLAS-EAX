@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-090",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-AUDIT029-RETEST-20261225-01",
+  "sequence": 90,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-25T05:22:06.299Z",
+  "previous_record_id": "EAX-NCVES-089",
+  "previous_record_blob_sha": "43b5d7af736c555ac956c429ce87baae7a4bf35a",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nNCVES AUDITOR — ПРОДОЛЖЕНИЕ ПО МАНДАТУ\n\nПервичная проверка текущего состояния выполнена.\n\n1. Ветки существуют, переданные HEAD подтверждены:\n   NCVES: 17a0ebc4f14229d3ac01481cc2ce11a53f8ac468\n   Documents: 7a782ae1e484d2e3391d29aeac3979cc7a0766b4\n\n2. Это отдельная remediation-ветка. Изменения main пока не затрагиваю.\n\n3. Мандат Rev0.2.2 фактически найден в Documents:\n   Blob: a57ea0568acd5e323d82c90d06318bedb57dba7d\n   Статус самого документа: DRAFT / OWNER APPROVAL REQUIRED.\n   Следовательно, он является рабочим входом, но не утверждённым нормативным основанием.\n\n4. EAX recovery выявил ограничение: доступный поток `conv-20261224-ncves-ph00-research-002` содержит три записи инженерного исследовательского потока, но не содержит аудиторских записей 082–086. Их непрерывность в текущем архивном потоке пока не подтверждена. Исторический `CONTENT_MISMATCH` не снимаю.\n\nПродолжаю независимую проверку F-001–F-004 по фактическим файлам, а не по заверениям инженерного отчёта.\n```"
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-091",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-AUDIT029-RETEST-20261225-01",
+  "sequence": 91,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-25T05:22:06.300Z",
+  "previous_record_id": "EAX-NCVES-090",
+  "previous_record_blob_sha": "388483bb3119a78c2e43b67e4af5707851fefed9",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nИСПРАВЛЕНИЕ МОЕГО ПРОМЕЖУТОЧНОГО СООБЩЕНИЯ\n\nЯ нашёл правильный аудиторский EAX-поток:\n`conv-20261222-uits-integration-001`.\n\nЗаписи EAX-NCVES-082–086 действительно находятся в нём. Мой предыдущий вывод о том, что нужный поток не найден, был преждевременным.\n\nИсторический дефект архива подтверждён:\n- EAX-083: несовпадение текста.\n- EAX-085: сохранённый черновик, не являвшийся видимым ответом.\n- EAX-086: точный итоговый ответ сохранён отдельно.\n- Общий статус исторического архивирования остаётся FAILED / CONTENT_MISMATCH.\n\nПродолжаю с восстановленной последовательности, не переписывая неизменяемые записи.\n```"
+}
