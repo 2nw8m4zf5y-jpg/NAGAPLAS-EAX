@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261226-adr006-mandate-user-01",
+  "conversation_id": "conv-20261210-adr006-cont-4f2c9a71",
+  "turn_id": "turn-20261226-adr006-mandate-01",
+  "sequence": 70,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T00:00:00.000Z",
+  "previous_record_id": "rec-20261226-adr006-stableids-assistant-01",
+  "previous_record_blob_sha": "0d64942b3e77bfa2c993a8fe1536e96f9c6a278f",
+  "content_format": "text/markdown",
+  "content": "Создай канонический файл мандата для adr 006 в папке мандаты, так же как у ncgs, переняй такую же схему, но только для adr!"
+}

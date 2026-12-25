@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261226-adr006-mandate-assistant-01",
+  "conversation_id": "conv-20261210-adr006-cont-4f2c9a71",
+  "turn_id": "turn-20261226-adr006-mandate-01",
+  "sequence": 71,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-26T00:00:00.000Z",
+  "previous_record_id": "rec-20261226-adr006-mandate-user-01",
+  "previous_record_blob_sha": "13527a04839a85e5515b395c9fb2a25af1d20aa4",
+  "content_format": "text/markdown",
+  "content": "Готово. Создан специализированный инженерный мандат ADR-006 Rev0.1.0.\n\nФайл:\n`мандаты/ADR006_ENGINEERING_MANDATE_Rev0.1.0.md`\n\n[Открыть файл в GitHub](https://github.com/2nw8m4zf5y-jpg/Documents/blob/research/adr006-mandate-rev0.1.0-20261226/%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0%D1%82%D1%8B/ADR006_ENGINEERING_MANDATE_Rev0.1.0.md)\n\nМандат построен по структуре инженерного мандата NAGAPLAS/NCVES, но предметно ограничен ADR-006. Включает 21 раздел: нормативную иерархию, полномочия, жизненный цикл работ, стабильные ID, математическую строгость, независимые Oracle, Git-доказательства, дефекты, архитектурное влияние, передачу аудитору и критерии завершения.\n\n**Ограничение:** документ имеет статус `DRAFT / OWNER REVIEW REQUIRED`. Он не утверждает ADR-006 и не разрешает реализацию. NCGS и `main` не изменялись.\n\nРепозиторий: `2nw8m4zf5y-jpg/Documents`\nВетка: `research/adr006-mandate-rev0.1.0-20261226`\nCommit: `0a59f731a6f4e343e93f1a2d3a7840b6f4894f7f`\nBlob SHA: `9342608b3f27063df569141a0d677b5f321f5ba1`\n\nRead-back из GitHub выполнен: содержимое, заголовок, ключевые разделы и окончание файла проверены."
+}
