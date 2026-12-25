@@ -39,15 +39,19 @@ class ContractElementCandidateTests(unittest.TestCase):
 
     def test_all_656_candidates_round_trip_through_sqlite_test_allocator(self):
         context = {key: self.records[key] for key in ("authorities", "namespaces", "snapshots")}
-        expected_ids = [x["uits_id"] for x in self.records["uits_identities"]]
+        mapping_by_uits = {x["candidate_uits_identity"]: x for x in self.records["mappings"]}
+        native_by_ref = {x["native_identity_ref"]: x for x in self.records["native_identities"]}
+        allocation_order = sorted(self.records["uits_identities"], key=lambda x: int(x["uits_id"].rsplit("-", 1)[1]))
         with tempfile.TemporaryDirectory(prefix="ncves-contract-elements-uits-") as tmp:
             db_path = Path(tmp) / "contract-elements.sqlite"
             with UITSStore(db_path, validation_context=context) as store:
                 with store.atomic_batch():
-                    for native, expected in zip(self.records["native_identities"], expected_ids, strict=True):
+                    for candidate in allocation_order:
+                        mapping = mapping_by_uits[candidate["uits_id"]]
+                        native = native_by_ref[mapping["native_identity_ref"]]
                         store.register_native(native)
                         actual = store.allocate(native, namespace="CONTRACT", enabled=True)
-                        self.assertEqual(actual, expected)
+                        self.assertEqual(actual, candidate["uits_id"])
                     for mapping in self.records["mappings"]:
                         store.append_mapping(mapping)
                     for relationship in self.records["relationships"]:
