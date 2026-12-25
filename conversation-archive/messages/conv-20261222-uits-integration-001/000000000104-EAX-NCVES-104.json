@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-104",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-AUDIT031-ENGINEERING-DISPOSITION-20261225-01",
+  "sequence": 104,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-25T08:50:13.148Z",
+  "previous_record_id": "EAX-NCVES-103",
+  "previous_record_blob_sha": "8a4d6d07370b5bdb8e61a71d89fb2503ceab04fb",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nНачал полноценную проверку NCVES по аудиторскому мандату.\n\nВажное ограничение, обнаруженное уже при восстановлении основания: последняя редакция мандата Rev0.2.2 существует, но имеет статус DRAFT / OWNER APPROVAL REQUIRED и прямо указывает NORMATIVE EFFECT: NONE UNTIL EXPLICIT OWNER APPROVAL.\n\nПоэтому я применяю её как предоставленную рабочую процедуру, но не буду выдавать её за утверждённый нормативный контракт. Режим проверки — READ-ONLY. Изменять NCVES, Documents, main, инженерные ветки и нормативные документы в рамках аудита не буду.\n```\n\n[NCVES-AUDIT-031](https://github.com/2nw8m4zf5y-jpg/Documents/blob/main/ncves%20%D0%BE%D1%82%D1%87%D0%B5%D1%82%D1%8B/%D0%B0%D1%83%D0%B4%D0%B8%D1%82%D0%BE%D1%80-%D0%B4%D0%BB%D1%8F-%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%B0/reports/20261225T080100Z-031_NCVES_FULL_SYSTEM_AUDIT_Rev0.1.0.md?utm_source=chatgpt.com) опубликован. AUDIT FAILED; PH-00 NOT ACCEPTED; Gate-00 OPEN."
+}
