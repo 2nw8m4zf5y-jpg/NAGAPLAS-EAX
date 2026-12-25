@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261226-adr006-stableids-assistant-01",
+  "conversation_id": "conv-20261210-adr006-cont-4f2c9a71",
+  "turn_id": "turn-20261226-adr006-stableids-01",
+  "sequence": 69,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-25T21:31:00.211Z",
+  "previous_record_id": "rec-20261226-adr006-stableids-user-01",
+  "previous_record_blob_sha": "a10089eb592b541c3dcd4a6e2a081f1f5e426b1f",
+  "content_format": "text/markdown",
+  "content": "Готово. Создан ADR-006 Rev 3.3 Candidate с устойчивыми идентификаторами по схеме NCGS §10.1:\n\n`NAGAPLAS-ADR-006-<SECTION-CODE>-<NNN>`\n\nПроверено 969 уникальных ID:\n- 101 заголовок;\n- 379 абзацев и математических блоков;\n- 272 пункта списков;\n- 217 строк данных таблиц.\n\n87 прежних рабочих идентификаторов сохранены в crosswalk. Дубликатов и пропусков в назначенных последовательностях не обнаружено.\n\nКонтракт:\n`contracts/canonical/ADR-006_Rev3.3_Candidate.md`\nBlob SHA: `dd03631815fc51a2bc9c8230ba1cd779d652f173`\n\nОтчёт:\n`reports/ADR006_Rev3.3_Stable_Point_ID_Assignment_Report_20261226.md`\nBlob SHA: `78048603d474b831ab36ab7a8c54a37b129cb2bc`\n\nBranch:\n`research/adr006-rev3.3-stable-ids-20261226`\nПоследний commit после отчёта: `1de57d9e5fff1d1cff4a9c6413c2bcd6a085e224`.\n\nПроверено чтением из GitHub. Documents main и NCGS не изменялись; Rev 3.2 сохранена отдельно. Rev 3.3 остаётся CANDIDATE / NOT OWNER-APPROVED / NOT IMPLEMENTATION-AUTHORIZING. Независимый аудит и утверждение владельцем ещё требуются."
+}
