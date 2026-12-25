@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-106",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-AUDIT031-ENGINEERING-DISPOSITION-20261225-02",
+  "sequence": 106,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-25T09:06:00.000Z",
+  "previous_record_id": "EAX-NCVES-105",
+  "previous_record_blob_sha": "a641ba50b7a717300df353f8fdbbb9b51445dedf",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c) продолжай разработку ncves по мандату ncves!"
+}
