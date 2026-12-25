@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-128",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-LAYER-REVIEW-20261225-06",
+  "sequence": 128,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-25T20:54:38.911Z",
+  "previous_record_id": "EAX-NCVES-127",
+  "previous_record_blob_sha": "b17bd26724c4d23af0e75693005e86cc7a1b7b2b",
+  "content_format": "text/markdown",
+  "content": "Давай более подробно разберем от старта до финиша все слои, именно по дорожной карте и по контракту ncves,"
+}
