@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-PACKAGE-CHECK-AUDITOR-029",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "NCGS-PACKAGE-VERIFY-20261225",
+  "sequence": 29,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-25T08:58:01Z",
+  "previous_record_id": "EAX-NCGS-PACKAGE-CHECK-OWNER-028",
+  "previous_record_blob_sha": "e527e0e95e1edbb2e6ea1fa85db9a29959adf298",
+  "content_format": "text/markdown",
+  "content": "```text\nNCGS: ПРОВЕРКА ПУБЛИКАЦИОННОЙ ЦЕПОЧКИ И CORR-001\n\n1. ПУБЛИКАЦИОННОЕ РАСХОЖДЕНИЕ\n\nNCGS-RESEARCH-030-PUB-001 — CONFIRMED / MEDIUM / OPEN.\n\nПервичный diff commit 4c8e1bd6fd2fe67c6897dbffb4e7aa76ea1e86f3 подтверждает:\n- LATEST.md обновлён правильным publication SHA: 7aca20ff326f5d46973cc81524f6a01e4ea25b81.\n- В INDEX.md строка NCVES-AUDIT-032 по-прежнему содержит PUBLICATION_COMMIT_PENDING_READBACK.\n- В исторической correction note AUDIT-029 placeholder заменён SHA публикации AUDIT-032, хотя superseding SHA самой AUDIT-029 остаётся b41b5822f81adae235955654100a1848f2088425.\n\nЭто подтверждённый дефект происхождения метаданных. Он не доказывает ошибочность семантических вердиктов.\n\n2. CORR-001 / F-013\n\nCORR-001 ПОДТВЕРЖДЁН ПО ПЕРВИЧНОЙ СХЕМЕ.\n\nПроверенная схема реестра:\n- $defs.status задаёт additionalProperties=false и не объявляет requirement_status.\n- $defs.entry задаёт additionalProperties=true.\n- В текущем объекте NCGS-000175 верхнеуровневого requirement_status нет.\n\nСледовательно, точная формулировка F-013 такова:\nСхема не определяет requirement_status как типизированное, обязательное и валидируемое поле. При этом схема НЕ запрещает произвольное дополнительное поле на верхнем уровне entry: его можно сериализовать, но оно не получает типовой/семантической валидации. Нельзя утверждать, что схема отклонит любое такое верхнеуровневое поле.\n\nСсылка NCGS-000175 → NCGS-000260 исправлена правильно. NCGS-000260 имеет marker/source_line 426, а текст пункта расположен на строке 427; это различие locator semantics следует явно документировать.\n\nF-013 ОСТАЁТСЯ OPEN. CORR-001 уточняет обоснование, но не закрывает finding.\n\n3. ГРАНИЦЫ ЭТОЙ ПРОВЕРКИ\n\n- Проверены Git diff metadata commit, текущие INDEX.md и LATEST.md, аудиторский отчёт и точная schema blob.\n- Семантическая правильность всех 757 вердиктов этой проверкой не устанавливалась.\n- Независимость аудитора как отдельной организационной или криптографической идентичности не доказана.\n- NCGS Rev0.4.0 остаётся NOT ACCEPTED.\n- Owner approval и implementation authorization отсутствуют.\n- main, candidate branch, PR #18, Rev0.3.2 и F001–F120 не изменялись.\n\n4. РЕШЕНИЕ ПО ИСПРАВЛЕНИЮ МЕТАДАННЫХ\n\nТекущая инструкция ограничивает работу чтением и проверкой. Поэтому я НЕ изменял Auditor branch и не создавал correction commit.\n\nПри разрешённом write-этапе исправление должно быть append-only: добавить корректирующую запись, восстановить верную атрибуцию AUDIT-029 без стирания истории, указать publication SHA AUDIT-032 в его записи и выполнить read-back обоих файлов. Отчёт и CSV менять не требуется.\n\nEAX: RECOVERY / VERIFIED; текущий поток conv-20261224-ncgs-pilot-001, sequence 27 прочитана и связность 26→27 подтверждена.\n```\n"
+}
