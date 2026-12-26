@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-015",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-MANDATE-APPROVAL-B007-SOURCE-RECOVERY-20261227-T07",
+  "sequence": 15,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-26T21:23:23.225Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-014",
+  "previous_record_blob_sha": "841a2a8637fd13fe399d6545c299cdecaeb20ba1",
+  "content_format": "text/markdown",
+  "content": "Продолжаю внутри **PH-00 / Batch007 (SYS-151–SYS-175)**. Сначала сверил живые ветки: NCVES и Documents находятся на ожидаемых рабочих ветках и прежних HEAD. Мандат Rev0.6.0 по-прежнему имеет статус `DRAFT / OWNER APPROVAL REQUIRED`, поэтому работаю в его пределах, не выдавая его за утверждённый нормативный документ.\n\nСледующий пакет: поиск первичных источников и подтверждённых stakeholder needs для SYS-151–SYS-175. Выводы из формулировок требований не буду подменять историческими фактами или назначениями владельцев.\n\n\nМандат NCVES **утверждён и активирован** в пределах его собственного предмета регулирования.\n\n- Утверждённый исходный документ: Rev0.6.0, blob SHA `97164e63c4e3da160e917a7ad3d03955699b2489`. Он сохранён без изменений.\n- Опубликована Rev0.6.1 со статусом `APPROVED / ACTIVE`. Это административное обновление статуса, нормативное содержание Rev0.6.0 не менялось. Blob SHA: `b85f43ef4b7309ddee9ceac15febebb325727b12`.\n- Запись решения владельца: `NCVES-OWNER-APPROVAL-ENG-MANDATE-20261227-001`, blob SHA `16fc24c8c3216c5786ac7d4b211cc2d250ea7184`.\n- Мандат и запись утверждения синхронизированы в Documents и NCVES. Read-back подтвердил совпадение содержимого и blob SHA.\n\n**Границы утверждения:** System Contract Rev0.3.0 и Roadmap Rev1.2.0 не утверждены этим решением. Их статусы остаются прежними. Разрешение на выпуск, развёртывание, независимую приёмку или изменение защищённых веток не возникло.\n\n**Продолжение Batch007, SYS-151–175**\n\n- Проверены 25/25 прямых деклараций по System Contract Rev0.3.0 и соответствующие строки Register/Worksheet.\n- Проверены тематически связанные NCGS Rev0.3.2, SEC-001 Rev0.5 и AI-INTEROP v1.2.0. Они отмечены только как сопоставимые источники, а не как доказательство исторического происхождения требований.\n- Исторический источник и stakeholder need пока не установлены для 25/25 требований. Поля владельца и stakeholder mapping не заполнялись предположениями.\n- Созданы Source-Origin Recovery Matrix (25 строк) и Review с findings F-SR-001…F-SR-005. Оба артефакта синхронизированы между репозиториями и прочитаны обратно с совпадающими SHA.\n\n**Текущий статус:** Batch007 OPEN / INCOMPLETE_DRAFT; FND-008 execution NOT EXECUTED; PH-00 ENGINEERING IN PROGRESS / NOT ACCEPTED; Gate-00 OPEN; Independent Audit NOT STARTED; PH-01 NOT AUTHORIZED. Последовательность Batch008 остаётся отдельным неразрешённым отклонением и не используется для обхода Batch007.\n\nСледующий пакет продолжу внутри Batch007: дальнейший поиск первичных source/decision records и NCVES-специфичных архитектурных оснований для SYS-151–175."
+}
