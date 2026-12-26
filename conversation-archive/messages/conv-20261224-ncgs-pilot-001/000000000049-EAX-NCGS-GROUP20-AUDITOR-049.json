@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP20-AUDITOR-049",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-GROUP20-048",
+  "sequence": 49,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-26T21:02:53.980Z",
+  "previous_record_id": "EAX-NCGS-GROUP20-OWNER-048",
+  "previous_record_blob_sha": "aa0c0adb42d0b0ab60ec190a03ed5df5ee1f7835",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nNCGS: GROUP20 НЕЗАВИСИМО ПРОВЕРЕНА. AUDIT-052 СОХРАНЁН И READ-BACK ПРОВЕРЕН.\n\n1. РЕЗУЛЬТАТ GROUP20\n\nПроверены NCGS-000476–NCGS-000500:\n- PASS: 5\n- PASS WITH LIMITATIONS: 19\n- FAIL: 1\n- UNDERSPECIFIED: 0\n- BLOCKED: 0\n\nID000493 — FAIL: Git blob/commit SHA ошибочно назван repository identity. Это подтверждает NCGS-F-027 (HIGH / OPEN).\nID000488 и ID000498 получили PASS: это корректные заголовки, а их heading-suffix markers разрешены §30.2, ID000676.\n\n2. ВАЖНАЯ КОРРЕКЦИЯ PREVIEW\n\nИсследователь сообщил 20/25 точных excerpt и 5 mismatch.\nНезависимая проверка по точному правилу marker removal и truncation установила:\n- 22/25 exact;\n- реальные trailing-space mismatches: NCGS-000491, NCGS-000492, NCGS-000493;\n- NCGS-000488 и NCGS-000498 ошибочно включены исследователем в mismatch: после удаления heading-suffix marker их excerpts точны.\n\nЭто дефект исследовательского подсчёта, а не новый дефект контракта.\nГлобальное число F-005 остаётся UNKNOWN. Исследовательские 386 — REPORTED / NOT VERIFIED.\n\n3. НАКОПИТЕЛЬНЫЙ РЕЗУЛЬТАТ\n\n- Независимо проверено: 500/757 ID.\n- Осталось: 257 ID, Groups21–31.\n- PASS: 281\n- PASS WITH LIMITATIONS: 197\n- FAIL: 14\n- UNDERSPECIFIED: 8\n- BLOCKED: 0\n- Неразрешённых Auditor/Researcher verdict differences: 98.\n- Group20 добавила два расхождения: ID000488 и ID000498.\n\n4. СОХРАНЕНИЕ В DOCUMENTS\n\nReport AUDIT-052 blob:\n10aaca0993c7028b9bde21808735a682c870c4e1\n\nGroup20 register blob:\nea51394e98cc3db490f1d4e1e4ce328f8624705a\n\n500-ID cumulative register blob:\ne122d41f0bda5f2aba1393e605d25e1701539f8e\n\n98-divergence register blob:\nb34a584ddb5090443b8d6211b6f8942b91d389a5\n\nEvidence ledger blob:\n03674a362618b9a3568a43734afdf0949d3621ed\n\nAudit handoff blob:\n73564f8f6f428ac7c64325409d5893c8c40ccb97\n\nPublication commit:\nc5d1c4aaca7bbb288fddc7b87cba5ba12802cc85\n\nMetadata commit:\nd924ff9673336af43316f11f04f7ed2fa8e58e7b\n\nFinal Auditor branch HEAD:\nf5084e5a6c5f9caa6d869aa7a43d55527fef454f\n\nВсе 8 файлов, включая INDEX и LATEST, прочитаны обратно; blob SHA совпали. Реестры содержат 500 уникальных ID и 98 уникальных расхождений.\n\n5. ГРАНИЦЫ И СЛЕДУЮЩИЙ ШАГ\n\nNCGS Rev0.4.0: DRAFT / NOT OWNER-APPROVED / NOT VALIDATED / NOT ACCEPTED.\nPR #18: OPEN / DRAFT / NOT MERGED.\nCandidate, main, Rev0.3.2 и Frozen F001–F120 не изменялись. Schema validation, RFC 8785 vectors, graph/lifecycle tests, AC tests и CI не выполнялись. Owner approval и implementation authorization не предоставлены.\n\nСледующая группа: GROUP21, NCGS-000501–NCGS-000525.\n\nEAX: ARCHIVED / VERIFIED.\n```"
+}
