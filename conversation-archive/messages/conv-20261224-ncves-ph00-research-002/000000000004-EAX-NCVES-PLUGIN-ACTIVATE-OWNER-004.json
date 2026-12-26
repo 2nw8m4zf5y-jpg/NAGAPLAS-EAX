@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PLUGIN-ACTIVATE-OWNER-004",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-PLUGIN-ACTIVATE-20261226-T02",
+  "sequence": 4,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T20:51:07.196Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-A2",
+  "previous_record_blob_sha": "42fb9e5ecf54c26cc9480f53e78d963ccd39edbd",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c)"
+}
