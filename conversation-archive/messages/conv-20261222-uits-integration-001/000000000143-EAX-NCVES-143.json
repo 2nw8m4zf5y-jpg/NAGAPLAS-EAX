@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-143",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-PH00-CONTINUE-20261226-02",
+  "sequence": 143,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-26T07:39:18.732Z",
+  "previous_record_id": "EAX-NCVES-142",
+  "previous_record_blob_sha": "e36dd50c1f265942401c4c3dc19c84e46dff1c6a",
+  "content_format": "text/markdown",
+  "content": "SYS-051–075 обработаны: 25/25 сверены с контрактом, реестром, worksheet, origin matrix и traceability. Текст требований и связи section/phase/WI/GATE совпали.\n\nНо 25/25 остаются `NOT_ESTABLISHED` по происхождению и `INCOMPLETE_DRAFT` по SYS-288. Неизвестные данные не подменял догадками.\n\nBatch 003, журнал, манифест и трекер сохранены в NCVES и Documents; все четыре пары прочитаны обратно, содержимое и blob SHA совпадают. Зафиксировано 3/13 групп, а не 75/310 завершённых требований.\n\nPH-00 остаётся `ENGINEERING IN PROGRESS / NOT ACCEPTED`; GATE-00 открыт. Аудит не запускал, PH-01 не открывал. Следующая группа: SYS-076–100."
+}
