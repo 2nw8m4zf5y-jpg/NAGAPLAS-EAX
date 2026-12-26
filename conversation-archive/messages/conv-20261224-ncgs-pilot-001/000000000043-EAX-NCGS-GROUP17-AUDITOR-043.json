@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP17-AUDITOR-043",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-GROUP17-042",
+  "sequence": 43,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-26T20:07:20.945Z",
+  "previous_record_id": "EAX-NCGS-GROUP17-OWNER-042",
+  "previous_record_blob_sha": "d2bc8e6aa2233e30bc1c4a122e9969fdb0b0a407",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nNCGS: GROUP17 НЕЗАВИСИМО ПРОВЕРЕНА. AUDIT-049 СОХРАНЁН И READ-BACK ПРОВЕРЕН.\n\n1. РЕЗУЛЬТАТ GROUP17\n\nПроверены NCGS-000401–NCGS-000425:\n- PASS: 10\n- PASS WITH LIMITATIONS: 12\n- FAIL: 2\n- UNDERSPECIFIED: 1\n- BLOCKED: 0\n\nПодтверждены:\n- NCGS-F-021: CRITICAL / OPEN. ID000408 противоречит ID000390 и §24.8.\n- NCGS-F-023: HIGH / OPEN. ID000411 противоречит lifecycle state machine.\n- NCGS-F-024: MEDIUM / OPEN. ID000421 не определяет критерии миграции по риску и приоритету.\n- NCGS-F-025: HIGH / OPEN. ID000418 ссылается на отсутствующий CONTRACT_TEMPLATE_Rev0.1.md.\n\n2. НАКОПИТЕЛЬНЫЙ РЕЗУЛЬТАТ\n\n- Независимо проверено: 425/757 ID.\n- Осталось: 332 ID, Groups18–31.\n- PASS: 256\n- PASS WITH LIMITATIONS: 149\n- FAIL: 13\n- UNDERSPECIFIED: 7\n- BLOCKED: 0\n- Исторических расхождений вердиктов осталось: 94. Все 11 расхождений Group17 разрешены.\n\n11 несовпадений excerpt Group17 воспроизведены и уже входили в прежний подсчёт. Новых уникальных расхождений F-005 нет. Общий известный объём остаётся 386.\n\n3. ПРОВЕРКА ИСТОЧНИКОВ И АРТЕФАКТОВ\n\nCandidate SHA: 90f59b5c32bd91c0be9d9affc705083af056160e\n\nИсследовательский пакет Group17 повторяет ошибочный contract blob SHA. Правильный SHA непосредственно полученного файла: 5a3544cf3f10610918408ff9a04a1eabfc525657. Это дефект provenance исследовательского пакета, не исходного контракта.\n\nAUDIT-049 report blob:\n8d619e0d598fc998c5db738ae3793e7b828aa7e8\n\n425-ID cumulative register blob:\na02766d016e5b9f5b1bf91ba5133fdb3fcab71d7\n\n94-row divergence register blob:\n9ffa338891ab06c1b8f4c41a015f1d74741261f2\n\nEvidence ledger blob:\nf47bb1820771a304428123f8df63828aafa206de\n\nAudit handoff blob:\ne01ddbd0879f2872452fe20336cf8003e6bfdfcc\n\nPublication commit:\n2484939caf6762aab957289d1c174ff8b6a51e29\n\nFinal Auditor branch HEAD:\n509e196b003b80f03b4627ee1422ebb17c618bc4\n\nВсе 8 файлов, включая INDEX и LATEST, повторно прочитаны. Blob SHA совпали. Реестр содержит 425 уникальных ID, реестр расхождений содержит 94 уникальные строки, Group17 в нём больше нет.\n\n4. ГРАНИЦЫ\n\nNCGS Rev0.4.0: DRAFT / NOT OWNER-APPROVED / NOT VALIDATED / NOT ACCEPTED.\nPR #18: OPEN / DRAFT / NOT MERGED.\n\nCandidate, main, Rev0.3.2, Frozen F001–F120, Researcher и Engineer не изменялись. Schema validation, acceptance tests и CI не выполнялись. Owner approval и implementation authorization не предоставлены.\n\nСледующая группа: GROUP18, NCGS-000426–NCGS-000450.\n```"
+}
