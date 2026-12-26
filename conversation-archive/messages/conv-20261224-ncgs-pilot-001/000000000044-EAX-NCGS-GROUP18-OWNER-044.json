@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP18-OWNER-044",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-GROUP18-044",
+  "sequence": 44,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T20:21:22.048Z",
+  "previous_record_id": "EAX-NCGS-GROUP17-AUDITOR-043",
+  "previous_record_blob_sha": "58b289df275411ab6ba7e5effe241433f8f92f62",
+  "content_format": "text/markdown",
+  "content": "Продолжай проверку ncgs!"
+}

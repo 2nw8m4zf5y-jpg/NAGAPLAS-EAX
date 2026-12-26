@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP18-AUDITOR-045",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-GROUP18-044",
+  "sequence": 45,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-26T20:21:22.048Z",
+  "previous_record_id": "EAX-NCGS-GROUP18-OWNER-044",
+  "previous_record_blob_sha": "f276d20d120ec65b4b820bec5f85361685c1b072",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nNCGS: GROUP18 НЕЗАВИСИМО ПРОВЕРЕНА. AUDIT-050 СОХРАНЁН И READ-BACK ПРОВЕРЕН.\n\n1. РЕЗУЛЬТАТ GROUP18\n\nПроверены NCGS-000426–NCGS-000450:\n- PASS: 18\n- PASS WITH LIMITATIONS: 7\n- FAIL: 0\n- UNDERSPECIFIED: 0\n- BLOCKED: 0\n\nДва расхождения с исследователем оставлены открытыми с обоснованием:\n- NCGS-000428: Auditor PASS, Researcher PASS WITH LIMITATIONS.\n- NCGS-000437: Auditor PASS, Researcher PASS WITH LIMITATIONS. Привязка NCGS-F-030 к ID000437 не подтверждается: F-030 затрагивает ID000515 и ID000612.\n\n2. НАКОПИТЕЛЬНЫЙ РЕЗУЛЬТАТ\n\n- Независимо проверено: 450/757 ID.\n- Осталось: 307 ID, Groups19–31.\n- PASS: 274\n- PASS WITH LIMITATIONS: 156\n- FAIL: 13\n- UNDERSPECIFIED: 7\n- BLOCKED: 0\n- Неразрешённых расхождений Auditor/Researcher: 96.\n\n3. ВАЖНАЯ КОРРЕКЦИЯ F-005\n\n§30.2 ID000676 определяет два допустимых маркера: HTML-комментарий и суффикс заголовка. После правильного удаления обоих типов маркеров и применения правила усечения:\n\n- Group17: 16/25 exact, 9 реальных несовпадений, ID000414–000422. Предыдущий отчёт AUDIT-049 исправлен append-only.\n- Group18: 18/25 exact, 7 реальных несовпадений, ID000426–000432.\n- В прежних подсчётах как ошибки были ошибочно учтены ещё пять заголовков с ID-суффиксами.\n\nГлобальный показатель 386 теперь имеет статус REPORTED / NOT VERIFIED. Исправленное общее количество пока UNKNOWN, пока та же проверка не выполнена для всех 757 ID. Сам F-005 остаётся HIGH / OPEN.\n\n4. СОХРАНЕНИЕ В DOCUMENTS\n\nAUDIT-050 report blob:\ncf97b93a7936cdafaa4ff707fe1219d21a879734\n\nGroup18 register blob:\n3f7616fed33037395d86d7613595c8a7795c2e68\n\n450-ID cumulative register blob:\n9203c7507780b4e054e1afc5ddee64f2f2752442\n\n96-row divergence register blob:\n9cbb2e88c8f79f0834f3280a6cbcd770ac155beb\n\nEvidence ledger blob:\nddb8d16d2e5da30a2be6360a53fe9903a0f61ec0\n\nAudit handoff blob:\n1d4d5f3951388cb1ffab9aee4c646d6aa53229a2\n\nPublication commit:\n76aa4a4b51a41f11da8af8685a8daa3872e4cf92\n\nFinal Auditor branch HEAD:\n9f9d09dfeb2843c68cc82a863892afaa800f2bf8\n\nВсе восемь файлов, включая INDEX и LATEST, прочитаны обратно; blob SHA совпали. Реестр содержит 450 уникальных ID, реестр расхождений — 96 уникальных строк.\n\n5. ГРАНИЦЫ И СЛЕДУЮЩИЙ ШАГ\n\nNCGS Rev0.4.0: DRAFT / NOT OWNER-APPROVED / NOT VALIDATED / NOT ACCEPTED.\nPR #18: OPEN / DRAFT / NOT MERGED.\n\nCandidate, main, Rev0.3.2 и Frozen F001–F120 не изменялись. Schema validation, acceptance tests и CI не выполнялись. Owner approval и implementation authorization не предоставлены.\n\nСледующая группа: GROUP19, NCGS-000451–NCGS-000475.\n```"
+}
