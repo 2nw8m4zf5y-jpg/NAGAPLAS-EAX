@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-158",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-BATCH007-ORIGIN-20261226-06",
+  "sequence": 158,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-26T19:34:30.585Z",
+  "previous_record_id": "EAX-NCVES-157",
+  "previous_record_blob_sha": "840c2c79a4ffc8c1aa00f295b2feaf9512058672",
+  "content_format": "text/markdown",
+  "content": "**EAX:** ARCHIVED / VERIFIED. User record EAX-NCVES-156 and assistant record EAX-NCVES-157 were read back with exact content and predecessor blob links. This status is recorded as EAX-NCVES-158."
+}
