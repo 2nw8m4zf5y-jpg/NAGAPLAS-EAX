@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-137",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-MANDATE-REV050-15-LAYERS-20261226",
+  "sequence": 137,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-26T06:53:33.014Z",
+  "previous_record_id": "EAX-NCVES-136",
+  "previous_record_blob_sha": "fa9a7999c67423f01e6684d24ddfbb7bae84b5c2",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nМАНДАТ NCVES ОБНОВЛЁН ДО REV0.5.0\n\nВ новую редакцию внесены все 15 слоёв разработки PH-00—PH-14 по выбранной рабочей дорожной карте Rev1.2.0.\n\nПОРЯДОК СЛОЁВ\n\n00. PH-00 — Mission, User Needs and Research Charter.\n01. PH-01 — Source Baseline and Provenance Foundation.\n02. PH-02 — Universal Domain Model and Taxonomy.\n03. PH-03 — Identity, Registries and Traceability.\n04. PH-04 — Roadmap and Work Decomposition Model.\n05. PH-05 — Progress State Machine and Reporting Logic.\n06. PH-06 — Evidence and Reproducibility Foundation.\n07. PH-07 — Research Methods and Extension Architecture.\n08. PH-08 — Scenario, Evaluation and Oracle Model.\n09. PH-09 — Research Orchestration and Execution Core.\n10. PH-10 — User Interface, Dashboard and Export.\n11. PH-11 — Security, Privacy, Permissions and Audit Boundaries.\n12. PH-12 — First Vertical Slice and Foundation Acceptance.\n13. PH-13 — Domain Pilots and Legacy Knowledge Migration.\n14. PH-14 — Production Hardening and Controlled Expansion.\n\nОБЯЗАТЕЛЬНЫЙ ЦИКЛ КАЖДОГО СЛОЯ\n\nИнженер выполняет все группы слоя, максимум по 25 ID/work items в группе → формирует полный пакет → независимый аудитор проводит READ-ONLY аудит всего слоя → инженер исправляет замечания → аудитор выполняет повторную проверку → фиксация слоя → переход к следующему.\n\nЕсли аудит не завершён, есть блокирующие замечания или исправления не прошли retest, следующий слой не начинается.\n\nВОСЕМЬ СЛОЁВ ID UNIVERSE\n\nСохранены в мандате Rev0.5.0 как сквозная внутренняя методика инвентаризации идентификаторов. Они не заменяют 15 фаз PH-00—PH-14.\n\nСОХРАНЕНИЕ\n\nNCVES:\nspecifications/NCVES_ENGINEERING_MANDATE_Rev0.5.0.md\nBranch: engineering/ncves-id-universe-layered-20261225\nCommit: 07509cebd99680e307cf207e2bee53c699617c27\n\nDocuments:\nмандаты/NCVES_ENGINEERING_MANDATE_Rev0.5.0.md\nBranch: engineering/ncves-id-universe-layered-20261225\nCommit: c248a2debc5eeb4b73e1d850a0764ddb60d390c8\n\nОбе копии прочитаны обратно. Содержимое и Git blob SHA совпадают:\n7a527a148b8a02b9c9875147b27c76a1476dab83\n\nСТАТУС\n\nRev0.5.0: DRAFT / OWNER APPROVAL REQUIRED.\nЭто обновлённый проект мандата, а не уже утверждённая нормативная редакция. Твоё отдельное утверждение точной Rev0.5.0 и SHA потребуется для вступления самого мандата в силу.\n\nКонтракт Rev0.3.0 остаётся выбранной рабочей редакцией; его собственные условия §26 не изменяются. Roadmap Rev1.2.0 остаётся DRAFT / OWNER REVIEW REQUIRED. Расхождение с ROADMAP.md Rev1.0.0 зафиксировано, но ещё не устранено.\n\nВ main ничего не переносил. Rev0.4.0 сохранён без изменений.\n```"
+}

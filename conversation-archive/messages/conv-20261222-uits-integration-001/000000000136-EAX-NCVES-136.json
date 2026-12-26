@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-136",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-MANDATE-REV050-15-LAYERS-20261226",
+  "sequence": 136,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T06:53:30.054Z",
+  "previous_record_id": "EAX-NCVES-135",
+  "previous_record_blob_sha": "96764d33055d61f22e204c5d074dc328c4840bb0",
+  "content_format": "text/markdown",
+  "content": "Обнови мандат ncves весь этот список слоев!"
+}
