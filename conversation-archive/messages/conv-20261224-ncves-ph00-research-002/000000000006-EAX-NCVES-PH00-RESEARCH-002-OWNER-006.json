@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-006",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-B007-ORACLE-ADDENDUM-20261226-T03",
+  "sequence": 6,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T21:24:00Z",
+  "previous_record_id": "EAX-NCVES-PLUGIN-ACTIVATE-ENGINEER-005",
+  "previous_record_blob_sha": "53e6467ef018d8d1b7252dfe62214375b4804bac",
+  "content_format": "text/markdown",
+  "content": "Продолжай разработку ncves строго по мандату ncves!"
+}
