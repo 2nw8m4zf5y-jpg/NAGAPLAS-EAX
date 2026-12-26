@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-146",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-MANDATE-DUAL-SCOPE-20261226-01",
+  "sequence": 146,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T14:47:09.883Z",
+  "previous_record_id": "EAX-NCVES-145",
+  "previous_record_blob_sha": "4ffca68612bb18f0bb3ccab1aaf45a62fcecf0fc",
+  "content_format": "text/markdown",
+  "content": "Исправь расхождение мандата, и продолжай разработку ncves!"
+}
