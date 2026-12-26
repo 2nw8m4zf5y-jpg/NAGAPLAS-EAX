@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-150",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-BATCH007-TRACEABILITY-20261226-03",
+  "sequence": 150,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T18:37:35.639Z",
+  "previous_record_id": "EAX-NCVES-149",
+  "previous_record_blob_sha": "33aa5e1394d8bcda348d8952585184756098452b",
+  "content_format": "text/markdown",
+  "content": "Продолжай разработку ncves строго по мандату!"
+}
