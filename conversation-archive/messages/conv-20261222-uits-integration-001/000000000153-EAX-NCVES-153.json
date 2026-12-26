@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-153",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-BATCH007-TRACEABILITY-20261226-04",
+  "sequence": 153,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T18:50:42.749Z",
+  "previous_record_id": "EAX-NCVES-152",
+  "previous_record_blob_sha": "ce44e405f5a264f57660f0ff97e2131aecd9e822",
+  "content_format": "text/markdown",
+  "content": "Продолжай!"
+}
