@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-B007-RECON-OWNER-008",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-B007-RECON-20261226-T04",
+  "sequence": 8,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T21:00:57.772Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-007",
+  "previous_record_blob_sha": "7fa70d9a8cc3dae2d49f16b80b1ad1ec93f2ba61",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c)"
+}
