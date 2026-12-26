@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-159",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-BATCH007-ACCEPTANCE-20261226-08",
+  "sequence": 159,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T19:50:45.849Z",
+  "previous_record_id": "EAX-NCVES-158",
+  "previous_record_blob_sha": "bff8ea6936ce2655291a742a407e64cfc92e2f79",
+  "content_format": "text/markdown",
+  "content": "Продолжай разработку ncves строго по мандату ncves!"
+}
