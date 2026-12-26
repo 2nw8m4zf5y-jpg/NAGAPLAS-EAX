@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-134",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-CONTRACT-REV030-OWNER-SELECTION-20261226",
+  "sequence": 134,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T06:33:12.004Z",
+  "previous_record_id": "EAX-NCVES-133",
+  "previous_record_blob_sha": "87e874914820bb6bc82c2a0e75e95b5946ef10ce",
+  "content_format": "text/markdown",
+  "content": "Какая самая актуальная новая версия ncves, его и утверждаю! Дальше работаем по этому контракту!"
+}
