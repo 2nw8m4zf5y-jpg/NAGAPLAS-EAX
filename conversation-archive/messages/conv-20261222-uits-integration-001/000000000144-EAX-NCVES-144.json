@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-144",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-PH00-CONTINUE-20261226-03",
+  "sequence": 144,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-26T07:51:26.920Z",
+  "previous_record_id": "EAX-NCVES-143",
+  "previous_record_blob_sha": "740e4da895ccadda5c1980ce573a9edc9fdc1329",
+  "content_format": "text/markdown",
+  "content": "Разрабатывай первый слой непрырывно!"
+}
