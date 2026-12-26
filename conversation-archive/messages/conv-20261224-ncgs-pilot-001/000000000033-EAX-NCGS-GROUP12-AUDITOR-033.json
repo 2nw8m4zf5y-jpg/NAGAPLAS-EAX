@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP12-AUDITOR-033",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "NCGS-GROUP12-AUDIT-20261226-01",
+  "sequence": 33,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-26T18:18:01.746Z",
+  "previous_record_id": "EAX-NCGS-GROUP12-OWNER-032",
+  "previous_record_blob_sha": "f6543717e423ffdf63b4bf801925dacf2d3a0fa4",
+  "content_format": "text/markdown",
+  "content": "```plaintext\nNCGS: GROUP12 НЕЗАВИСИМО АДЪЮДИКРОВАНА. РЕЗУЛЬТАТ СОХРАНЁН.\n\n1. РЕЗУЛЬТАТ GROUP12\n\nПроверены NCGS-000276–NCGS-000300:\n- PASS: 13\n- PASS WITH LIMITATIONS: 12\n- FAIL: 0\n- UNDERSPECIFIED: 0\n- BLOCKED: 0\n\nВсе 25 ID сверены с точным candidate SHA, исходными строками, маркерами и parent-связями. Все 25 аудиторских вердиктов совпали с исследовательскими после самостоятельной проверки первичных источников.\n\n2. ВАЖНЫЕ ВЫВОДЫ\n\n- §26.3 содержит частичный реестр контрактов и достаточное описание источника/метода для ID000278.\n- §26.4 содержит только выбранные связи, а не полный граф требований и тестов.\n- Требования к evidence ясны, но NCGS-specific evidence records и evidence-bundle schema в candidate tree не обнаружены.\n- Verification enum из §12.2 точно совпадает с десятью значениями schema.\n- Для NOT_APPLICABLE rationale поле существует, но schema не требует его условно. F-001 остаётся OPEN.\n\n3. F-005 И РАСХОЖДЕНИЯ\n\n18 расхождений excerpt Group12 воспроизведены. Тот же набор был в Round1 Group12, поэтому новых уникальных ошибок к итоговым 386 не добавлено.\n\nИз прежних 202 расхождений:\n- 24 Group12 расхождения разрешены независимой переоценкой;\n- 10 остаются в ранее проверенных группах;\n- 168 относятся к ещё не проверенным группам.\n\nОсталось 178 открытых расхождений.\n\n4. НАКОПИТЕЛЬНЫЙ ПРОГРЕСС АУДИТА\n\nНезависимо адъюдиктировано: 300/757 ID.\nОсталось: 457 ID, Groups13–31.\n\nТекущие аудиторские вердикты:\n- PASS: 175\n- PASS WITH LIMITATIONS: 115\n- FAIL: 8\n- UNDERSPECIFIED: 2\n- BLOCKED: 0\n\nF-001, F-005, F-009, NCGS-F-011, F-015, F-017, F-022 остаются открытыми. Новые findings в Group12 не открывались и существующие не закрывались.\n\n5. СОХРАНЕНИЕ И READ-BACK\n\nРепозиторий: 2nw8m4zf5y-jpg/Documents\nВетка: audit/ncgs-rev040-batch004-auditor-20261224\n\nОтчёт AUDIT-043:\nc2d906f02cda5a3b1cac82b4ffe7a4159afebdb7\n\nНакопительный реестр 300 ID:\neb74536ddc0377938172014347579dec0f5f3646\n\nEvidence ledger:\n91d48db094592f55206eea78f6326939f18f52ca\n\nРеестр 178 расхождений:\n5d9266ea20d97eff675034f661e383a3bd0ea8ef\n\nPublication commit:\nea415e51eb7349f23ba86d05311a0963dab510a5\n\nИтоговый branch HEAD после metadata read-back:\n4227eb669b708a10d8cf605e029eec427e5d120f\n\nВсе четыре артефакта, INDEX.md и LATEST.md повторно прочитаны; blob SHA совпали.\n\n6. ГРАНИЦЫ И СЛЕДУЮЩАЯ ГРУППА\n\nNCGS Rev0.4.0: DRAFT / NOT OWNER-APPROVED / NOT VALIDATED / NOT ACCEPTED.\nPR #18: OPEN / DRAFT / NOT MERGED.\nOwner approval и implementation authorization не предоставлены.\nCandidate, main, Rev0.3.2 и Frozen F001–F120 не изменялись.\nПолная schema validation, graph validation, tests и CI не выполнялись.\n\nСледующая группа: GROUP13, NCGS-000301–NCGS-000325.\n\nEAX: ARCHIVED / VERIFIED, sequence 32–33.\n```"
+}

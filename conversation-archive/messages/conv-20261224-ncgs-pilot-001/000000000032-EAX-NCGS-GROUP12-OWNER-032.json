@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP12-OWNER-032",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "NCGS-GROUP12-AUDIT-20261226-01",
+  "sequence": 32,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T18:18:00.746Z",
+  "previous_record_id": "EAX-NCGS-PUBFIX-AUDITOR-031",
+  "previous_record_blob_sha": "a921a3307178e22aec3ec77cec5853eeb9ad9468",
+  "content_format": "text/markdown",
+  "content": "Продолжай полную независимую проверку по мандату!"
+}
