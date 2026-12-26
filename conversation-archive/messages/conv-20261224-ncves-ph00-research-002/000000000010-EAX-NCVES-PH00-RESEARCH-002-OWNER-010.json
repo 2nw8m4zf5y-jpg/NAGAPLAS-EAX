@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-010",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-B007-RECONCILIATION-20261226-T05",
+  "sequence": 10,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-26T21:03:11.068Z",
+  "previous_record_id": "EAX-NCVES-B007-RECON-ENGINEER-009",
+  "previous_record_blob_sha": "6385b45ce132515acd75c3a27f4fec0da7d50893",
+  "content_format": "text/markdown",
+  "content": "Продолжай !"
+}
