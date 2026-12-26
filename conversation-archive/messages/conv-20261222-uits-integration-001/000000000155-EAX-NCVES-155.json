@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-155",
+  "conversation_id": "conv-20261222-uits-integration-001",
+  "turn_id": "NCVES-BATCH007-TRACEABILITY-20261226-04",
+  "sequence": 155,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-26T18:51:02.089Z",
+  "previous_record_id": "EAX-NCVES-154",
+  "previous_record_blob_sha": "dbd21a25477dd629acc13a0c62cc7ca93353b03d",
+  "content_format": "text/markdown",
+  "content": "**EAX:** ARCHIVED / VERIFIED. User record EAX-NCVES-153 and assistant record EAX-NCVES-154 were read back with exact content and chain fields. Assistant status record EAX-NCVES-155 is appended separately."
+}
