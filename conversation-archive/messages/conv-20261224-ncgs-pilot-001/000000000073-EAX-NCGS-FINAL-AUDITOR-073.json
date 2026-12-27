@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-FINAL-AUDITOR-073",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-FINAL-072",
+  "sequence": 73,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-27T11:27:44.550Z",
+  "previous_record_id": "EAX-NCGS-FINAL-OWNER-072",
+  "previous_record_blob_sha": "864cb22ec948ad3ed4780abeca2d430ea4dbf0a0",
+  "content_format": "text/markdown",
+  "content": "Group31 и полный независимый аудит NCGS завершены: **757/757 ID**.\n\n**Итоговые вердикты**\n\n| Вердикт | Независимый аудитор | Исследователь |\n|---|---:|---:|\n| PASS | 368 | 328 |\n| PASS WITH LIMITATIONS | 297 | 401 |\n| FAIL | 24 | 17 |\n| UNDERSPECIFIED | 68 | 11 |\n| BLOCKED | 0 | 0 |\n| **Всего** | **757** | **757** |\n\nGroup31: все 7 пунктов получили **PASS WITH LIMITATIONS**.\n\n**Две важные поправки полной сверки**\n- Фактических различий вердиктов Auditor/Researcher: **118**, а не 171. В прежнем реестре 171 строка, из которых 53 уже сошлись по текущим вердиктам. Все 118 реальных расхождений сохранены в исправленном реестре.\n- Превью: **275 уникальных несовпадений**, а не 386. Исследовательский подсчёт завышен на 111. Все 275 случаев связаны с одним сохранённым пробелом после удаления inline HTML-маркера у LIST_ITEM. F-005 остаётся HIGH / OPEN из-за неурегулированной грамматики маркеров CODE_TREE_NODE и смещения маркера CODE_BLOCK.\n\n**Дополнительные результаты**\n- В финальном манифесте исследователя: 5 устаревших blob SHA из 166 записей.\n- Найдено 9 различных неразрешённых ссылок на findings: 19 вхождений в 17 ID-записях.\n- Реестр исследовательских findings: 41 OPEN / 2 BLOCKED.\n- Собственные findings аудитора: 5 OPEN.\n- Схемы, graph/lifecycle validators, CI, реализация, интеграция, поставка и Owner acceptance не выполнялись.\n\n**Публикация NCVES-AUDIT-064**\n- Отчёт: `ncves отчеты/аудитор-для-инженера/reports/20261227_NCGS_REV040_FULL_757_FINAL_ADJUDICATION_AUDIT_064.md`\n- Report blob: `5962a6f619e4f48c1337decc06c01e0721dee628`\n- Publication commit: `53f968b5ce7f754d34964abac676295087863fd4`\n- Final Auditor branch HEAD: `4af95d5b5f6080242446bf2d248aef5a75867ecf`\n- Опубликованы исправленный реестр 118 расхождений, список 53 сошедшихся записей, 275 превью-несовпадений, 5 устаревших SHA, 9 unresolved finding refs, обновлённый реестр findings, evidence ledger и handoff.\n\nВсе 11 опубликованных артефактов, включая INDEX и LATEST, прочитаны обратно; blob SHA совпали.\n\n**Итоговый статус:** NCGS Rev0.4.0 остаётся DRAFT / NOT OWNER-APPROVED / NOT VALIDATED / NOT ACCEPTED. PR #18 — OPEN / DRAFT / NOT MERGED. Кандидат `90f59b5c32bd91c0be9d9affc705083af056160e` остался READ-ONLY. Никаких нормативных изменений, одобрения или разрешения на реализацию аудит не выдаёт."
+}
