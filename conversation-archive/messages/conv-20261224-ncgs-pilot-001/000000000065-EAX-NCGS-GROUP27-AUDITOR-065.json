@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP27-AUDITOR-065",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-GROUP27-064",
+  "sequence": 65,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-27T07:35:54.912Z",
+  "previous_record_id": "EAX-NCGS-GROUP27-OWNER-064",
+  "previous_record_blob_sha": "2262babb08cca511ad2882b7c83d9c3e8f9a44f1",
+  "content_format": "text/markdown",
+  "content": "Group27 завершена и опубликована.\n\n**Объём:** NCGS-000651–NCGS-000675, 25 пунктов.\n\n**Результат группы:**\n- PASS: 20\n- PASS WITH LIMITATIONS: 4\n- UNDERSPECIFIED: 1\n- FAIL: 0\n- BLOCKED: 0\n\n**Ключевая поправка:** исследователь указал 12/25 точных excerpt и 13 несовпадений. Независимая проверка подтвердила 22/25 точных и только 3 однопробельных расхождения: NCGS-000672, 000673 и 000675. Десять заголовков с допустимыми heading-suffix markers были ошибочно отмечены исследователем как несовпадения.\n\n**Накопительный результат:** 675/757 пунктов проверено. Осталось 82 пункта: Groups28–30 и Group31.\n- PASS: 361\n- PASS WITH LIMITATIONS: 278\n- FAIL: 24\n- UNDERSPECIFIED: 12\n- BLOCKED: 0\n\n**Открытые вопросы:** NCGS-F-036 и NCGS-F-037 остаются MEDIUM / OPEN; NCGS-F-005 остаётся HIGH / OPEN. NCGS-F-035 из Group26 также остаётся HIGH / OPEN. Новые findings не открывались, существующие не закрывались. Глобальный итог F-005 по всем 757 пунктам не заявляется.\n\n**Публикация:**\n- Report: `NCVES-AUDIT-059`\n- Report blob: `5262f5873f4e63b6b60ebf40d4cfb17f5de8f7da`\n- Publication commit: `717a76cdc37c89c5b448e839fe84f15d8c49354b`\n- Финальный metadata commit / Auditor branch HEAD: `8df700e7427f9577228212b5ca3df2c60630ca4c`\n- 8 артефактов, включая INDEX и LATEST, прочитаны обратно; blob SHA сверены.\n\nКандидат остался READ-ONLY на SHA `90f59b5c32bd91c0be9d9affc705083af056160e`. PR #18 остаётся OPEN / DRAFT / NOT MERGED. NCGS Rev0.4.0 не утверждён и не принят.\n\n**Следующая группа:** Group28, NCGS-000676–NCGS-000700.\n\n**EAX:** ARCHIVED / VERIFIED, записи 64–65."
+}
