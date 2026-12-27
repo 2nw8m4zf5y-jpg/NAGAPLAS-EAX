@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-020",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-B007-MANDATE-CORRECTION-SOURCE-RECOVERY-20261227-T10",
+  "sequence": 20,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-27T05:07:00.000Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-019",
+  "previous_record_blob_sha": "7f859d6c0f73fb9d0dd3e5a4b233b6eeaabf08d6",
+  "content_format": "text/markdown",
+  "content": "Исправь все, и двигайся дальше! Строго по мандату ncves!"
+}
