@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP29-AUDITOR-069",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-GROUP29-068",
+  "sequence": 69,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-27T09:36:11.168Z",
+  "previous_record_id": "EAX-NCGS-GROUP29-OWNER-068",
+  "previous_record_blob_sha": "7bf3fa06a3894466779ccd3458188e10626a83bd",
+  "content_format": "text/markdown",
+  "content": "Group29 завершена и опубликована.\n\n**NCGS-000701–NCGS-000725:**\n- UNDERSPECIFIED: 25\n- PASS / PASS WITH LIMITATIONS / FAIL / BLOCKED: 0\n\nВсе 25 объектов имеют тип `CODE_TREE_NODE`. §30.2 разрешает HTML-комментарий или суффикс заголовка, но не определяет квадратный маркер `[NCGS-ID]` для отдельной строки дерева. §30.2 ID000677 разрешает отдельно регистрировать объекты из code blocks, но не задаёт синтаксис их маркеров. Это тот же дефект, что установлен для IDs000695–000700.\n\n**Поправка по excerpt:** все 25 превью совпадают после удаления маркера вместе с разделителем. Поэтому 25 сообщённых исследователем однопробельных расхождений Group29 не подтверждены. Совпадение preview не устраняет неопределённость маркера. Глобальный F-005 count остаётся UNKNOWN / NOT VERIFIED.\n\n**Историческое дерево:** для IDs000717–000725 §26.1 содержит точные дату, branch, commit и tree SHA. Исторический commit/tree совпал; recursive tree полный, 23 blobs. Все семь исторических схем используют Draft 2020-12; тестовый файл и CI workflow существуют, но не запускались. Ранее отмеченный пробел в locator для этих ID исправлен.\n\n**Накопительный результат:** 725/757:\n- PASS: 368\n- PASS WITH LIMITATIONS: 290\n- FAIL: 24\n- UNDERSPECIFIED: 43\n- BLOCKED: 0\n\nНерешённых различий Auditor/Researcher: **146**. Новых findings не открывал, старые не закрывал.\n\n**Исправление публикации:** после read-back обнаружил ошибку соответствия двух текстовых колонок в первоначальном CSV-экспорте. Сохранил исходные файлы как историю и выпустил append-only Addendum 001 с исправленными Group29, cumulative и divergence registers. Все исправленные файлы, INDEX и LATEST повторно прочитаны; blob SHA совпали.\n\n**Публикация:**\n- Report: NCVES-AUDIT-061\n- Report blob: `363aa49b46c2d879fd6cba3120982c6d53fbbbcc`\n- Report commit: `e1abbda5a3707bade4e0650d88912180b01ec6ac`\n- Addendum blob: `14f9eb98f51142597894f0e50fe825e9081af4bd`\n- Addendum commit: `4d894c77d948e4c5555fd39365afe657c908433d`\n- Final Auditor branch HEAD: `09ea5c442937e8cb33e558500d090bcf3678355c`\n- Corrected registers: Group29 `a2193753d752dbe879bb2b71d1a8de19330ac543`; 725-row cumulative `1fee8d6eda5f397e290c0ddd2162f1f63c5c1055`; 146-row divergence `3be8c1dbc1e899c78f254e7ac379a9615ad1189b`.\n\nКандидат остался READ-ONLY на SHA `90f59b5c32bd91c0be9d9affc705083af056160e`. PR #18 — OPEN / DRAFT / NOT MERGED. NCGS Rev0.4.0 остаётся DRAFT / NOT OWNER-APPROVED / NOT VALIDATED / NOT ACCEPTED.\n\n**Следующая группа:** Group30, NCGS-000726–NCGS-000750. После неё останется Group31, IDs000751–000757.\n\n**EAX:** записи 68–69 ARCHIVED / VERIFIED."
+}
