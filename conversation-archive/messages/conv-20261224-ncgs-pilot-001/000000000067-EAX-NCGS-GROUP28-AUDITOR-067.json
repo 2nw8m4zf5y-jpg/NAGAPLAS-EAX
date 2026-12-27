@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP28-AUDITOR-067",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-GROUP28-066",
+  "sequence": 67,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-27T09:25:28.017Z",
+  "previous_record_id": "EAX-NCGS-GROUP28-OWNER-066",
+  "previous_record_blob_sha": "e329bef9b486211b62a3c6c06f67415a7b6d8c04",
+  "content_format": "text/markdown",
+  "content": "Group28 завершена и опубликована.\n\n**Объём:** NCGS-000676–NCGS-000700, 25 пунктов.\n\n**Независимый результат:**\n- PASS: 7\n- PASS WITH LIMITATIONS: 12\n- UNDERSPECIFIED: 6\n- FAIL: 0\n- BLOCKED: 0\n\n**Главная поправка к исследованию:** исследователь сообщил 5/25 точных excerpt и 20 несовпадений. Независимая проверка подтвердила 15/25 точных и 10 реальных однопробельных расхождений: NCGS-000676, 000677 и 000680–000687. Четыре корректных heading-suffix и шесть точных preview для CODE_TREE_NODE были ошибочно посчитаны несовпадениями.\n\nНо шесть CODE_TREE_NODE (000695–000700) получили UNDERSPECIFIED по отдельной причине: контракт разрешает HTML-комментарии или суффиксы заголовков, но не определяет формат маркера для отдельного узла внутри дерева кода. ID000677 разрешает отдельную регистрацию таких объектов, однако не определяет их маркер. NCGS-F-005 остаётся HIGH / OPEN.\n\n**Проверка статусной модели:** все 757 записей имеют одинаковые десять ключей status/status_applicability; текущих NOT_APPLICABLE нет. 22 фактические строки критериев приёмки имеют NOT_EXECUTED, остальные 735 объектов — NOT_ASSESSED. Текущий набор согласован, но схема всё ещё не обеспечивает условные ограничения для будущих NOT_APPLICABLE (NCGS-F-001).\n\n**Накопительный результат:** 700/757 пунктов проверено. Осталось 57: Groups29–30 и Group31.\n- PASS: 368\n- PASS WITH LIMITATIONS: 290\n- FAIL: 24\n- UNDERSPECIFIED: 18\n- BLOCKED: 0\n\nНерешённых различий Auditor/Researcher: **121**. Три старых расхождения устранены, десять новых добавлены. NCGS-F-001, F-005, F-009, F-011, F-036 и F-043 остаются открытыми; новых findings не открывал, старые не закрывал.\n\n**Публикация:**\n- Отчёт: NCVES-AUDIT-060\n- Report blob SHA: 102275f3c1c69b6205be3d29b413d6bc2e3815e4\n- Publication commit: 58540cda62edcd93b4133c7c6b6057c305c621a9\n- Финальный Auditor branch HEAD после обновления INDEX/LATEST: 34680d5d5e0dcef38dde717a54da8f2ecce83c5f\n- Все 8 артефактов прочитаны обратно; blob SHA совпали. INDEX и LATEST обновлены и повторно проверены.\n\nКандидат остался READ-ONLY на SHA 90f59b5c32bd91c0be9d9affc705083af056160e. PR #18 — OPEN / DRAFT / NOT MERGED. NCGS Rev0.4.0 остаётся DRAFT / NOT OWNER-APPROVED / NOT VALIDATED / NOT ACCEPTED.\n\n**Следующая группа:** Group29, NCGS-000701–NCGS-000725.\n\n**EAX:** после записи и read-back будут заархивированы сообщения 66–67."
+}
