@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP30-AUDITOR-071",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-GROUP30-070",
+  "sequence": 71,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-27T11:06:08.296Z",
+  "previous_record_id": "EAX-NCGS-GROUP30-OWNER-070",
+  "previous_record_blob_sha": "b7c37206cc7dd2e1abf302bc42b76489fb67d8ca",
+  "content_format": "text/markdown",
+  "content": "Group30 завершена и опубликована.\n\n**NCGS-000726–NCGS-000750:**\n- UNDERSPECIFIED: 25\n- PASS / PASS WITH LIMITATIONS / FAIL / BLOCKED: 0\n\nПричина единая: все 25 объектов имеют тип `CODE_TREE_NODE` и используют суффиксы `[NCGS-ID]` внутри fenced code block. §30.2 разрешает inline HTML comment или heading suffix, но не определяет такой синтаксис для отдельных узлов дерева. Превью совпадают после удаления суффикса и разделителя, однако это не устраняет неопределённость маркера. **NCGS-F-005 остаётся HIGH / OPEN.**\n\n**Важная поправка по исследовательскому finding NCGS-F-049:** утверждение, что SEC-001 Rev0.5 отсутствует в §26.2, опровергается самим кандидатом. Строка 1057 прямо содержит Rev0.5, строка 1058 — Rev0.4. Finding не подтверждён в заявленном виде. Исследовательский файл не изменялся; новых аудиторских findings не открывал, старые не закрывал.\n\n**Дополнительные проверки:**\n- Пять исторических commit/tree пар §26.1 совпали; все recursive trees полные.\n- Product-120 JSON содержит 120 функций, все BASELINE_ONLY / NOT_VERIFIED.\n- Восемь write-схем AI Interop действительно не требуют `request_id` в JSON Schema `required`.\n- 25/25 parent references разрешаются; все десять ключей status/applicability совпадают; 25/25 превью точны после удаления маркера.\n- Схемы, CI, graph/lifecycle validators и runtime tests не запускались.\n\n**Накопительный результат: 750/757**\n- PASS: 368\n- PASS WITH LIMITATIONS: 290\n- FAIL: 24\n- UNDERSPECIFIED: 68\n- BLOCKED: 0\n- Различий Auditor/Researcher: **171**\n\n**Публикация NCVES-AUDIT-062:**\n- Report blob: `6ffeb7933ea3e1f5f21243cfd6d63f941dfd22f3`\n- Publication commit: `08d0b861749bf80692862cab4272c29ef92b1427`\n- Final Auditor branch HEAD: `db3059cdb318dd1711a7340b0dd5ff5f537b45f8`\n- Group register: `17fe0819c695fa27f4321fcad0d125650f7c3305`\n- 750-row cumulative register: `322136abede128ef6fb286128666d2574caea4b9`\n- 171-row divergence register: `418e5894e5b2dd9764724a5eefa3d32aa675dbc3`\n\nВсе 8 опубликованных файлов, включая INDEX и LATEST, прочитаны обратно; blob SHA совпали.\n\nКандидат остался READ-ONLY: `90f59b5c32bd91c0be9d9affc705083af056160e`. PR #18 — OPEN / DRAFT / NOT MERGED. NCGS Rev0.4.0 остаётся DRAFT / NOT OWNER-APPROVED / NOT VALIDATED / NOT ACCEPTED.\n\n**Следующая и последняя группа: Group31 — NCGS-000751–NCGS-000757 (7 ID).** После неё можно будет свести результаты независимой проверки всех 757 ID.\n\n**EAX:** записи 70–71 будут считаться сохранёнными только после read-back проверки."
+}
