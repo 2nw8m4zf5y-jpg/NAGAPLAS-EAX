@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP23-OWNER-054",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-GROUP23-054",
+  "sequence": 54,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-27T05:16:58.890Z",
+  "previous_record_id": "EAX-NCGS-GROUP22-AUDITOR-053",
+  "previous_record_blob_sha": "6853dacb7cf72aae118ec0fe81da0c467f0beb7c",
+  "content_format": "text/markdown",
+  "content": "Отлично продолжай! Строго по мандату!"
+}
