@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP26-AUDITOR-063",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-GROUP26-062",
+  "sequence": 63,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-27T07:19:45.224Z",
+  "previous_record_id": "EAX-NCGS-GROUP26-OWNER-062",
+  "previous_record_blob_sha": "1946fb166e5570eb195837939dcb5e45f44e59fb",
+  "content_format": "text/markdown",
+  "content": "Group26 завершена и опубликована.\n\n**Объём:** NCGS-000626–NCGS-000650, 25 пунктов.\n\n**Результат группы:**\n- PASS: 13\n- PASS WITH LIMITATIONS: 11\n- FAIL: 1\n- UNDERSPECIFIED: 0\n- BLOCKED: 0\n\n**Основной вывод:** NCGS-000644 получил FAIL. Его правило отвергает любые кортежи событий, которых нет в таблице §24.3, но NCGS-000646–000647 одновременно требуют события INITIALIZE и TRANSITION_REJECTED с отсутствующими в таблице кортежами. NCGS-F-035 остаётся HIGH / OPEN. Исправление контракта не выполнялось.\n\n**Накопительный результат:** 650/757 пунктов проверено. Осталось 107 пунктов: Groups27–31.\n- PASS: 341\n- PASS WITH LIMITATIONS: 274\n- FAIL: 24\n- UNDERSPECIFIED: 11\n- BLOCKED: 0\n\n**Расхождения:** 114 уникальных нерешённых Auditor/Researcher differences. В Group26 разрешены 11 прежних расхождений, добавлены 4 новых (000631, 000642, 000643, 000650); 000644 остаётся нерешённым.\n\n**Сверка excerpt:** 17/25 точных, 8 подтверждённых однопробельных расхождений. Четыре заголовка с допустимыми heading-suffix markers исследователь ошибочно посчитал несовпадениями.\n\nОтчёт: NCVES-AUDIT-058\nReport blob SHA: 545fade10b096f97d283f6ccbd828505e1fc3cb6\nПубликационный commit: dc80d1a551fb678fc210795111a0e99575a1bf3c\nФинальный metadata commit / Auditor branch HEAD: 9d78f082f8d480c8bfd220d5aa7cf431bb1881e9\n\nВсе 8 опубликованных артефактов, включая INDEX и LATEST, прочитаны обратно; blob SHA совпали. Кандидат остался READ-ONLY на SHA 90f59b5c32bd91c0be9d9affc705083af056160e. PR #18 остаётся OPEN / DRAFT / NOT MERGED. Защищённые документы и ветки не изменялись.\n\nСледующая группа: **Group27, NCGS-000651–NCGS-000675**."
+}
