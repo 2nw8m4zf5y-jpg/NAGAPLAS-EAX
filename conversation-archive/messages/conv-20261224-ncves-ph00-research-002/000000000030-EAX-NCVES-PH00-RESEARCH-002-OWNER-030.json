@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-030",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-B007-DEEP-RESEARCH-20261227-T10",
+  "sequence": 30,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-27T09:39:41.868Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-029",
+  "previous_record_blob_sha": "c7a0d53f61f1ffb93f52c9a2350dac0bb78c431c",
+  "content_format": "text/markdown",
+  "content": "Продолжаем, не спим! Включи глубокое инженерное исследование и поехали! Строго по мандату ncves!"
+}
