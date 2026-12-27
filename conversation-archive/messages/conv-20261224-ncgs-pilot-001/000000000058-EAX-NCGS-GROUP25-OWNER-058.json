@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-GROUP25-OWNER-058",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-GROUP25-058",
+  "sequence": 58,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-27T07:18:00.000Z",
+  "previous_record_id": "EAX-NCGS-GROUP24-AUDITOR-057",
+  "previous_record_blob_sha": "f03670dbf081f64e8ee8db3ddedeefdd1795fb0b",
+  "content_format": "text/markdown",
+  "content": "[$nagaplas-independent-auditor](app://plugins_6b12acf55d4081919b35f1c6fd6084bf) продолжай ncgs! Строго по мандату ncgs!"
+}
