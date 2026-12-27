@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261227-ncgs-owner-0486",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261227-ncgs-remediation-0486",
+  "sequence": 486,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-27T19:36:54.843Z",
+  "previous_record_id": "rec-20261224-engineer-assistant-0485",
+  "previous_record_blob_sha": "39bc1d854d039bc48da771ef0d9d2a71f3b42f1a",
+  "content_format": "text/markdown",
+  "content": "Продолжай! Исправляй все! Не спим! Двигаемся!"
+}
