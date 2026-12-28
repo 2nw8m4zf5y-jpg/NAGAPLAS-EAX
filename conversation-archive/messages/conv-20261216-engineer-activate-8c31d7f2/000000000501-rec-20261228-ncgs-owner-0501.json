@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261228-ncgs-owner-0501",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261228-ncgs-engineer-0501-0502",
+  "sequence": 501,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-28T15:13:00.483Z",
+  "previous_record_id": "rec-20261228-ncgs-engineer-0500",
+  "previous_record_blob_sha": "7defc0ef0cc4cf9c4ed5aa5f72e191984560dbc0",
+  "content_format": "text/markdown",
+  "content": "Проверь все что нужно, исправь все что нужно исправить! Строго по мандату!"
+}
