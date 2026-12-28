@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261228-ncgs-owner-0507",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261228-ncgs-owner-0507-engineer-0508",
+  "sequence": 507,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-28T17:52:32.201Z",
+  "previous_record_id": "rec-20261228-ncgs-engineer-0506",
+  "previous_record_blob_sha": "64663c67be0d16eff5a40d86e36e76f3f772592f",
+  "content_format": "text/markdown",
+  "content": "Продолжай так как работал бы в режиме dots, непрерывно! Сохраняй каждую сессию!"
+}
