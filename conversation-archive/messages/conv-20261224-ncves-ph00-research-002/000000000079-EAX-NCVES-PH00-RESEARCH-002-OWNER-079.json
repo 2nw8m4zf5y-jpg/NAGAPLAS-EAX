@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-079",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-MANDATE-INFINITY-SESSION071-T071",
+  "sequence": 79,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-28T19:36:54.461Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-078",
+  "previous_record_blob_sha": "8beeb6b6ea2f86073f640107c3f95798557b31ef",
+  "content_format": "text/markdown",
+  "content": "## **Следующий пакет INFINITY**\n\nРазработать документальную проверку SYS-175 для NEG-006:\n\n1. Наличие authority map для данных в установленной области.\n2. Отсутствие двух одновременно принятых conflicting authoritative claims для одной области данных.\n3. Явное сохранение UNKNOWN для неразрешённых назначений.\n4. Отдельное описание того, что проверка не устанавливает число физических writers и не определяет runtime conflict resolution."
+}
