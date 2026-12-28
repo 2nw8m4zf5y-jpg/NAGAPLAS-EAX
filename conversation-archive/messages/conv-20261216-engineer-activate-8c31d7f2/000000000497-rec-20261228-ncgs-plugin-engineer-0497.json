@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261228-ncgs-plugin-engineer-0497",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261228-ncgs-plugin-0496",
+  "sequence": 497,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-28T13:22:32.333Z",
+  "previous_record_id": "rec-20261228-ncgs-plugin-user-0496",
+  "previous_record_blob_sha": "0bf76a8a7af9d2848a49d2b8b710fb14df6a56da",
+  "content_format": "text/markdown",
+  "content": "Продолжил инженерную работу по NCGS. Следующий пакет PKG-014 выявил и исправил ещё одно несоответствие в реализации F-015.\n\n## PKG-014 — поддержка требований без исполняемого кода\n\nВ §11.1, ID NCGS-000265, прямо разрешены review, inspection, formal analysis и другие подходящие способы проверки требований, которым не нужен исполняемый код. Но edge schema допускала только путь через IMPLEMENTATION. Получалось, что разрешённый контрактом вариант нельзя было представить в графе.\n\nИсправлено:\n- добавлен переход CONTRACT → PROOF;\n- создана положительная fixture valid-non-executable-proof-path.json без узлов IMPLEMENTATION и TEST;\n- добавлены два теста: полный путь CONTRACT → PROOF → EVIDENCE принимается, отсутствие связи PROOF → EVIDENCE отвергается;\n- тестовый класс теперь загружает именно эту fixture, а не генерирует её эквивалент программно;\n- сохранён дополнительный тест Owner на неизвестное свойство edge.\n\nВ тестовом файле — 23 метода. Содержимое схемы, тестов, fixture и README прочитано обратно из Documents. Отдельный addendum фиксирует исправление первоначальной ошибки, когда fixture существовала, но напрямую не использовалась тестом.\n\nВажно: наличие 23 тестовых методов не означает, что они прошли. Python execution остаётся NOT EXECUTED.\n\n## CI и доказательства\n\n- Run #21: 52302934398, SHA a8d18a1b42e0fb167ac797ed87c5af0300258e32.\n- Run #22: 52303167695, SHA eee89623fd74da5da6c7c54fc0f67d786a557215.\n- Run #23: 52303610383, SHA af94f020b4db87ce7296b907818d648bdcdcd6fc.\n\nУ всех трёх job подтверждены runner_id=0, пустое имя runner и steps=[]. Это отказ до начала исполнения, а не провал тестов. Причина остаётся UNKNOWN; нужен разбор GitHub Actions со стороны Owner/admin или сервиса.\n\n## Репозитории и границы\n\n- Documents Engineering HEAD: ac149bc560b095a5e467c84d952893ba72645cde.\n- NCVES evidence HEAD: 2f0abb4f162e0d9d55ddbcb9853ab301df08ba0a.\n- PKG-014, оба addendum и обновлённая матрица синхронизированы в NCVES; read-back подтвердил совпадение blob SHA и содержимого.\n- PR #40: OPEN / DRAFT / NOT MERGED.\n- Documents main не изменён: 1977a862225b41d32d9dad3b95a4f209194fd144.\n\nИтог: F-015 — OPEN / IMPLEMENTED / TEST NOT EXECUTED / PRODUCTION GRAPH ABSENT / INDEPENDENT RETEST PENDING. F-032 — BLOCKED. NCGS Rev0.4.0 — IN PROGRESS / NOT ACCEPTED. Round 2 не начат.\n\nИсследовательская дисциплина здесь проста: сначала доказываем, что модель допускает все предусмотренные контрактом случаи, затем исполняем тесты, после этого передаём точный SHA независимому аудитору. Переставлять эти ступени местами нельзя."
+}
