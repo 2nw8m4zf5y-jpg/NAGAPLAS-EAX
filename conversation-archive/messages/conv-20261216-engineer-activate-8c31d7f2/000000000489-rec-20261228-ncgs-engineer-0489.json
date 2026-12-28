@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261228-ncgs-engineer-0489",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261228-ncgs-remediation-0488",
+  "sequence": 489,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-28T06:43:05Z",
+  "previous_record_id": "rec-20261228-ncgs-owner-0488",
+  "previous_record_blob_sha": "abe928a18a093882dd13cfbc3492fdadf9256785",
+  "content_format": "text/markdown",
+  "content": "Продолжил инженерную работу по NCGS и выполнил следующий ограниченный пакет.\n\n## PKG-010 — F-022\n\n- Добавлен тестовый файл `contracts/NCGS/tests/test_record_schema_boundaries.py`: девять тестов для девяти record-схем.\n- Проверяются точное покрытие набора fixture-схем, запрет неизвестных верхнеуровневых полей, форматы объявленных hash-полей, SHA-256 артефактов, PASS при ненулевом exit code, rationale для retroactive revocation, уникальность hash в human-review attestation, тип HUMAN и ограничения INITIALIZE transition.\n- Это проверки JSON Schema. Они не подтверждают подписи, полномочия акторов, канонизацию event hash, непрерывность цепочки событий, совпадение digest с байтами артефактов или неизменяемое хранение.\n- Отчёт: `NCGS_ENG_PKG_010_F022_RECORD_SCHEMA_BOUNDARY_TESTS_20261228.md`.\n- **Исполнение: NOT EXECUTED.** Для точного текущего HEAD список push workflow runs вернул 0 запусков. Ранее наблюдавшиеся 12 запусков завершились до выделения runner. PASS не заявляю; F-022 остаётся OPEN.\n\n## Контроль инцидента записи ветки\n\nПри первой публикации PKG-010 был выбран неверный base tree: временный коммит сделал Engineering tree неполным. Ошибка обнаружена по отсутствующему файлу матрицы. Восстановление выполнено от точного tree родительского коммита, затем проведено рекурсивное сравнение blob-инвентаря:\n\n- 176 исходных blob-записей;\n- 0 отсутствующих;\n- 1 намеренно изменённая запись — матрица F-022;\n- 3 новых пути — отчёт PKG-010, тестовый файл и отчёт об инциденте.\n\nСозданы основной отчёт инцидента и addendum с проверкой containment. Состояние **RESTORED / VERIFIED** по рекурсивному blob-сравнению. Ветка main не менялась.\n\n## Синхронизация и состояние Git\n\n- Documents Engineering HEAD: `8a1d4f316045192c2f8c34123a2ba9600ad76577`.\n- NCVES evidence HEAD: `cf45aa1e08aa039f37b3faa365ee8c59cbe48eff`.\n- Отчёт PKG-010, тестовый файл, матрица и документы инцидента синхронизированы в NCVES; точный read-back подтвердил совпадение содержимого и blob SHA.\n- PR #40: OPEN / DRAFT / NOT MERGED; head совпадает с текущим Documents Engineering HEAD. Описание PR обновлено.\n- main остаётся на исходном SHA `1977a862225b41d32d9dad3b95a4f209194fd144`.\n\nНормативный текст NCGS не менялся. Owner decisions не подменялись инженерными предположениями. Ни один finding не объявлен закрытым.\n\n**Общий статус: IN PROGRESS / NOT ACCEPTED.** Следующие незаблокированные пакеты остаются в работе; для полноценной верификации по-прежнему нужны исполняемый CI, независимый повторный аудит и решения Owner."
+}
