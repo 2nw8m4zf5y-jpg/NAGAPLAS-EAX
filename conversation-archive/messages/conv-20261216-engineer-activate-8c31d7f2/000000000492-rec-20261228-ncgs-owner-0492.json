@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261228-ncgs-owner-0492",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261228-ncgs-remediation-0492",
+  "sequence": 492,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-28T08:18:00Z",
+  "previous_record_id": "rec-20261228-ncgs-engineer-0491",
+  "previous_record_blob_sha": "62e88b04b6c74c3f797d58942c10dc8c8fc9a1ec",
+  "content_format": "text/markdown",
+  "content": "Продолжай! Строго по мандату!"
+}
