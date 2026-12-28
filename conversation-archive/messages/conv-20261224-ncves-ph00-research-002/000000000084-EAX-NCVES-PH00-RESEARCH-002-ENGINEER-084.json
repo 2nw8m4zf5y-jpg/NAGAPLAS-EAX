@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-084",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-INFINITY-REV071-UPDATE-20261228-T073",
+  "sequence": 84,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-28T20:01:06.009Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-083",
+  "previous_record_blob_sha": "614354e66ecefe5833f7825a329053ed8029dd01",
+  "content_format": "text/markdown",
+  "content": "Подготовлен проект **NCVES Engineering Mandate Rev0.7.1**. Он сохранён как DRAFT, синхронизирован между Documents и NCVES и прочитан обратно с проверкой Git blob SHA.\n\n## Что изменено\n\nПроверка показала, что Rev0.7.0 уже содержит автоматический выбор следующего пакета в §47.3 и запрет требовать рутинные команды «продолжай» в §47.11. Поэтому в Rev0.7.1 не продублировано то же правило, а добавлен отдельный операционный протокол.\n\nНовый §47.15 закрепляет:\n\n1. Завершение одного пакета не означает завершения всего рабочего потока.\n2. После каждого пакета обязателен пересмотр очереди и немедленный запуск следующего разрешённого READY-пакета в пределах активного выполнения.\n3. Фиксированное число пакетов не становится искусственной причиной остановки, если в разрешённой очереди остались готовые задачи.\n4. Блокирующие Owner/Auditor/source/tool зависимости изолируются, а независимая разрешённая работа продолжается.\n5. На реальной границе выполнения хоста сохраняется точная checkpoint-точка. Никакая фоновая работа после остановки хоста не заявляется.\n6. При новом вызове состояние проверяется по живым репозиториям, после чего работа возобновляется с первого незавершённого разрешённого действия.\n7. Установлены конкретные условия остановки и обязательная запись состояния очереди на каждой границе пакета.\n\nВ §47.13 добавлены сценарии INF-11…INF-16. Это ожидаемые проверки, они пока **NOT EXECUTED**, а не PASS.\n\n## Сохранение и проверка\n\n- Канонический файл в Documents: [NCVES_ENGINEERING_MANDATE_Rev0.7.1_DRAFT.md](https://github.com/2nw8m4zf5y-jpg/Documents/blob/engineering/ncves-ph00-layer00-rev050-20261226/%D0%BC%D0%B0%D0%BD%D0%B4%D0%B0%D1%82%D1%8B/NCVES_ENGINEERING_MANDATE_Rev0.7.1_DRAFT.md)\n- Зеркало в NCVES: [NCVES_ENGINEERING_MANDATE_Rev0.7.1_DRAFT.md](https://github.com/2nw8m4zf5y-jpg/NCVES/blob/engineering/ncves-ph00-layer00-rev050-20261226/specifications/NCVES_ENGINEERING_MANDATE_Rev0.7.1_DRAFT.md)\n- Branch: `engineering/ncves-ph00-layer00-rev050-20261226`\n- Общий Git blob SHA мандата: `12e99815cdd9a97cad7952ff5eb33401b5018c98`\n- NCVES HEAD: `a5ed481a56ac953cf56c830a052b948dc816324a`\n- Documents HEAD: `31711ebf6d02f18fa9112947b5d2e51119b9256d`\n\nSession Log и Sync Manifest также сохранены в обоих репозиториях. Все шесть файловых read-back проверок прошли: парные содержимое и blob SHA совпадают.\n\n## Статус полномочий\n\n**Rev0.7.1: DRAFT / OWNER REVIEW REQUIRED / NOT ACTIVE.**\n\n**Rev0.7.0: остаётся APPROVED / ACTIVE.** Исходный мандат и запись его утверждения не изменялись. System Contract, Roadmap, ODR, фазы, batch gates, защищённые ветки и реализация продукта не затрагивались.\n\nДля активации Rev0.7.1 потребуется твоё отдельное утверждение именно этой редакции."
+}
