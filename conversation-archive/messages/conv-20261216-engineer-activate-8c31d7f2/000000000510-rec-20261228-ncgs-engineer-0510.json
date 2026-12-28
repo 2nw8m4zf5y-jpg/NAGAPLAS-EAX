@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261228-ncgs-engineer-0510",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261228-ncgs-owner-0509-engineer-0510",
+  "sequence": 510,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-28T19:00:52.893Z",
+  "previous_record_id": "rec-20261228-ncgs-owner-0509",
+  "previous_record_blob_sha": "ec0f76cc6a0ee2c85f7b52c8a4f2fd37d6b3609b",
+  "content_format": "text/markdown",
+  "content": "## NCGS-F-043: исследование завершено в ограниченном объёме\n\n**Подтверждено:** текущая классификация смешивает два измерения:\n- механизм зависимости: API/data, runtime, integration, verification;\n- обязательность: HARD_PREREQUISITE или OPTIONAL.\n\nПроверенные схемы и валидаторы не представляют отдельную модель dependency edges. При этом существующие F-011/F-015/F-036 пакеты решают соседние задачи графа, но не эту классификацию. Дублировать их работу не стал.\n\n### Подготовлено\n- Отчёт: `contracts/NCGS/evidence/engineering/NCGS_ENG_F043_DEPENDENCY_TAXONOMY_DIMENSION_RECONCILIATION_20261228.md`\n- ODR-041 добавлен в Owner Decision Register.\n- Engineering Finding Matrix обновлена.\n- Подготовлена конечная модель из 12 граничных сценариев.\n\n**Рекомендация:** разделить модель на `dependency_kind` и `requiredness`; отдельно хранить точный переход/этап, который блокирует жёсткая предпосылка. Не смешивать dependency edges с inter-contract relations и traceability edges.\n\n### Синхронизация\n\n| Репозиторий | Ветка HEAD |\n|---|---|\n| Documents | `cfe31d8ad650d1495690f3837cf05563dbc33127` |\n| NCVES | `1f32abac43d88fc85d742484bb62927d9ec0f271` |\n\nОтчёт, ODR и матрица прочитаны обратно из обоих репозиториев. Blob SHA и содержимое совпадают **3/3**.\n\nPR #40: **OPEN / DRAFT / NOT MERGED**. Documents `main` не изменён: `1977a862225b41d32d9dad3b95a4f209194fd144`.\n\n### Статус\n- F-043: **RESEARCH COMPLETE / OWNER DECISION REQUIRED / NOT IMPLEMENTED**.\n- ODR-041: **PENDING OWNER**.\n- Производственный граф зависимостей не найден в проверенной области; утверждений о неверно классифицированных production edges нет.\n- Тесты/CI: **NOT EXECUTED**.\n- Независимая проверка: **NOT RETESTED**.\n\nСледующий пакет — F-044. Продолжу по матрице, сначала проверив актуальную запись и исключив дублирование уже закрытой инженерной работы."
+}
