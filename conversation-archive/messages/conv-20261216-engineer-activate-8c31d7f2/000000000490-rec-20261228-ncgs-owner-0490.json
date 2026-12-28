@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "rec-20261228-ncgs-owner-0490",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "turn_id": "turn-20261228-ncgs-status-0490",
+  "sequence": 490,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-28T07:58:00Z",
+  "previous_record_id": "rec-20261228-ncgs-engineer-0489",
+  "previous_record_blob_sha": "d3955e1433fa5f679a0d563087985b670f520d46",
+  "content_format": "text/markdown",
+  "content": "Изменения завершены? Начинаем исследование 2 уровня?"
+}
