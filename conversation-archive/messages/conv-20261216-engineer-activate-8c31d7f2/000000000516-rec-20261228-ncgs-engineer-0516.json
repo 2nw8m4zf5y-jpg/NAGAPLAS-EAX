@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "content_format": "text/markdown",
+  "record_id": "rec-20261228-ncgs-engineer-0516",
+  "turn_id": "turn-20261228-ncgs-owner-0515-engineer-0516",
+  "sequence": 516,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "created_at": "2026-12-28T19:50:57Z",
+  "previous_record_id": "rec-20261228-ncgs-owner-0515",
+  "previous_record_blob_sha": "03f306ef05515ce839b303b689a0e774a7bcd421",
+  "content": "Раздел INFINITY адаптирован под NCGS Researcher и записан в целевой мандат.\n\n**Что изменено**\n- Удалён дословно импортированный вариант, рассчитанный на NCVES Engineering Assistant.\n- Раздел 47 переписан под роль NCGS Researcher: непрерывное исследование, последовательное покрытие 757 ID, сохранение индивидуальных вердиктов, регистрация дефектов, подготовка Engineering handoff и повторная проверка исправлений по точным SHA.\n- Зафиксировано, что Researcher не получает полномочий Engineering, не редактирует выводы Independent Auditor и не принимает решения Owner.\n- Добавлены ограничения на повторы, ложные заявления о фоновой работе, синхронизацию без read-back и преждевременное завершение исследования.\n- Добавлены 12 NCGS-INF сценариев. Их PASS требует фактического исполнения и доказательств.\n\n**Синхронизация**\n- Репозиторий: `2nw8m4zf5y-jpg/Documents`\n- Ветка: `governance/ncgs-researcher-mandate-20261224`\n- Файл: `мандаты/NCGS RESEARCHER MANDATE.md`\n- Новый blob SHA: `42de9b50bad9abd0a31648d5e54463cfe98edf07`\n- Commit: `b7a7930fd329a8757f88a2fb9cc6f3af4ef45589`\n- Read-back: выполнен. Проверено наличие ровно одного раздела 47, отсутствие старого импортного блока, наличие исследовательской роли, защиты области 757 ID и явного статуса неактивации.\n\n**Нормативный статус**\nPROPOSED / OWNER APPROVAL REQUIRED / NOT ACTIVE.\n\nЭто адаптированный проект, а не автоматическое расширение утверждённого NCVES Rev0.7.0. Публикация в рабочей ветке не активирует раздел и не меняет действующие полномочия NCGS Researcher. Для нормативного включения требуется отдельное явное утверждение Владельца."
+}

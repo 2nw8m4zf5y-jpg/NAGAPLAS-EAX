@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "content_format": "text/markdown",
+  "record_id": "rec-20261228-ncgs-owner-0515",
+  "turn_id": "turn-20261228-ncgs-owner-0515-engineer-0516",
+  "sequence": 515,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "created_at": "2026-12-28T19:50:57Z",
+  "previous_record_id": "rec-20261228-ncgs-engineer-0514",
+  "previous_record_blob_sha": "826ddaede32ee1b85e6f4a7ea4ec41fc66bb97f5",
+  "content": "Давай теперь подгони этот раздел под ncgs!"
+}
