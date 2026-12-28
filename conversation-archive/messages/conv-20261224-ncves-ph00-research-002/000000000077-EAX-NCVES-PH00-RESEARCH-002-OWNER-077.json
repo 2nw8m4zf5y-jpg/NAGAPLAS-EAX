@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-077",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-MANDATE-INFINITY-SESSION070-T070",
+  "sequence": 77,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-28T19:07:11.524Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-076",
+  "previous_record_blob_sha": "c6d3f9b1eae83982aa1f470592a395e00c71f2a1",
+  "content_format": "text/markdown",
+  "content": "Утверждаю новую версию, можешь активировать и начать разработку по новой версии!"
+}
