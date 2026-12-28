@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "conversation_id": "conv-20261216-engineer-activate-8c31d7f2",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "content_format": "text/markdown",
+  "record_id": "rec-20261228-ncgs-owner-0511",
+  "turn_id": "turn-20261228-ncgs-owner-0511-engineer-0512",
+  "sequence": 511,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "created_at": "2026-12-28T19:41:00Z",
+  "previous_record_id": "rec-20261228-ncgs-engineer-0510",
+  "previous_record_blob_sha": "10cc04e74adb078a65cdc6acca5e9067fef625af",
+  "content": "[$nagaplas-engineering-assistant](app://plugins_6b11b626bd048191996b666340cee27c) найди версию 0.7"
+}
