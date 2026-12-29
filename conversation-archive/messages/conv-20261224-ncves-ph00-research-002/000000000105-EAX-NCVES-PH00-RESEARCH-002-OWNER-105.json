@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-105",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-CONTINUE-20261229-T105",
+  "sequence": 105,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-29T06:14:18.713Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-104",
+  "previous_record_blob_sha": "d008b994b5e016889c962dba5ebf88686c1c575b",
+  "content_format": "text/markdown",
+  "content": "Активируй файл `NCVES_CONTINUOUS_EXECUTION_DIRECTIVE_Rev0.1.0_DRAFT.md` и мандат ncves! И продолжай разработку ncves!"
+}
