@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-094",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-CONTINUOUS-DIRECTIVE-CREATE-20261229-001",
+  "sequence": 94,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-29T03:11:25.614Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-093",
+  "previous_record_blob_sha": "6ed8689597fce1e4be726cfcbd9ba11f16211b0b",
+  "content_format": "text/markdown",
+  "content": "Создал файл-директиву и опубликовал её в обеих рабочих репозиториях.\n\n**Файл:** NCVES Continuous Execution Directive Rev0.1.0  \n**Статус:** DRAFT / OWNER REVIEW REQUIRED / NON-NORMATIVE. Мандат Rev0.7.1 не изменён.\n\n- [NCVES — открыть файл](https://github.com/2nw8m4zf5y-jpg/NCVES/blob/e1f27d944d3ab8ed0a0f8269aff86be217ab53e4/specifications/NCVES_CONTINUOUS_EXECUTION_DIRECTIVE_Rev0.1.0_DRAFT.md)\n- [Documents — открыть канонический файл](https://github.com/2nw8m4zf5y-jpg/Documents/blob/157642179f6ad2d04214da8c487d273778cf727b/мандаты/NCVES_CONTINUOUS_EXECUTION_DIRECTIVE_Rev0.1.0_DRAFT.md)\n\n**Проверка синхронизации:** все три пары файлов (директива, Session Log 027, Sync Manifest 027) прочитаны обратно. Для каждой пары подтверждены идентичные содержимое и Git blob SHA.\n\n- Directive blob: `de876a666609361218003833537e582008292a51`\n- Session Log blob: `4f34e098002e448d29392ab1a1b80648adb346dc`\n- Sync Manifest blob: `5ca2c399116b69292341378e6856b1663b20ddff`\n- NCVES commit: `e1f27d944d3ab8ed0a0f8269aff86be217ab53e4`\n- Documents commit: `157642179f6ad2d04214da8c487d273778cf727b`\n\nДиректива задаёт цикл: после каждого подтверждённого пакета сверить очередь, выбрать следующий разрешённый READY-пакет и начать его в той же активной сессии. При новом вызове она требует повторно загрузить директиву, мандат и контрольную точку из GitHub.\n\nВажно: сам файл не запускает работу в фоне и не создаёт новый ход ChatGPT. Он задаёт проверяемую инструкцию для активных и последующих вызовов. Для нормативной активации этой редакции требуется отдельное явное утверждение владельца."
+}
