@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-118",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-AUDIT031-RESUME-20261229-T118",
+  "sequence": 118,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-29T06:47:52.163Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-117",
+  "previous_record_blob_sha": "21be89178d9c552125c67ea63f99be2943007ab7",
+  "content_format": "text/markdown",
+  "content": "Начинай разработку ncves! Строго по мандату! После каждого пакета принимай файл `NCVES_CONTINUOUS_EXECUTION_DIRECTIVE_Rev0.1.0_DRAFT.md`! \nНачинай с того места где остановился по checkpoint!"
+}
