@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-121",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-AUDIT031-CI-FILTERS-20261229-T121",
+  "sequence": 121,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-29T06:55:15.634Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-120",
+  "previous_record_blob_sha": "23b7344a36f4aa104509dfce862ed2a952424451",
+  "content_format": "text/markdown",
+  "content": "Внёс только необходимое исправление, без расширения объёма работ.\n\n**Что изменено**\n- В NCVES workflow `.github/workflows/ncves-foundation-validation.yml` добавлена активная ветка `engineering/ncves-ph00-layer00-rev050-20261226` в оба фильтра: `push` и `pull_request`.\n- Другие фильтры, шаги, permissions и настройки workflow не менял.\n- Изменение: commit `49162533735109079c22f40a2713ac86b593675d`; workflow blob `70e3fb9edbedabea2f2e64b9f36fdaa37b0079b1`.\n\n**CI**\n- На commit изменения: Run `52467773135`, Job `162311844817`, SUCCESS.\n- Дополнительно проверен итоговый опубликованный HEAD `d22575916f281c312c7653764e6517d0c3a2d9a4`: Run `52468216819`, SUCCESS. Все настроенные validation steps завершились успешно.\n\n**Синхронизация**\n- NCVES HEAD: `d22575916f281c312c7653764e6517d0c3a2d9a4`.\n- Documents HEAD: `2f951bcd520f4284b6e49e1cd5443d573ca16477`.\n- Addendum 003 blob: `97f8c3e7edf3b466a6ec01d5ebec338674770498`.\n- Session Log 003 blob: `359d16c4edf57cf5fa636ba254ad10cdeb1b89ca`.\n- Sync Manifest 003 blob: `70cb550fe51650a44c5ac7ec8302e0d30f0d9786`.\n- Sync Verification 003 blob: `803304b7620ff7ae258c759e2c33a9b17acaddd2`.\n- Парные артефакты в NCVES и Documents прочитаны обратно; содержимое и blob SHA совпадают. INDEX и LATEST указывают на новый пакет.\n\n**После пакета**\nПовторно проверены активные Mandate Rev0.7.1 и каноническая Directive Rev0.1.0. Обе копии в NCVES и Documents совпадают. DRAFT-директиву не восстанавливал и не активировал.\n\nF-005 теперь частично исправлен: CI-фильтры реализованы и проверены, но сам finding остаётся OPEN до независимого retest и отдельного разрешения вопроса с topology PR #4. F-009 остаётся OPEN / REQUIRED. AUDIT-031 не принят; PH-00 не принят; GATE-00 открыт; PH-01 не авторизован.\n\nПо актуальному checkpoint независимого READY engineering-пакета не осталось. Следующий обязательный шаг: Independent Auditor выполняет read-only retest точного активного HEAD `d22575916f281c312c7653764e6517d0c3a2d9a4`. Я не подменяю независимого аудитора и не объявляю собственную работу принятой.\n\n**Итог:** CI на активной ветке теперь работает; репозитории синхронизированы и проверены. Разработка остановлена только на установленной границе полномочий: ожидается независимый аудит и оставшиеся решения Owner."
+}
