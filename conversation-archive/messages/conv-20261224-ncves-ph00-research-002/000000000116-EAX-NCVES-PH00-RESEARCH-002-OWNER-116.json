@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-116",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-DRAFT-REMOVAL-20261229-T116",
+  "sequence": 116,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-29T06:26:00.000Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-115",
+  "previous_record_blob_sha": "d478a4d7c0366c05e8ff2a65947ada934b1bb012",
+  "content_format": "text/markdown",
+  "content": "Удали черновик и оставь канонический файл!"
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-117",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-DRAFT-REMOVAL-20261229-T116",
+  "sequence": 117,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-29T06:26:00.000Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-116",
+  "previous_record_blob_sha": "f06f8f48bb80e3220ea0f743e340fea3a0ec8622",
+  "content_format": "text/markdown",
+  "content": "Удалил устаревший DRAFT из обеих рабочих веток NCVES и Documents. Канонический `NCVES_CONTINUOUS_EXECUTION_DIRECTIVE_Rev0.1.0.md` оставлен без изменений и проверен чтением обратно. В обеих копиях статус `APPROVED / ACTIVE / NON-NORMATIVE OPERATING DIRECTIVE`, blob SHA `780c3f33b8fcf63bd663d45de5f7e44e3e2e59fa`. DRAFT-пути возвращают 404 в обеих рабочих ветках. Коммиты удаления: NCVES `94e43fd7af35d1060f7095d148af2c2c05379792`; Documents `cc0cb19b181a9e12e6114924930c12c07c8c85e1`. Git-история сохранена, удалены только текущие файлы в рабочей ветке."
+}
