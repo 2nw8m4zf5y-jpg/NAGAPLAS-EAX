@@ -10,7 +10,7 @@
   "source_plugin": "nagaplas-engineering-assistant",
   "created_at": "2026-12-30T20:42:56.742Z",
   "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-130",
-  "previous_record_blob_sha": null,
+  "previous_record_blob_sha": "40da2c35be3d8bbc0b0125793c4bf320e767daf7",
   "content_format": "text/markdown",
   "content": "Продолжаю NCVES в режиме **INFINITY-ACTIVE**.\n\nВосстановил актуальный checkpoint непосредственно из GitHub, перепроверил Engineering Mandate Rev0.7.1 и Continuous Execution Directive Rev0.1.0.\n\n**Последняя подтверждённая точка:** Session Log 041 Addendum 100.\n\nСледующая разрешённая задача по последовательности FND-008:\n\n- Group 06: SYS-126–SYS-150.\n- SYS-126–SYS-139: предварительная проверка завершена.\n- **SYS-140–SYS-150: следующий пакет исследования.**\n\nНе перескакиваю через группы и не подменяю предварительную проверку независимой приёмкой."
 }
