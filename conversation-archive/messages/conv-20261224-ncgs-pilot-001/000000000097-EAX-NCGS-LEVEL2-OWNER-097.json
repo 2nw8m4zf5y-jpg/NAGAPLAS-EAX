@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-097",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-087",
+  "sequence": 97,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T19:29:45.580Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-096",
+  "previous_record_blob_sha": "c15cf334a6ff8d91790a37ffe268321566affda3",
+  "content_format": "text/markdown",
+  "content": "Да подтверждаю OD-006!продолжай по мандату!"
+}

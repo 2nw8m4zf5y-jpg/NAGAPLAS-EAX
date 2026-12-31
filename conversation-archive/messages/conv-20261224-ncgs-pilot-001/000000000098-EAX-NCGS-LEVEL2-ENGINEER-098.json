@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-ENGINEER-098",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-087",
+  "sequence": 98,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T19:29:45.581Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-OWNER-097",
+  "previous_record_blob_sha": "f8577c28ae1538588174eb0747ce2fd42e34ed1a",
+  "content_format": "text/markdown",
+  "content": "OD-006 подтверждён и применён в инженерной ветке. Продолжил работу по мандату, не затрагивая защищённые ветки и нормативный контракт.\n\n**Что изменено**\n- Объединил `relationships[]` и `dependencies[]` в единую коллекцию `edges[]`.\n- Сохранил отдельные оси `relation_type` и `dependency_type`.\n- Сделал обязательными source/target requirement IDs, `target_revision`, owner, version, rationale и exit_condition.\n- Добавил проверки уникальности relation ID, HARD_PREREQUISITE циклов, запрета SUPERSEDES циклов, взаимности parent/child и предупреждений о неразрешённых целях в PARTIAL index.\n- Добавил DEPRECATED в lifecycle projection.\n- Обновил 20 Python regression test methods. Все пять текущих записей индекса теперь используют `edges[]`; существующих заполненных edge-записей для миграции не было.\n\n**Проверка**\n- Статическая структурная проверка JSON и исходников: PASS WITH LIMITATIONS.\n- Python unittest (20 тестов индекса и 10 preview-тестов): NOT EXECUTED.\n- Draft 2020-12 runtime и preview-validator CLI: NOT EXECUTED.\n- CI runs #89, #90 и #91 завершились FAILURE без доступных steps, logs и artifacts. Это не доказывает ошибку исходников и не подтверждает запуск тестов.\n- При ревью обнаружил и исправил ошибку учёта cycle edges для STAGED_BOOTSTRAP. Исправление сохранено; соответствующий тест пока не исполнен.\n\n**Синхронизация**\n- Documents branch `engineering/ncgs-level2-audit065-remediation-20261231`, HEAD `83fa6658ee2f6f6e4c3382732fc0735817281cf6`.\n- NCVES branch `engineering/ncgs-level2-audit065-continuation-20261231`, HEAD `b32095f4d44f87d8893bcbed3e8f09c9b3493df0`.\n- Основные OD-006 файлы, evidence registers и checkpoints перечитаны; проверенные blob SHA совпали. Documents/main не изменён. PR #18 остаётся OPEN / DRAFT / NOT MERGED.\n\n**Что ещё блокирует завершение**\n- NCGS-F-010: каноническая строка Findings Register и полные критерии приёмки по-прежнему не восстановлены. Issue #136 — источник, но не замена канонической записи.\n- Существование target requirement IDs нельзя подтвердить без авторитетного каталога требований.\n- Исследователь должен перепроверить именно текущую версию с 758 ID; прежний handoff относится к 757-ID baseline.\n- Отзыв F-049 исследователем ещё не принят независимым аудитором; AUD-004 остаётся OPEN.\n- Полный перечень разрешённых репозиториев не установлен.\n\n**Итоговый статус:** OD-006 IMPLEMENTED IN ENGINEERING CANDIDATE / READ-BACK VERIFIED / STATICALLY CHECKED WITH LIMITATIONS. Runtime и CI NOT VERIFIED. NCGS Level 2 — IN PROGRESS / NOT ACCEPTED / NOT VALIDATED. Независимая передача ещё не готова; Level 3 не разрешён.\n\nEAX archive: ARCHIVED / VERIFIED — branch `conversation-archive/bootstrap`, stream `conv-20261224-ncgs-pilot-001`."
+}
