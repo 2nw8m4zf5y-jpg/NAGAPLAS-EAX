@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-AUDITOR-077",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-076",
+  "sequence": 77,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-31T04:46:20.000Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-OWNER-076",
+  "previous_record_blob_sha": "11b304e81992753ced002ebb576603d09d39bace",
+  "content_format": "text/markdown",
+  "content": "Продолжил независимый аудит NCGS Rev0.4.0, Audit 065.\n\n**Group02 завершена: NCGS-000076–NCGS-000150, все 75 объектов проверены индивидуально.**\n\n| Вердикт | Group02 |\n|---|---:|\n| PASS | 13 |\n| PASS WITH LIMITATIONS | 56 |\n| UNDERSPECIFIED | 6 |\n| FAIL | 0 |\n| BLOCKED | 0 |\n| **Всего** | **75** |\n\n**Накопительный результат Audit 065: 150/757.**\n- PASS: 22\n- PASS WITH LIMITATIONS: 120\n- UNDERSPECIFIED: 8\n- FAIL: 0\n- BLOCKED: 0\n\n### Существенные результаты\n\n1. F-005 в Group02: 31 подтверждённое расхождение inline-превью из-за потерянного U+0020; 6 неоднозначностей границы suffix-маркера; 38 объектов без расхождений превью.\n2. NCGS-000112–000117 получили UNDERSPECIFIED: контракт использует расширенные обозначения L0_GOVERNANCE…L5_VERIFICATION, а схема и классификационное правило используют L0…L5. Каноническое соответствие не определено.\n3. Открыт NCGS-AUD-2026-010, HIGH: схема contract-index не обеспечивает проверку primary-family membership, порядка массивов и типизированных отношений.\n4. NCGS-AUD-2026-008 и 009 сохранены как открытые findings по F-005 crosswalk и NCGS-F-037 allocation epoch.\n\n### Baseline\n\nКандидат остался неизменным:\n`90f59b5c32bd91c0be9d9affc705083af056160e`.\n\nMain обновился до `a247d0583883575c64a241c5747b2f2b4d0b5045`. Изменения между прежним и текущим main затронули шесть NCVES audit/report файлов, но не контракт NCGS, реестр или схемы. Новый baseline зафиксирован. PR #18 остаётся OPEN / DRAFT / NOT MERGED; его base SHA устарел, изменение PR не выполнялось.\n\n### Сохранение доказательств\n\nВ Auditor-ветке опубликованы и прочитаны обратно:\n- cumulative 757-ID verdict register, blob `b0fd2f8ef5d70ff04b4580ced536a865bd9b9cb3`;\n- Group02 report, blob `b2a79eff07eac608d8288517e86bbe3a29b1adde`;\n- baseline reset report, blob `c1d8a6dacca196769f9be4759eb81588ba9405e4`;\n- continuation checkpoint 002, blob `a1be69d6d8f5d997a06a281a2622d42916a40d9b`;\n- evidence ledger addendum, blob `92958a4e265ad841f7d0d7cc30fa58fca3d66a18`;\n- findings addendum, blob `c3f4b3a1606a8431d14f5e6051530bcf38f1aac4`.\n\nRead-back всех шести артефактов и обновлённого LATEST: EXACT.\n\n**Ограничения:** Draft 2020-12 validator, lifecycle/event tests, graph/dependency tests и проектный CI не запускались. Их результаты не предполагаются.\n\n**Следующий пакет:** NCGS-000151–NCGS-000225.\n\nСтатус: **IN PROGRESS / NOT ACCEPTED**. Остаётся проверить 607 объектов. Никакого Owner acceptance или нормативного одобрения не заявлено."
+}
