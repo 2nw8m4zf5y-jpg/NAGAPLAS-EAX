@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-ENGINEER-096",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-086",
+  "sequence": 96,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T16:04:55.943Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-095",
+  "previous_record_blob_sha": "8dfb73457c0fc23104bcf2f89a37e8d7fce039f4",
+  "content_format": "text/markdown",
+  "content": "\n\nEAX archive: ARCHIVED / VERIFIED — branch `conversation-archive/bootstrap`, stream `conv-20261224-ncgs-pilot-001`, commit `8a3e5d0dc20a4d1b4bc35a578e151738977c7529`. Records 093–095 were read back and matched exactly."
+}
