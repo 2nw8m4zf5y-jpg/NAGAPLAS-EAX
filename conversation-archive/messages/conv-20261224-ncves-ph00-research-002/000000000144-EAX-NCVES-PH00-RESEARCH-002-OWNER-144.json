@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-144",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-CONTINUE-20261231-ENGINEERING-001",
+  "sequence": 144,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-31T13:14:51.164Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-143",
+  "previous_record_blob_sha": "b38a7c6457e0ada983a83d49b9ec2bea337a78d8",
+  "content_format": "text/markdown",
+  "content": "@NAGAPLAS Engineering Assistant продолжай ncves!"
+}
