@@ -1,0 +1,13 @@
+{
+  "correction_id": "correction-20261231-ncgs-level2-088-assistant",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-088",
+  "target_record_id": "EAX-NCGS-LEVEL2-ENGINEER-100",
+  "target_record_blob_sha": "3b3619de3f53ef8dba2bcc8a0d862963c1c61e7d",
+  "correction_reason": "The assistant message was archived before accounting for the already-streamed partial final response. The original immutable record is preserved; this correction stores the complete visible assistant response as the authoritative transcript body.",
+  "corrected_content_path": "conversation-archive/corrections/conv-20261224-ncgs-pilot-001/turn-20261231-ncgs-level2-088-assistant-body.md",
+  "corrected_content_blob_sha": "a1bbb3be9edceabcb82f1602c704d140542ab4d9",
+  "corrected_content_length": 1768,
+  "authoritative_for_transcript_fidelity": true,
+  "original_record_preserved": true
+}
