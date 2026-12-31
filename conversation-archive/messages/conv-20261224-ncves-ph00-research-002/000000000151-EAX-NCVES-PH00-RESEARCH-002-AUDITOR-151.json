@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-AUDITOR-151",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-FND003-AUDIT-20261231-001",
+  "sequence": 151,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-31T19:53:53.570Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-150",
+  "previous_record_blob_sha": "bfe0a428e6a51ec87c939daaee798775c7243a07",
+  "content_format": "text/markdown",
+  "content": "**Независимая арифметическая сверка обнаружила важный масштаб проверки:**\n\n| Показатель | Результат |\n|---|---:|\n| Уникальные требования | 104 |\n| Повторные требования | 0 |\n| Кандидатные пары Requirement–WI | 776 |\n| Повторные пары | 0 |\n| Batches | 9 |\n| `PENDING_CHANGE_CONTROL_RECORD` | 104 из 104 |\n| Поздние ссылки PH-04-WI-006 | 10 |\n| Поздние ссылки PH-08-WI-007 | 17 |\n\nЭто подсчёт непосредственно по исходной cross-batch CSV, а не принятие инженерного вывода.\n\n**Ключевой вопрос:** наличие 776 назначений ещё не доказывает их авторизацию, семантическую достаточность или корректность исторической привязки. Все 104 строки пока содержат незаполненную ссылку на индивидуальную запись change control.\n\nУточнение: Documents main LATEST указывает на актуальный REPORT-035.\n\n<badge color=\"danger\">Подтверждён блокирующий пробел</badge>\n\n**473 из 776 кандидатных пар не имеют индивидуальной проверки классификации.**\n\n- Проверены на уровне пар: 303.\n- Не проверены на уровне пар: 473.\n- Требования без единой попарной классификации: 49 из 104.\n- Только часть B11 получила отдельную проверку позднего WI.\n\nУточнение: 354 пары заявлены агрегатно; 119 вообще не отражены.\n\nУточнение: 49 требований без матриц; 354 пары отражены лишь агрегатно.\n\nINCOMPLETE. [Отчёт](sandbox:/mnt/data/NCVES_FND003_INDEPENDENT_AUDIT_CHECKPOINT_001.md). EAX: ARCHIVED/VERIFIED. RDX: BLOCKED."
+}
