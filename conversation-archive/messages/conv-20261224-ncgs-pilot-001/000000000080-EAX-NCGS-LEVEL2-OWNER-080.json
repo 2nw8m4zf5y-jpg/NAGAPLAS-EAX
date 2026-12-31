@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-080",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-080",
+  "sequence": 80,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T06:26:00.000Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-AUDITOR-079",
+  "previous_record_blob_sha": "2e142df8ea1d7c9e993b7fd4261095210f66fcfc",
+  "content_format": "text/markdown",
+  "content": "@NAGAPLAS Engineering Assistant принимай аудит уровня 2 ncgs и исправляй все замечания!"
+}
