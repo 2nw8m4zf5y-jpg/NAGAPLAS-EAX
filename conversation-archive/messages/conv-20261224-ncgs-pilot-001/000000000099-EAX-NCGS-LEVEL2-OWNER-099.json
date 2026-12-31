@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-099",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-088",
+  "sequence": 99,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T19:41:00Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-098",
+  "previous_record_blob_sha": "5c8bbbbc3813b318e72527640477f4871aae881c",
+  "content_format": "text/markdown",
+  "content": "Исправляй все, что блокирует, когда останется аудит только, тогда уже передадим!"
+}
