@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-141",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-AUDIT032-OWNER-DISPOSITION-20261231-001",
+  "sequence": 141,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T09:19:00.000Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-140",
+  "previous_record_blob_sha": "dee49f6059734dd7c25d3666bdedbaa0d482124e",
+  "content_format": "text/markdown",
+  "content": "Утверди все что нужно утвердить за меня, я не разбираюсь во всем этом! Сделай как лучше! И после передадим аудитору!"
+}
