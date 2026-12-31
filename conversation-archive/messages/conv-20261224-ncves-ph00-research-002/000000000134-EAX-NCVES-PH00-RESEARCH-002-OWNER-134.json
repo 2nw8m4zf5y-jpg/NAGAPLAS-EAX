@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-134",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-AUDIT-032-OWNER-DIRECT-20261231-001",
+  "sequence": 134,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2026-12-31T04:50:24.881Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-133",
+  "previous_record_blob_sha": "7f66dd69a5cf38b600a0224bd8b2c834d4569545",
+  "content_format": "text/markdown",
+  "content": "@NAGAPLAS Independent Auditor Начинай полноценную проверку разрабтки ncves по мандату ncves! Owner!"
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-AUDITOR-135",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-AUDIT-032-OWNER-DIRECT-20261231-001",
+  "sequence": 135,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-31T04:50:26.307Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-134",
+  "previous_record_blob_sha": "f4dfce0472f6dd8600290ee071e805d23e62a7c7",
+  "content_format": "text/markdown",
+  "content": "Аудит завершён. Отчёт NCVES-AUDIT-032 опубликован. Вердикт: НЕ ПРИНЯТО."
+}
