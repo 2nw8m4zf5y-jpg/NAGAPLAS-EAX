@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-139",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-AUDIT032-REMEDIATION-20261231-CONTINUE-001",
+  "sequence": 139,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T06:59:40.720Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-138",
+  "previous_record_blob_sha": "f3c0485dbb4cf4d4786e32820a14fde790e63b64",
+  "content_format": "text/markdown",
+  "content": "### Дополнительно завершены инженерные пакеты\n\nПроверены и подготовлены к независимому повторному аудиту:\n\n| Finding | Инженерный результат | Статус |\n|---|---|---|\n| FND-002 | NASA Handbook, источник и локаторы проверены | Auditor retest |\n| FND-004 | Разделены две редакции W3C SHACL | Auditor retest |\n| FND-009 | Удалена зависимость от неподтверждённой NASA-аналогии | Auditor retest |\n| FND-011 | Удалена неподтверждённая ссылка на NIST | Auditor retest |\n| FND-013 | Проверены 8 источников B07 и все 9 строк матрицы | Auditor retest |\n| FND-017 | Исправлены два ошибочных Source ID, проверены B09–B12 | Auditor retest |\n| FND-018–021 | Проверены NIST, W3C, PREMIS, NASA и AI RMF | Auditor retest |\n\nСозданы отдельные Engineer-to-Auditor handoff-файлы. Результаты внесены в последовательные редакции Research Finding Register: Rev0.2.19–Rev0.2.24.\n\n**Важно:** это инженерное подтверждение критериев исправления, а не закрытие Findings. Независимый аудитор ещё должен проверить каждое исправление."
+}
