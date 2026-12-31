@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-ENGINEER-PARTIAL-086",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-083",
+  "sequence": 86,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T09:42:13.001Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-PARTIAL-085",
+  "previous_record_blob_sha": "d1d0f2252fdfa6e818c43cd45aac5701c168099f",
+  "content_format": "text/markdown",
+  "content": "Во время повторной проверки обнаружилась ещё одна проблема, которую предыдущая инженерная проверка пропустила.\n\n**Новый дефект валидатора Contract Index:** при передаче массива записей `_index_graph_errors()` вообще не выполняет графовые проверки. В частности, дублирующиеся `contract_id` могут остаться незамеченными.\n\nЭто относится к NCGS-AUD-2026-010. Добавляю исправление и отдельный регрессионный тест, чтобы не ограничиваться устранением замечаний на бумаге."
+}

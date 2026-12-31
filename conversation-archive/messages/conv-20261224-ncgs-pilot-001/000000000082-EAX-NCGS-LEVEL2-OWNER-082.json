@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-082",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-082",
+  "sequence": 82,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T09:42:09.001Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-081",
+  "previous_record_blob_sha": "fb1b515d8916468a5c6cd771b03d2d34f7125b74",
+  "content_format": "text/markdown",
+  "content": "Ты уже все исправил, передаю аудитору?"
+}

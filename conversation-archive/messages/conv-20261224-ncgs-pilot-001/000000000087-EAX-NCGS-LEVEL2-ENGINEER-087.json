@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-ENGINEER-087",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-083",
+  "sequence": 87,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T09:42:14.001Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-PARTIAL-086",
+  "previous_record_blob_sha": "d1e26fe407ab30013ba21d5f23fd062c1bed4d61",
+  "content_format": "text/markdown",
+  "content": "Завершил все инженерные действия, которые можно было выполнить без подмены решений владельца и без недоступной CI-инфраструктуры. Но **передавать аудитору пока нельзя**.\n\n### Что завершено\n\n- Исправлен дополнительный дефект Contract Index: массив записей теперь проходит графовые проверки; добавлен регрессионный тест.\n- Статическая проверка реестра подтвердила 757 последовательных ID.\n- Из 757 previews: 598 точно реконструируются, 275 inline-расхождений исправлены, 159 suffix-превью сохранены до решения владельца.\n- Все 434 mismatch-записи сверены: 386 включены в crosswalk, 48 исключений имеют причины.\n- Проверены 14 Group03 и 20 Group04 paragraph-кейсов; восстановлен пропущенный в перечне ID NCGS-000300.\n- Отдельный семантический harness прошёл 13/13 сценариев.\n- Исправлены ошибочные утверждения о F-049 и противоречие Group03.\n- Созданы инженерные реестры ответов, тестов, доказательств и решений владельца.\n- Все опубликованные документы повторно прочитаны из GitHub и совпали по blob SHA.\n\n### Что блокирует передачу\n\n1. **CI недоступен.** Запуски #75–#79 завершились до назначения runner: `runner_id=0`, шаги не запускались, логи недоступны, артефактов нет. Это не провал тестов кода, но и не успешная проверка.\n2. Python unittest (13 тестов), Draft 2020-12 runtime validation и preview-validator CLI остаются NOT EXECUTED.\n3. Нужны пять решений владельца: граница пробела BRACKET_SUFFIX; allocation epochs; семантика CODE_TREE_NODE; отдельный ID для SEC-001 Rev0.5; область и классификация полного Contract Index.\n4. Аудитор/исследователь должен восстановить канонические определения и acceptance criteria для F-006, F-008 и F-010.\n5. F-049 ещё не прошёл независимую проверку отзыва.\n6. Contract Index пока PARTIAL: в нём только self-entry NCGS, полного покрытия остальных контрактов нет.\n\nВсе блокеры и точные варианты решений записаны в `contracts/NCGS/remediation/NCGS_LEVEL2_OWNER_DECISION_REGISTER.md`. Полный статус находится в `NCGS_LEVEL2_ENGINEERING_READINESS.md`.\n\n### Текущее состояние\n\n- Engineering branch: `engineering/ncgs-level2-audit065-remediation-20261231`\n- HEAD: `b1e415187286820eb1731fd1f0ad5299d4539911`\n- Documents/main: `5d0d8cd9fcbb525214d37066c4c2a26fe4ff8b43`, не изменён.\n- PR #18: OPEN / DRAFT / NOT MERGED, не изменён.\n- Level 2: IN PROGRESS / NOT ACCEPTED / NOT VALIDATED.\n- Level 3: не разрешён.\n\n**Итог:** инженерный пакет подготовлен, но обязательные проверки и решения ещё не завершены. Передачу независимому аудитору сейчас не выполняю. Сначала закрываем перечисленные блокеры, затем передаём полный пакет на повторный аудит.\n\nEAX: ARCHIVED / VERIFIED — `conv-20261224-ncgs-pilot-001`, записи 82–87."
+}
