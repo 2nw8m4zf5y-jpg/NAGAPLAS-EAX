@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-101",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-089",
+  "sequence": 101,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T20:05:16.849Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-100",
+  "previous_record_blob_sha": "3b3619de3f53ef8dba2bcc8a0d862963c1c61e7d",
+  "content_format": "text/markdown",
+  "content": "Продолжай по мандату!"
+}
