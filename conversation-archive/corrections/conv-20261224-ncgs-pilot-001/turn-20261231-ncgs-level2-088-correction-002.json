@@ -1,0 +1,13 @@
+{
+  "correction_id": "correction-20261231-ncgs-level2-088-assistant-002",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-088",
+  "target_record_id": "EAX-NCGS-LEVEL2-ENGINEER-100",
+  "target_record_blob_sha": "3b3619de3f53ef8dba2bcc8a0d862963c1c61e7d",
+  "correction_reason": "A further concise follow-up sentence was added after the first transcript correction. The original immutable record and first correction remain preserved; this correction stores the complete visible assistant response including the follow-up offer.",
+  "corrected_content_path": "conversation-archive/corrections/conv-20261224-ncgs-pilot-001/turn-20261231-ncgs-level2-088-assistant-body-002.md",
+  "corrected_content_blob_sha": "df8f9844799428384eb4ed764c71f26ded25a3c4",
+  "corrected_content_length": 1880,
+  "authoritative_for_transcript_fidelity": true,
+  "original_record_preserved": true
+}
