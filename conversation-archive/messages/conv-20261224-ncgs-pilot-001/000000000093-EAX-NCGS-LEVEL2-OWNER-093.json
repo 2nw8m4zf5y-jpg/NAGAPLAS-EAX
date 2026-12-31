@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-093",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-086",
+  "sequence": 93,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T16:03:29.673Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-092",
+  "previous_record_blob_sha": "c3c5d1038f4b6e642974b9b9b38f9b0bdd5e4ba9",
+  "content_format": "text/markdown",
+  "content": "@NAGAPLAS Engineering Assistant продолжай ncgs по мандату, с того места где остановился по чекпоинту!"
+}

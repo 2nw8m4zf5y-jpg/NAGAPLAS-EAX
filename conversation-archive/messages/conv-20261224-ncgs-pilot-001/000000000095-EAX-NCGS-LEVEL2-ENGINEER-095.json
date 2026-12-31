@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-ENGINEER-095",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-086",
+  "sequence": 95,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T16:03:29.675Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-PARTIAL-094",
+  "previous_record_blob_sha": "f4393228124b04dcf39cc16e22e69718f9f2d035",
+  "content_format": "text/markdown",
+  "content": "Продолжил NCGS с контрольной точки.\n\n**Синхронизация**\n- Documents: `engineering/ncgs-level2-audit065-remediation-20261231`, HEAD `08cea06badf2cfa3c9e4411f487af42a0229e3a9`.\n- NCVES: `engineering/ncgs-level2-audit065-continuation-20261231`, HEAD `a8cc329ac64cf8898924ef39f38c385a0c2147e7`.\n- Изменённые документы перечитаны; blob SHA совпали. Documents/main и NCVES/main не менялись. PR #18 остаётся OPEN / DRAFT / NOT MERGED.\n\n**Что выяснено**\n- Researcher NCGS-RESEARCH-175 завершил проверку 757 ID на SHA `90f59b5c32bd91c0be9d9affc705083af056160e`: 145 PASS, 583 PASS WITH LIMITATIONS, 13 UNDERSPECIFIED, 16 FAIL. Из 43 findings: 40 OPEN, 2 BLOCKED, 1 RETRACTED. Handoff подготовлен, но не отправлен.\n- Текущий Engineering candidate содержит 758 ID на SHA `deb0b807a3d9b55c1bff7c2d30211eabfd727f72`. Старый handoff на 757 ID нельзя передавать аудитору как проверку новой версии. Сначала нужна повторная проверка Researcher именно 758-ID candidate.\n- NCGS-F-049 отозван Researcher; независимый Auditor ещё не подтвердил отзыв. AUD-004 остаётся OPEN. Обновление внесено в issue #36, comment `8258870925`.\n- Для F-010 восстановлена исходная запись EAX issue #136. Но каноническая строка Findings Register и полные критерии приёмки всё ещё отсутствуют.\n- Исследована схема relation edges. Рекомендую OD-006: единая коллекция `edges` с отдельными `relation_type` и `dependency_type`. Код пока не менял — это изменение структуры инженерной схемы, требующее Owner approval.\n- NCGS Contract Roadmap Rev0.1 остаётся DRAFT / NOT APPROVED. Актуальный продуктовый roadmap и действующий Function Registry не подтверждены.\n\n**Проверки и ограничения**\n- CI #86 и #88 завершились FAILURE, но у jobs отсутствуют steps, logs и artifacts. Это не доказывает ошибку тестируемого кода.\n- Python unittest (23 метода), Draft 2020-12 runtime validation и preview-validator CLI остаются NOT EXECUTED.\n- CI: NOT VERIFIED. Level 2: IN PROGRESS / NOT ACCEPTED / NOT VALIDATED.\n- Independent Auditor handoff пока не выполнялся. Level 3 не разрешён.\n\n**Следующее решение**\n\nРекомендую утвердить OD-006 — единую модель `edges`, соответствующую NCGS §24.2. Подтверждаешь этот вариант?"
+}
