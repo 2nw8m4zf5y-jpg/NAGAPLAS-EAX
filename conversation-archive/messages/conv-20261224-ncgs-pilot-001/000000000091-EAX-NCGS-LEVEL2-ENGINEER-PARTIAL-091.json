@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-ENGINEER-PARTIAL-091",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-085",
+  "sequence": 91,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T15:01:41.001Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-OWNER-090",
+  "previous_record_blob_sha": "5da0e21bf3ffddb184188adce205902ff00f046b",
+  "content_format": "text/markdown",
+  "content": "Все пять решений уже внесены в рабочий кандидат и отражены в реестрах. Важные результаты:\n\n- Реестр расширен до **758 последовательных ID**. Новый `NCGS-000758` закреплён за ревизией SEC-001 Rev0.5.\n- Все **758 из 758** превью восстановлены статической проверкой; 159 suffix-случаев и 275 inline-расхождений согласованы.\n- Семь исторических ID `000751–000757` сохранены, но их происхождение честно помечено `UNPROVEN`.\n- Contract Index содержит пять известных контрактов с утверждёнными классификациями. Он пока `PARTIAL`, не полный.\n- Связи CODE_TREE_NODE исправлены и проверены статически.\n\nЭто уже не просто список решений: изменения опубликованы в Documents и повторно прочитаны по blob SHA. Теперь свожу новые CI-запуски и синхронизирую окончательные доказательства."
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-090",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-085",
+  "sequence": 90,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2026-12-31T15:01:41.000Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-089",
+  "previous_record_blob_sha": "fde52731fb96f0ea6b5ba2ffc858b0e18f89ed4c",
+  "content_format": "text/markdown",
+  "content": "Прими эти пять решений за меня! Выбери самый лучший варианты! И продолжай дальше по мандату!"
+}
