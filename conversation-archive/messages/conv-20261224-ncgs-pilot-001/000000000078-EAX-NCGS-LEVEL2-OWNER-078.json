@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-078",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "EAX-TURN-NCGS-LEVEL2-078",
+  "sequence": 78,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2026-12-31T06:00:00.000Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-AUDITOR-077",
+  "previous_record_blob_sha": "033afb61d08d0cdbd3c15d494e62cc85c556d799",
+  "content_format": "text/markdown",
+  "content": "Отлично! Продолжай! Только не останавливайся на одном пакете, когда закончишь один пакет, продолжай сразу другой пакет и так до конца!"
+}
