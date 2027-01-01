@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-170",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-20270101-006",
+  "sequence": 170,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-01T18:58:00Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-169",
+  "previous_record_blob_sha": "3ba74cbf5eb38bc50d0dc5487c576f8ed12f4bf5",
+  "content_format": "text/markdown",
+  "content": "Откат NCVES-INC-002 подтверждён по Git.\n\n- **Revert-коммит:** `d3285b848945fd3a40bab93d8c5196d3cd566a7e`.\n- Его родитель — ошибочный коммит `bdd1f4382de6eed0aa59cd49da86034c414691ca`.\n- Удалён ровно один файл: `NCVES_AUDIT032_REMEDIATION_CHECKPOINT_040.md` — 80 удалений, без добавлений.\n- Дерево revert-коммита совпадает с деревом до инцидента: `b66743add3f261ab660706bfa3f4f872930818a8`.\n- Файл отсутствует в итоговом `NCVES/main`. История сохранена, force-push и переписывания истории не было.\n\nДокументы синхронизированы в рабочих ветках NCVES и Documents:\n- EDIT NCVES Rev0.3.7 — blob `42bd3e4e6039d13af642f62daf1bfc1cf37a4ed5`.\n- Incident Verification Addendum 003 — blob `a11cb570571209ee7d7be86ea69da8f4edc69b29`.\n- Session Log 159 — blob `5a2eff4ff7906b919abf0fb1039ba52566fd9524`.\n- Sync Manifest 022 — blob `015940da2884acedf7a3c324b44c908c7d299e79`.\n\n**Ограничения:** revert-коммит появился между двумя read-only проверками; точный исполнитель и инициирующая операция не установлены. CI для самого revert SHA не обнаружен, поэтому он не считается CI-проверенным. Независимый ретест аудитора ещё не выполнен.\n\nNCVES-INC-002 исправлен на уровне Git-дерева, но не закрыт независимым аудитом. FND-003 остаётся INCOMPLETE, FND-012 — OPEN / AUDITOR RETEST REQUIRED. PH-00 не принят, Gate-00 и Gate-08 открыты, PH-01 не разрешён.\n\n**Работа продолжается по действующему мандату Rev0.7.1.**"
+}
