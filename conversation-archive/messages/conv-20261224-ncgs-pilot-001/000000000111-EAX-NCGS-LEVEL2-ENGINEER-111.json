@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-ENGINEER-111",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "turn-20270101-ncgs-edit-activation-correction-003",
+  "sequence": 111,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-01T04:49:05.963Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-OWNER-110",
+  "previous_record_blob_sha": "b1a566b08d1451393848b303bb9147aa3af80085",
+  "content_format": "text/markdown",
+  "content": "Да, исправляю свою ошибку: теперь работаю по **NCGS**, не NCVES.\n\n**Мандат восстановлен и проверен:** `NCGS RESEARCHER MANDATE.md`, Documents branch `governance/ncgs-researcher-mandate-20261224`, blob `768a8f58abf168ffb80016effcba260b7f2deab5`. Он имеет статус ACTIVE / OWNER-APPROVED в исследовательской области. Моя инженерная работа остаётся в границах Engineering authority и `EDIT NCGS`: исправлять и документировать, не подменять решения исследователя, аудитора или владельца.\n\n**Что реально сделано в EDIT NCGS:**\n\n- Продолжил с Checkpoint 023 и закрыл отдельный подэтап EDIT-009: повторно прочитал ADR-007 из NAGAPLAS/Bimob.\n- Подтвердил точный blob ADR-007: `4139d8d815346966325fe25576dd00482e7b5b11`.\n- Нашёл его на трёх из 40 проверенных branch-head snapshots: `architecture/extension-validator-pipeline-current`, `architecture/kernel-extension-contracts-current`, `feature/kernel-extension-contracts-v1`. На текущих `feature/nagaplas-foundation-001` и `main` этого пути нет.\n- В самом ADR-007 указан статус **Proposed**. PR #6 и #8 — OPEN / DRAFT / UNMERGED. У PR #8 при проверке не было записей в review, issue-comment и review-comment collections. Это не доказывает отсутствие отдельного Owner approval в других источниках, поэтому approval остаётся NOT ESTABLISHED.\n- Не присваивал ADR-007 NCGS ID, не добавлял его в индекс и не реализовывал OD-007.\n\n**Сохранение и синхронизация:**\n\n- Новый отчёт: `contracts/NCGS/remediation/evidence/NCGS_ADR007_SOURCE_AND_APPROVAL_RECHECK_001_20270101.md`, blob `5c3a787bf821edb207a7b09d5e30946c9d603879`.\n- Обновлён `EDIT NCGS.md`, blob `1b7053c3e31413966e0c90e84f5c10754c26758d`.\n- Evidence Register получил запись `NCGS-ENG-EVD-132`, blob файла `cd9ca7ff6595a9e6c37c4628a55ff3b179e25a9f`.\n- Обновлены Remediation Register, Continuity Index и создан Checkpoint 024.\n- Все шесть файлов прочитаны обратно из Documents и NCVES; содержимое и Git blob SHA каждой пары совпадают.\n\nDocuments HEAD: `6b83b7075cd0b468a745279622fd5f58ae7c0b30`.\nNCVES HEAD: `45537e0d184552a7efd27d93f37ec1f6aa60d5e6`.\n\n**Что ещё не завершено:** EDIT-009 остаётся IN PROGRESS. Полная матрица branch/path/blob для всех кандидатных артефактов, дедупликация с сохранением всех вхождений, сравнение с каноническими источниками Documents и оставшаяся проверка происхождения/одобрения ещё впереди. Индекс остаётся PARTIAL. NCGS Level 2 — IN PROGRESS / NOT ACCEPTED / NOT VALIDATED.\n\nСледующий шаг уже записан в Checkpoint 024: продолжить полную матрицу в EDIT-009, затем сверить происхождение AI Copilot v1.1/v1.2, workspace/grid и оставшихся ADR. Main, Rev0.3.2, Frozen F001–F120 и записи аудитора не затрагивались."
+}

@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-110",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "turn-20270101-ncgs-edit-activation-correction-003",
+  "sequence": 110,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-01T04:49:04.378Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-109",
+  "previous_record_blob_sha": "6e31b4b3d2beefdedfb9a413186584ac6181a9e7",
+  "content_format": "text/markdown",
+  "content": "Я ошибся! Хотел написать, \"Я не понимаю, почему не работаешь по мандату? Активируй мандат ncgs, и начинай по нему работать в edit ncgs!\""
+}
