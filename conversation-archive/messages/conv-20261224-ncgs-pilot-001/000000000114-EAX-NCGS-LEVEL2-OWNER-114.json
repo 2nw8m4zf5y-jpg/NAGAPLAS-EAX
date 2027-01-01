@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-114",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "turn-20270101-ncgs-execution-protocol-activation-005",
+  "sequence": 114,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-01T06:34:44.941Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-113",
+  "previous_record_blob_sha": "edf498a18954e866709d44844681dccd3b218f37",
+  "content_format": "text/markdown",
+  "content": "преврати мандат ncgs в обязательный проверяемый протокол, а не просто инструкцию, которую ты должен помнить."
+}
