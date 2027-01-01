@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-158",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-20270101-002",
+  "sequence": 158,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-01T08:37:08.513Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-157",
+  "previous_record_blob_sha": "c0b5ad606023c8f14eea5d186dfa79f6e12a5cdb",
+  "content_format": "text/markdown",
+  "content": "Да разрешаю!"
+}
