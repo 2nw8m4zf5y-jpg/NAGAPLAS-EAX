@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-166",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-20270101-004",
+  "sequence": 166,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-01T08:56:38.799Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-165",
+  "previous_record_blob_sha": "caab95660d8351f2b2925f6af4e05f507d406094",
+  "content_format": "text/markdown",
+  "content": "Выполнено. Спасибо за явное разрешение — применил его строго к **NCVES-INC-002**, без расширения области изменений.\n\n### 1. Forward-revert выполнен\n\n- Ошибочный коммит: `bdd1f4382de6eed0aa59cd49da86034c414691ca`.\n- Новый revert-коммит: `d3285b848945fd3a40bab93d8c5196d3cd566a7e`.\n- Ветка: `NCVES/main`.\n- Удалён ровно один файл: `research/PH00/NCVES_AUDIT032_REMEDIATION_CHECKPOINT_040.md`.\n- Diff: **0 additions / 80 deletions**.\n- Исходный инцидентный коммит и история сохранены. Force-push, reset и переписывания истории не было.\n\nПовторная проверка подтвердила: revert-коммит имеет ожидаемого родителя, изменяет только указанный файл, а файл отсутствует в итоговом дереве `main`.\n\n### 2. Документы и журнал синхронизированы\n\nВ обеих рабочих ветках NCVES и Documents опубликованы и прочитаны обратно с совпадающими Git blob SHA:\n\n- EDIT NCVES Rev0.3.5 — статус NCVES-EDIT-0096 обновлён.\n- NCVES-INC-002 Correction Addendum 002.\n- Audit-032 Remediation Checkpoint 042.\n- Session Log Addendum 157.\n\nРабочие HEAD:\n- NCVES: `a2b97bcee6b3e4dc064bbc99d41efc9ac819a63e`.\n- Documents: `b0af9e6e7b477723dc22061c0448278bd1547d0f`.\n\nDocuments main не затронут: `3963e3963a031dccd9deacf180dfe2d572087fd2`.\n\n### 3. CI — без завышения результата\n\n- Для отдельного revert SHA `d3285b848945fd3a40bab93d8c5196d3cd566a7e` CI-run не обнаружен: **NOT OBSERVED / NOT EXECUTED**.\n- Run #609 — SUCCESS на точном NCVES working HEAD `a2b97bcee6b3e4dc064bbc99d41efc9ac819a63e`.\n- Все пять основных проверочных этапов завершились успешно.\n\nRun #609 не считаю проверкой revert-коммита: это разные SHA.\n\n### 4. Что остаётся открытым\n\n- NCVES-EDIT-0096: ENGINEERING FIXED / EVIDENCE VERIFIED / AUDITOR RETEST REQUIRED / NOT CLOSED.\n- FND-003: INCOMPLETE.\n- FND-012: OPEN / AUDITOR RETEST REQUIRED.\n- PH-00: IN_PROGRESS / NOT ACCEPTED.\n- Gate-00: OPEN.\n- Gate-08: NOT STARTED.\n- PH-01: NOT AUTHORIZED.\n\n**Следующий шаг:** продолжаю разрешённую инженерную работу в рабочей ветке, а FND-003 и FND-012 оставляю независимому аудитору. В `main` больше не вношу изменений без отдельного разрешения владельца.\n\nEAX: текущий ответ и твоё разрешение архивируются как отдельные последовательные записи с проверкой полного read-back."
+}
