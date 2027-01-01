@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-AUDITOR-155",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-EDIT-20270101-002",
+  "sequence": 155,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2027-01-01T05:24:24.351Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-154",
+  "previous_record_blob_sha": "c66784714dbcde1331e01dfae8343b9dd9c7ec7c",
+  "content_format": "text/markdown",
+  "content": "Готово: EDIT NCVES — 68 записей; полный охват проверяется."
+}

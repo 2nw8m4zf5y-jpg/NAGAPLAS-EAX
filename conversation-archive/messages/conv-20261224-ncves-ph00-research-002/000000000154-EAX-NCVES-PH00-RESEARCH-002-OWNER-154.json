@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-154",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-EDIT-20270101-002",
+  "sequence": 154,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2027-01-01T05:24:24.351Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-AUDITOR-153",
+  "previous_record_blob_sha": "ebca1524794d0f0b009fb117381967fdee86d3f4",
+  "content_format": "text/markdown",
+  "content": "Конечно обязательно, не будет заменять остальные документы! Теперь впиши туда все замечания по ncves, которые нужно исправить, доработать, улучшить, прокачать, абсолютно все, и дай всему id, и статус каждого!"
+}
