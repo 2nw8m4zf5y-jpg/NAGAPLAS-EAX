@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-156",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-MCP-20270101-001",
+  "sequence": 156,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-01T06:44:14.886Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-AUDITOR-155",
+  "previous_record_blob_sha": "a4142fc72e2a1fd936c311174f69668f63fc4edd",
+  "content_format": "text/markdown",
+  "content": "преврати мандат в обязательный проверяемый протокол, а не просто инструкцию, которую ты должен помнить. И продолжай аудит!"
+}
