@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-AUDITOR-153",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-EDIT-20270101-001",
+  "sequence": 153,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2027-01-01T04:41:48.733Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-152",
+  "previous_record_blob_sha": "4ddd07bea0b50138007e81a330848128fc25968f",
+  "content_format": "text/markdown",
+  "content": "Готово: EDIT NCVES создан и синхронизирован; мандат обновлён, противоречия проверены."
+}
