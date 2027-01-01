@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-ENGINEER-117",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "turn-20270101-ncgs-owner-delegation-006",
+  "sequence": 117,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-01T09:06:01Z",
+  "previous_record_id": "EAX-NCGS-OWNER-116",
+  "previous_record_blob_sha": "1bf3649b407d6cb2da3b26fe5107aa32b945e2b1",
+  "content_format": "text/markdown",
+  "content": "Готово — NCGS Engineering mandate обновлён и синхронизирован.\n\n### Делегирование полномочий\n\nВ канонический файл `Prompts/001_engineering_ncgs_promt.md` добавлены §1.1.1 и §26 — **Explicit Owner Delegation**.\n\nДелегирование ENG-NCGS-OD-009 позволяет инженеру самостоятельно принимать и документировать необходимые Owner-level решения по самому NCGS: нормативные поправки, определения, правила полномочий и жизненного цикла, классификации, ID, схемы, реестры, доказательства и критерии приёмки.\n\nКаждое решение должно иметь отдельную запись, доказательства, обоснование, оценку альтернатив, затронутые требования и точные SHA.\n\nПолномочия не распространяются на ADR-006 и другие самостоятельные контракты, NCGS Rev0.3.2 в main, Frozen F001–F120, защищённые операции, Auditor-owned records и независимое аудиторское заключение. Финальное принятие результата остаётся за владельцем. Предыдущие предложения не становятся автоматически утверждёнными.\n\n### Обновлённые документы\n\n- EDIT NCGS — версия 1.4.\n- Owner Decision Register — добавлен раздел I, ENG-NCGS-OD-009.\n- NCGS Execution Protocol — версия 1.1.0.\n- Execution State — обновлены полномочия, версия очереди и синхронизация.\n- Expected Inventory — исправлена привязка к новому SHA Owner Decision Register.\n\n### GitHub и проверка\n\n- Канонический мандат: blob `852046e001ee062c30b9fb9200b36472743b1c05`.\n- Documents engineering HEAD: `1380ce4641b6f613cd184b49935180dd4e8e5770`.\n- NCVES mirror HEAD: `4bd6e01d11aa4c61b0569ffe46938c0c664f974e`.\n- Documents ↔ NCVES: 6 из 6 файлов прочитаны обратно; содержимое и Git blob SHA совпадают.\n- CI run #112, ID `53116643763`, job `164482324783`: **SUCCESS** на точном Documents SHA `1380ce4641b6f613cd184b49935180dd4e8e5770`.\n\nПервый CI запуск обнаружил устаревшую привязку SHA в expected inventory после обновления Owner Decision Register. Привязка исправлена; последующая полная проверка прошла успешно.\n\n### Продолжение NCGS\n\nОчередь не меняется произвольно: первым остаётся EDIT-007, затем EDIT-008 и следующие Engineering-actionable пункты по Resume rule.\n\nNCGS Level 2 остаётся **IN PROGRESS / NOT ACCEPTED / NOT VALIDATED**. Изменение мандата само по себе не означает принятия Rev0.4.0 или закрытия аудиторских замечаний.\n\nEAX archive: ARCHIVED / VERIFIED."
+}
