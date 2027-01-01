@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-108",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "turn-20270101-ncgs-edit-continuation-002",
+  "sequence": 108,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2027-01-01T04:36:36.361Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-107",
+  "previous_record_blob_sha": "401c6f47d7ec5473c74bbfd4dfe351728a58c014",
+  "content_format": "text/markdown",
+  "content": "Продолжай edit по мандату ncgs!"
+}
