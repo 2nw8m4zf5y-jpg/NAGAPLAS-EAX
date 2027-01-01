@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-159",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-20270101-002",
+  "sequence": 159,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-01T08:37:08.513Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-158",
+  "previous_record_blob_sha": "8e2aa007c6b2f9b5e6d25b7328cb0e25004b5086",
+  "content_format": "text/markdown",
+  "content": "Два прежних отката выполнены. Но обнаружен новый, отдельный инцидент.\n\n- NCVES main получил коммит `bdd1f4382de6eed0aa59cd49da86034c414691ca`, родитель — `b380fb6ce776f5df094e1275cdeef5dfc84c9b5a`.\n- Добавлен ровно один файл: `research/PH00/NCVES_AUDIT032_REMEDIATION_CHECKPOINT_040.md`, blob `b82af6581541c73f2186fb5ab49c87ac332141c1`. Других изменений в этом коммите нет.\n- В самом файле сказано, что main не менялся, но Git подтверждает обратное.\n- Documents main не изменился: `3963e3963a031dccd9deacf180dfe2d572087fd2`.\n- Инцидент зарегистрирован как **NCVES-INC-002**. Incident record, correction addendum, EDIT Rev0.3.4 (96 ID) и Session Log 156 синхронизированы между рабочими ветками и прочитаны обратно.\n- Этот новый коммит не откатывал: твоё предыдущее разрешение относилось только к двум коммитам NCVES-INC-001.\n- REPORT-041 подготовлен в рабочей ветке; main LATEST всё ещё указывает на REPORT-035, поэтому REPORT-041 пока не является каноническим RDX handoff.\n- CI Run #605 прошёл на целевом NCVES SHA `44c06704dc38305d3e261b96f241be0ec1859ab7`; это статическая проверка, не приёмка системы.\n- Аудит не завершён: 38/38 тестов получили текущие source-dispositions, но ни Engineering execution, ни независимый Auditor retest не выполнены. FND-003 остаётся INCOMPLETE, 473 из 776 candidate pairs не проверены; FND-012 открыт. PH-00 не принят, Gate-00 и Gate-08 открыты, PH-01 не разрешён.\n\n**Разрешаешь откатить именно новый коммит NCVES-INC-002 `bdd1f438…`?** До отдельного разрешения main не трогаю."
+}
