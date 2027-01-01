@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-106",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "turn-20270101-ncgs-owner-scope-clarification",
+  "sequence": 106,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-01T04:30:00.000Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-105",
+  "previous_record_blob_sha": "c848d9f365243e33ea7c3bdcca105a71106848e2",
+  "content_format": "text/markdown",
+  "content": "По поводу bimob, это тот же nagaplas, просто я не успел переименовать репозиторию, да именно ncgs мы делаем под nagaplas!"
+}
