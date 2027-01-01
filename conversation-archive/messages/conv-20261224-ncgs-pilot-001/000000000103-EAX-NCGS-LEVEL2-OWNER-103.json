@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "turn-20270101-ncgs-level2-103",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-01T03:51:41.073Z",
+  "content_format": "text/markdown",
+  "record_id": "EAX-NCGS-LEVEL2-OWNER-103",
+  "sequence": 103,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "previous_record_id": "EAX-NCGS-LEVEL2-ENGINEER-102",
+  "previous_record_blob_sha": "ada7d3060ca13996e5873f8475e6a4f1b226f653",
+  "content": "@NAGAPLAS Engineering Assistant  продолжай исправление замечаний аудитора по контракту ncgs! Строго по мандату ncgs! Составь полный список по приоритету того что нужно исправить, сохрани как файл, после этого идешь по списку, если исправил одно замечание, отмечаешь и идешь дальше, если выходит ошибка исправляешь до тех пор пока не будет как должен быть, не останавливаешься пока не закончишь все поставленные задачи, при каждом решений задачи синхронизируешься со всеми файлами! Чтобы если вдруг зависнешь или оборвется связь, чтобы начал список с того места, где остановился, назови файл списка \"EDIT NCGS\"! EDIT NCGS не должен противоречить мандату NCGS, проверь это прежде чем запускать edit ncgs! Начинай!"
+}
