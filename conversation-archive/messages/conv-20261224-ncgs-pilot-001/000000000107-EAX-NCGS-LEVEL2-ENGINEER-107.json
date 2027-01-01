@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-LEVEL2-ENGINEER-107",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "turn-20270101-ncgs-owner-scope-clarification",
+  "sequence": 107,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-01T04:50:00.000Z",
+  "previous_record_id": "EAX-NCGS-LEVEL2-OWNER-106",
+  "previous_record_blob_sha": "56e4ef6dcd23495c1772a91a3e2177eb1378a99f",
+  "content_format": "text/markdown",
+  "content": "Принял решение владельца: репозиторий Bimob — это NAGAPLAS под старым именем и входит в область NCGS. Зафиксировано как ENG-NCGS-OD-008. Это разрешает инвентаризацию репозитория, но не означает автоматического одобрения каждого найденного файла как отдельного контракта.\n\nИсправлена ошибка происхождения: первоначально было указано неверное EAX record 103. Точная фраза владельца сохранена в EAX record 106, blob 56e4ef6dcd23495c1772a91a3e2177eb1378a99f, archive commit 7c68b8df54036c0a661e9e0b278023266f9fcd82. Все ссылки в NCGS документах исправлены и перепроверены.\n\nEDIT NCGS обновлён до версии 1.3. EDIT-009 теперь OWNER SCOPE CONFIRMED / INVENTORY IN PROGRESS / INDEX PARTIAL. Перечислено 40 веток Bimob; на проверенной ветке feature/nagaplas-foundation-001 обнаружено 14 уникальных candidate blobs. Это кандидаты, а не 14 одобренных контрактов. Рекурсивный просмотр всех 40 веток ещё не завершён, поэтому индекс остаётся PARTIAL. OD-007 не одобрен и не реализован.\n\nDocuments HEAD: 5e518654aa0cee5d53bf5ae7ec2b3173316cc1ed\nNCVES HEAD: 1c43dd4503d1f0c92f503a5c030ac5852b5886c9\nBimob/NAGAPLAS ledger HEAD: 79249b74a83459ae35926950add68d556e502dc8\nEAX archive HEAD: 7c68b8df54036c0a661e9e0b278023266f9fcd82\n\nШесть ключевых NCGS файлов прочитаны обратно; их Git blob SHA совпадают между Documents и NCVES. Main и merge не затрагивались."
+}
