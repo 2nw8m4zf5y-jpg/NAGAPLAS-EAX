@@ -1,0 +1,15 @@
+{
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-171",
+  "stream_id": "conv-20261224-ncves-ph00-research-002",
+  "sequence": 171,
+  "turn_id": "NCVES-20270102-007",
+  "role": "user",
+  "actor": "owner",
+  "source_plugin": "nagaplas-independent-auditor",
+  "timestamp": "2027-01-02T03:09:00.016Z",
+  "record_kind": "user_message",
+  "content_format": "text",
+  "content": "Продолжай!",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-ENGINEER-170",
+  "previous_blob_sha": "d4ab144f26e80812642dffe8dcf545637793992a"
+}
