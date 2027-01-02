@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-AUDITOR-180",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-20270102-010",
+  "sequence": 180,
+  "actor": "auditor",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2027-01-02T08:01:29.960Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-179",
+  "previous_record_blob_sha": "789b2d121af456114341b905012a62188b57c360",
+  "content_format": "text/markdown",
+  "content": "Создал в репозитории `2nw8m4zf5y-jpg/Documents` папку **`NCVES/`** и добавил в неё `README.md` с обязательным правилом организации: все новые материалы NCVES — только внутри этой папки, а внутри неё можно создавать любую нужную структуру.\n\n**Проверка записи:** файл прочитан обратно; содержимое совпало полностью.  \n- Ветка: `engineering/ncves-ph00-layer00-rev050-20261226`\n- Commit: `fbf1eaee190c9354a75cba20de7e04eada0623e3`\n- Blob SHA: `edf363f06226fc70d36d00c9e01187efe0bec7c3`\n\n`Documents/main` не изменял.\n\nВажный момент: старые NCVES-материалы пока ещё лежат в прежних корневых местах (`ncves отчеты/`, `мандаты/`, отдельные `reports/` и другие). Я зафиксировал их как legacy и описал безопасный порядок переноса в `NCVES/`: с сохранением blob SHA, проверкой ссылок и read-back. Массово перемещать их вслепую нельзя — рядом находятся документы других проектов, включая NCGS и ADR-006. Поэтому **папка создана, правило закреплено, полная миграция старых файлов ещё не завершена**."
+}
