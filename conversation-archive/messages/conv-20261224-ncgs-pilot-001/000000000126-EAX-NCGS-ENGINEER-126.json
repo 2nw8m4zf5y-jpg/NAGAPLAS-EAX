@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-ENGINEER-126",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "turn-20270102-ncgs-level2-continue-012",
+  "sequence": 126,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-02T06:17:52.656Z",
+  "previous_record_id": "EAX-NCGS-OWNER-125",
+  "previous_record_blob_sha": "3d99abd93e40ed5bac45180a50b5576bd5c2c745",
+  "content_format": "text/markdown",
+  "content": "Исправления сохранены; handoff готов. Разрешишь публикацию в Documents/main?"
+}
