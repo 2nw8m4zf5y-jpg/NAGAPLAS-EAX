@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-ENGINEER-124",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "turn-20270102-ncgs-role-reports-011",
+  "sequence": 124,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-02T05:07:04.365Z",
+  "previous_record_id": "EAX-NCGS-OWNER-123",
+  "previous_record_blob_sha": "34e2323530bfcf7ba95663542c364856827ec20f",
+  "content_format": "text/markdown",
+  "content": "Сделал. Теперь NCGS использует три раздельных канала замечаний:\n\n1. **Аудитор** — findings, доказательства, verdicts и результаты независимого ретеста остаются в отчёте/реестре аудитора.\n2. **Инженер** — весь материал прежнего EDIT-реестра перенесён в [NCGS_LEVEL2_ENGINEERING_REPORT.md](https://github.com/2nw8m4zf5y-jpg/Documents/blob/engineering/ncgs-level2-audit065-remediation-20261231/contracts/NCGS/remediation/NCGS_LEVEL2_ENGINEERING_REPORT.md). Бывшие номера очереди заменены инженерными локальными ID `ENG-NCGS-WP-001…010`.\n3. **Исследователь** — исследовательские замечания и индивидуальные выводы остаются в `ncves отчеты/исследователь/RESEARCH_MASTER_REPORT.md` и связанных материалах.\n\n**Что удалено**\n\nИз активных рабочих веток удалены все три обнаруженные копии отдельного файла:\n\n- Documents: `contracts/NCGS/remediation/EDIT NCGS.md`\n- NCVES: `contracts/NCGS/remediation/EDIT NCGS.md`\n- NCVES: `evidence/NCGS/od006/EDIT NCGS.md`\n\nДля каждой проверено чтение после удаления: `NOT_FOUND`. Исторические Git-коммиты и старые refs не переписывал — история исправлений сохранена.\n\nМатрицы `NCGS_EDIT009_*) оставлены как самостоятельные доказательства сканирования веток и происхождения файлов, а не как реестр задач или замечаний.\n\n**Мандат и машинный протокол**\n\n- Обновлён инженерный мандат `Prompts/001_engineering_ncgs_promt.md`, §25.1–25.6.\n- Убрана зависимость от отдельного EDIT-реестра.\n- Введено обязательное разделение отчётов аудитора, инженера и исследователя.\n- Execution Protocol обновлён до v1.2.0.\n- Обновлены JSON Schema, validator, тесты и машинное состояние.\n- Следующая инженерная задача теперь выбирается из Engineering Report с проверкой зависимостей по двум другим ролевым отчётам и Owner Decision Register.\n\n**Проверка**\n\n<badge color=\"success\">CI #149 — SUCCESS</badge>\n\n- Exact commit: `30b77df0f369445dc754acf621aedc2a5ec92f61`\n- Execution-gate tests: 5/5 PASS.\n- Regression tests: 60/60 PASS.\n- Все настроенные шаги CI прошли.\n- 13 изменённых/созданных рабочих артефактов синхронизированы между Documents и NCVES с совпадающими Git blob SHA.\n- В execution state зафиксировано 35 проверенных пар синхронизации.\n\nDocuments HEAD: `30b77df0f369445dc754acf621aedc2a5ec92f61`\nNCVES HEAD: `127417aa2cb94c39c207e6f14993e3e10e07c41c`\n\n**Что остаётся открытым**\n\nНезависимый аудит не подменялся инженерной проверкой. Пакет ещё не передан аудитору: в текущей инженерной сессии нет доступного действия для вызова Independent Auditor. Поэтому execution state остаётся `BLOCKED / AUDITOR_AUTHORITY`, а NCGS Level 2 — `IN PROGRESS / NOT ACCEPTED / NOT VALIDATED`.\n\nОтдельный EDIT-реестр больше не нужен и не используется."
+}

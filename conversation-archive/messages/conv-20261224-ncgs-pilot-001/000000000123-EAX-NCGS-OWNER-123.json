@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-OWNER-123",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "turn-20270102-ncgs-role-reports-011",
+  "sequence": 123,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "chatgpt-owner",
+  "created_at": "2027-01-02T05:07:04.365Z",
+  "previous_record_id": "EAX-NCGS-ENGINEER-122",
+  "previous_record_blob_sha": "4d517982ff4f3761cde61345e1ec2bfbf59c893c",
+  "content_format": "text/markdown",
+  "content": "Все замечания аудитора есть же в отчете аудитора? И все замечания инженера в отчете инженера, и все замечания исследователя в отчете исследователя! Не нужен отдельный реестр edit ncgs, удали все файлы edit ncgs, и все изменения в файле мандата ncgs об edit ncgs,"
+}
