@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCGS-ENGINEER-128",
+  "conversation_id": "conv-20261224-ncgs-pilot-001",
+  "turn_id": "turn-20270102-ncgs-level2-continue-013",
+  "sequence": 128,
+  "actor": "engineer",
+  "role": "assistant",
+  "record_kind": "assistant_message",
+  "source_plugin": "nagaplas-engineering-assistant",
+  "created_at": "2027-01-02T15:34:37.016Z",
+  "previous_record_id": "EAX-NCGS-OWNER-127",
+  "previous_record_blob_sha": "5a7f029c438ee3e58cc5d507d2f4f3af7afaa073",
+  "content_format": "text/markdown",
+  "content": "Продолжил работу по NCGS Level 2. Работал только в инженерной ветке Documents и зеркальной ветке NCVES; `main`, Rev0.3.2 и Frozen F001–F120 не менял. Merge и release не выполнял.\n\n**Что сделано**\n- Заголовок Execution Protocol исправлен на v1.3.0 / OD-013; новые полномочия не создавались.\n- Проверены все 18 кандидатных артефактов. Для них не найдено точного подтверждения source-owner approval/spec_hash и lifecycle event. Все 18 остаются `NOT_PROMOTED`; Contract ID не присваивал.\n- Исправлены 6 ошибок зеркала: 3 устаревшие копии и 3 отсутствовавших файла. Теперь 48/48 зарегистрированных пар имеют точные совпадающие Git blob SHA в Documents и NCVES. Синхронизация остаётся `PARTIAL`, поскольку проверены 48 зарегистрированных путей, а не все файлы обоих репозиториев.\n- CI #159–#164 завершились успешно. Последний запуск #164: run `53317766364`, точный SHA `c82b873cecffcd489c4c505e2feedc9a4c13fab3`; 13/13 шагов, execution gate 5/5, регрессия 60/60, сверка 758/758.\n- Артефакт CI #164 скачан; SHA-256 `aeb9b1a7d90e2768605a9c0a244d5a235a4011898f7c21a62065458a4baf9559` совпал с GitHub metadata.\n\n**Что остаётся открытым**\n- ENG-NCGS-WP-009 остаётся `IN_PROGRESS / EVIDENCE BLOCKED`: нужны первичные доказательства source-owner identity, approval/spec_hash и lifecycle; остаются вопросы lineage AI Copilot v1.1/v1.2 и отсутствующий workbook CAND-017.\n- F-005, F-037, F-009/F-011, F-049, F-006/F-008/F-010 и paragraph/continuation findings не закрывались инженерной самопроверкой. Требуются предусмотренные независимые проверки и/или восстановление канонических критериев.\n- WP-007/008 остаются заблокированы зависимостями Researcher/Auditor. WP-010 не передан аудитору: handoff manifest/package 001 являются историческими и требуют актуального successor 002; действие Independent Auditor в этой инженерной сессии недоступно.\n- A–Z completion ledger не обновлён: опубликованный baseline не доступен через установленные skill-ресурсы, а live ledger в Bimob/main не найден. Никакой A–Z пункт не объявлялся `DONE`.\n\n**Итог**\n\nNCGS Level 2 остаётся `IN_PROGRESS / NOT ACCEPTED / NOT VALIDATED`. Текущий Documents HEAD: `c82b873cecffcd489c4c505e2feedc9a4c13fab3`. Независимое закрытие замечаний, нормативное принятие и Owner human acceptance не заявляются.\n\nСледующий атомарный шаг — продолжить WP-009 по первичным доказательствам для 18 кандидатов, сохраняя `UNKNOWN` там, где подтверждений нет, затем актуализировать WP-010 handoff package.\n\nEAX archive: `ARCHIVED / VERIFIED` — records 127 and 128."
+}
