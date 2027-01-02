@@ -1,0 +1,16 @@
+{
+  "protocol_version": "0.1.0",
+  "record_id": "EAX-NCVES-PH00-RESEARCH-002-OWNER-175",
+  "conversation_id": "conv-20261224-ncves-ph00-research-002",
+  "turn_id": "NCVES-20270102-009",
+  "sequence": 175,
+  "actor": "owner",
+  "role": "user",
+  "record_kind": "user_message",
+  "source_plugin": "nagaplas-independent-auditor",
+  "created_at": "2027-01-02T05:01:41.958Z",
+  "previous_record_id": "EAX-NCVES-PH00-RESEARCH-002-AUDITOR-174",
+  "previous_record_blob_sha": "ee33add6fc0b056fc29f9b2b47ad2d46e6aa6e32",
+  "content_format": "text/markdown",
+  "content": "Заверши аудит! Строго по мандату!"
+}
